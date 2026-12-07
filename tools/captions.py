@@ -21,7 +21,7 @@ def tts(text, out_wav):
         if eng == "edge":
             mp3 = out_wav + ".mp3"
             r = subprocess.run(["edge-tts", "--voice", VOICE or os.environ.get("TTS_VOICE", "es-ES-AlvaroNeural"),
-                                "--rate", os.environ.get("TTS_RATE", "+8%"), "--text", text, "--write-media", mp3],
+                                "--rate=" + os.environ.get("TTS_RATE", "+0%"), "--text=" + text, "--write-media", mp3],
                                capture_output=True)
             if r.returncode != 0: return None
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-ar", "44100", "-ac", "1", out_wav], check=True)
