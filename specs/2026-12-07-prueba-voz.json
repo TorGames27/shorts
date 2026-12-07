@@ -1,0 +1,5 @@
+{"seed": 3, "scenes": [
+ {"lines": [["La IA ya no vive solo en el *data center*. Ahora entra en la *antena*.", "xl", "white"]], "say": "La inteligencia artificial ya no vive solo en el centro de datos. Ahora está entrando en la antena."},
+ {"pill": "ORANGE + ERICSSON", "big": "+20%", "lines": [["de velocidad de *bajada* en 5G", "l", "white"]], "say": "Orange España y Ericsson la han probado en su red cinco G, y dicen que la velocidad de bajada sube más de un veinte por ciento."},
+ {"pill": "MI HIPÓTESIS", "pill_color": "magenta", "lines": [["La operadora deja de vender solo *conectividad*.", "l", "white"], ["¿Ventaja real o *humo*?", "xl", "white"]], "say": "Mi hipótesis: la operadora deja de vender solo conectividad. ¿Ventaja real, o humo? Te leo en comentarios."}
+]}

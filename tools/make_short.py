@@ -20,6 +20,11 @@ spec.json:
                ["Te leo en comentarios ↓", "s", "grey"]]}
   ]
 }
+- "say" per scene (recommended): the sentence(s) the narrator reads for that scene, natural spoken Spanish,
+  same idea as the on-screen words (which are shown 2-3 words at a time as big subtitles). If there is no
+  narration engine (no PIPER_MODEL), the video is made without voice.
+- "icon" per scene (optional): antenna | chip | satellite | lock | cloud | globe (auto-picked from the text).
+- "style": "captions" (default, big centred subtitles) or "slides" (older layout).
 - Words between *asterisks* get a coloured highlighter (1-2 per scene, the key words).
 - Sizes: xl | l | m | s.  Colors: white | grey | cyan | violet | magenta | orange.
 - "big": a short figure ("+20%", "3x", "1.000 M€"); numbers count up.
@@ -31,7 +36,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, FPS = 1080, 1920, 30
-FONT_DIR = "/usr/share/fonts/opentype/inter/"
+FONT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts") + "/"   # Inter (SIL OFL)
 _fc = {}
 def font(w, s):
     k = (w, int(s))
@@ -329,6 +334,10 @@ def music(path, total, cuts, seed):
 def main():
     spec = json.load(open(sys.argv[1])); outp = sys.argv[2]; seed = int(spec.get("seed", 0))
     th = next((t for t in THEMES if t["name"] == spec.get("theme")), THEMES[seed % len(THEMES)])
+    if spec.get("style", "captions") == "captions":
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import make_short as MM, captions
+        MM.apply_theme(th); captions.render(spec, outp); return
     apply_theme(th)
     rng = np.random.default_rng(seed)
     scenes = spec["scenes"]
