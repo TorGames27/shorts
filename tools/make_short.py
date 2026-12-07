@@ -1,44 +1,56 @@
 #!/usr/bin/env python3
-"""Generate a vertical YouTube Short (1080x1920, 30 fps) with animated text and original music.
+"""Generate a punchy vertical YouTube Short (1080x1920, 30 fps): kinetic text + original beat-synced music.
 
 Usage:  python3 tools/make_short.py spec.json out.mp4
 
 spec.json:
 {
-  "seed": 7,                       # varies music + background (optional)
+  "seed": 7,                                   # 0-15: varies key, chords, melody, background
   "scenes": [
-    {"lines": [["La IA ya no vive solo en el data center.", "xl", "white"],
-               ["Ahora está entrando en la antena.", "xl", "cyan"]]},
+    {"lines": [["La IA ya no vive solo en el *data center*.", "xl", "white"],
+               ["Ahora está entrando en la *antena*.", "xl", "cyan"]]},
     {"pill": "QUÉ ES AI-RAN", "pill_color": "violet",
-     "lines": [["Redes de acceso radio con IA integrada.", "l", "white"],
-               ["La estación base decide en tiempo real.", "m", "grey"]]},
+     "lines": [["Redes de acceso radio con *IA integrada*.", "l", "white"],
+               ["La antena decide en tiempo real.", "m", "grey"]]},
     {"pill": "ORANGE + ERICSSON", "big": "+20%",
-     "lines": [["de velocidad de bajada", "l", "white"], ["Dato de las empresas", "s", "grey"]]},
+     "lines": [["de velocidad de *bajada*", "l", "white"], ["Dato de las empresas", "s", "grey"]]},
     {"pill": "MI HIPÓTESIS", "pill_color": "magenta", "lines": [...]},
-    {"lines": [["¿Ventaja real…", "xl", "white"], ["…o humo?", "xl", "magenta"],
+    {"lines": [["¿Ventaja real…", "xl", "white"], ["…o *humo*?", "xl", "magenta"],
                ["Te leo en comentarios ↓", "s", "grey"]]}
   ]
 }
-Sizes: xl | l | m | s.  Colors: white | grey | cyan | violet | magenta | orange.
-"dur" per scene is optional (auto from word count). Keep total 25-45 s.
-No emojis (the font can't draw them); use ↓ → ✓ instead.
+- Words between *asterisks* get a coloured highlighter (1-2 per scene, the key words).
+- Sizes: xl | l | m | s.  Colors: white | grey | cyan | violet | magenta | orange.
+- "big": a short figure ("+20%", "3x", "1.000 M€"); numbers count up.
+- "dur" per scene optional (auto from word count, snapped to the beat). Keep total 25-45 s.
+- No emojis (the font can't draw them); use ↓ → ✓ instead. Keep sentences short.
 """
-import json, math, os, subprocess, sys, tempfile
+import json, os, re, subprocess, sys, tempfile
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, FPS = 1080, 1920, 30
 FONT_DIR = "/usr/share/fonts/opentype/inter/"
-def font(w, s): return ImageFont.truetype(FONT_DIR + f"Inter-{w}.otf", s)
+_fc = {}
+def font(w, s):
+    k = (w, int(s))
+    if k not in _fc: _fc[k] = ImageFont.truetype(FONT_DIR + f"Inter-{w}.otf", max(8, int(s)))
+    return _fc[k]
 
-C = {"white": (255, 255, 255), "grey": (190, 195, 225), "cyan": (0, 229, 255),
-     "violet": (160, 90, 255), "magenta": (255, 40, 180), "orange": (255, 150, 30)}
+C = {"white": (255, 255, 255), "grey": (200, 205, 235), "cyan": (0, 229, 255),
+     "violet": (170, 100, 255), "magenta": (255, 40, 180), "orange": (255, 160, 30)}
 NIGHT = (10, 6, 30)
-SIZES = {"xl": ("Black", 96), "l": ("ExtraBold", 78), "m": ("SemiBold", 58), "s": ("SemiBold", 44)}
+SIZES = {"xl": ("Black", 100), "l": ("ExtraBold", 80), "m": ("Bold", 58), "s": ("SemiBold", 44)}
 HANDLE = "Pablo Trevejo · Teleco & IT"
+BPM = 124
+BEAT = 60 / BPM
 
-def ease(t): t = max(0.0, min(1.0, t)); return 1 - (1 - t) ** 3
+def clamp(x): return max(0.0, min(1.0, x))
+def ease_out(t): t = clamp(t); return 1 - (1 - t) ** 3
+def back_out(t, s=2.2):
+    t = clamp(t); t -= 1; return t * t * ((s + 1) * t + s) + 1
 
+# ---------------- background ----------------
 def lin_grad(w, h, stops, angle):
     a = np.deg2rad(angle); y, x = np.mgrid[0:h, 0:w].astype(np.float32)
     p = x * np.cos(a) + y * np.sin(a); p = (p - p.min()) / (p.max() - p.min())
@@ -48,170 +60,260 @@ def lin_grad(w, h, stops, angle):
     return Image.fromarray(out.astype(np.uint8))
 
 def make_bg(seed):
+    """Oversized background (for slow camera drift)."""
+    BW, BH = int(W * 1.15), int(H * 1.15)
     rng = np.random.default_rng(seed)
-    im = lin_grad(W, H, [(0, (35, 5, 80)), (0.5, NIGHT), (1, (0, 35, 75))], 70).convert("RGBA")
-    bl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(bl)
-    for col, a in [(C["magenta"], 140), (C["cyan"], 120), (C["violet"], 140)]:
-        cx, cy = rng.uniform(0, W), rng.uniform(200, H - 200); r = rng.uniform(380, 560)
+    im = lin_grad(BW, BH, [(0, (45, 5, 95)), (0.5, NIGHT), (1, (0, 40, 85))], rng.uniform(40, 110)).convert("RGBA")
+    bl = Image.new("RGBA", (BW, BH), (0, 0, 0, 0)); d = ImageDraw.Draw(bl)
+    for col, a in [(C["magenta"], 160), (C["cyan"], 140), (C["violet"], 160)]:
+        cx, cy = rng.uniform(0, BW), rng.uniform(200, BH - 200); r = rng.uniform(420, 620)
         d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=col + (a,))
-    im = Image.alpha_composite(im, bl.filter(ImageFilter.GaussianBlur(230)))
-    gl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); g = ImageDraw.Draw(gl)
-    for x in range(0, W, 90): g.line((x, 0, x, H), fill=(255, 255, 255, 14), width=2)
-    for y in range(0, H, 90): g.line((0, y, W, y), fill=(255, 255, 255, 14), width=2)
-    im = Image.alpha_composite(im, gl)
-    # header pill + handle (static)
-    d = ImageDraw.Draw(im)
-    d.rounded_rectangle((80, 140, 470, 212), 36, fill=C["cyan"])
-    d.text((275, 176), "TELECO · HOY", font=font("Black", 36), fill=NIGHT, anchor="mm")
-    d.text((80, H - 100), HANDLE, font=font("SemiBold", 34), fill=C["grey"])
-    return im
+    im = Image.alpha_composite(im, bl.filter(ImageFilter.GaussianBlur(240)))
+    gl = Image.new("RGBA", (BW, BH), (0, 0, 0, 0)); g = ImageDraw.Draw(gl)
+    for x in range(0, BW, 90): g.line((x, 0, x, BH), fill=(255, 255, 255, 16), width=2)
+    for y in range(0, BH, 90): g.line((0, y, BW, y), fill=(255, 255, 255, 16), width=2)
+    return Image.alpha_composite(im, gl).convert("RGB")
 
-def wrap(d, text, f, maxw):
-    lines, cur = [], ""
-    for w in text.split(" "):
-        t = (cur + " " + w).strip()
-        if d.textlength(t, font=f) <= maxw: cur = t
+# ---------------- text layout ----------------
+TOK = re.compile(r"\*([^*]+)\*|(\S+)")
+def tokens(text):
+    """(word, highlighted, glued_to_previous)"""
+    out, prev_end = [], -1
+    for m in TOK.finditer(text):
+        glued = m.start() == prev_end; prev_end = m.end()
+        if m.group(1):
+            for i, w in enumerate(m.group(1).split()): out.append((w, True, glued and i == 0))
+        else: out.append((m.group(2), False, glued))
+    return out
+
+def layout(scene):
+    meas = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+    for scale in [1.0, 0.92, 0.85, 0.78, 0.7, 0.64]:
+        items, y, t0 = [], 470, 0.0
+        if scene.get("pill"):
+            items.append({"kind": "pill", "text": scene["pill"], "col": C[scene.get("pill_color", "cyan")], "y": y, "t": t0})
+            y += 125; t0 += 0.18
+        if scene.get("big"):
+            px = int(250 * scale)
+            items.append({"kind": "big", "text": scene["big"], "px": px, "y": y, "t": t0}); y += int(px * 1.15); t0 += 0.45
+        for text, size, col in scene["lines"]:
+            wgt, px = SIZES[size]; px = int(px * scale); f = font(wgt, px); sp = meas.textlength(" ", font=f)
+            lh = int(px * 1.22); x = 80; line_y = y
+            for w, hl, glued in tokens(text):
+                ww = meas.textlength(w, font=f)
+                if glued and x > 80: x -= sp
+                elif x + ww > W - 80 and x > 80: x = 80; line_y += lh
+                items.append({"kind": "word", "text": w, "hl": hl, "wgt": wgt, "px": px, "col": C[col],
+                              "cx": x + ww / 2, "cy": line_y + px * 0.55, "w": ww, "t": t0})
+                x += ww + sp; t0 += 0.085
+            y = line_y + lh + int(34 * scale); t0 += 0.15
+        if y < H - 240: return items, t0
+    return items, t0
+
+def scene_dur(scene, reveal_end):
+    if scene.get("dur"): d = float(scene["dur"])
+    else:
+        words = sum(len(l[0].split()) for l in scene["lines"]) + len(scene.get("pill", "").split())
+        d = max(reveal_end + 1.6, 1.2 + words / 3.2)
+    half_bar = 2 * BEAT
+    return max(4 * BEAT, round(d / half_bar) * half_bar)   # snap to the beat
+
+# ---------------- drawing ----------------
+def draw_items(lay, items, t, dur, hl_col):
+    d = ImageDraw.Draw(lay)
+    for it in items:
+        lt = t - it["t"]
+        if lt < 0: continue
+        if it["kind"] == "pill":
+            k = back_out(lt / 0.35); f = font("Black", 40); tw = d.textlength(it["text"], font=f)
+            x0 = 80 - int((1 - k) * 420)
+            d.rounded_rectangle((x0, it["y"], x0 + tw + 64, it["y"] + 80), 40, fill=it["col"])
+            d.text((x0 + 32, it["y"] + 40), it["text"], font=f, fill=NIGHT, anchor="lm")
+        elif it["kind"] == "big":
+            k = back_out(lt / 0.45, 3.0); s = 0.4 + 0.6 * k
+            txt = it["text"]; m = re.search(r"\d+(?:[.,]\d+)?", txt)
+            if m and lt < 0.8:
+                num = float(m.group(0).replace(".", "").replace(",", ".")) if "." in m.group(0) and len(m.group(0).split(".")[-1]) == 3 else float(m.group(0).replace(",", "."))
+                cur = num * ease_out(lt / 0.8)
+                s_num = f"{cur:,.0f}".replace(",", ".") if num >= 100 or num == int(num) else f"{cur:.1f}".replace(".", ",")
+                txt = txt[:m.start()] + s_num + txt[m.end():]
+            f = font("Black", it["px"] * s)
+            d.text((80, it["y"] + it["px"] * 0.55), txt, font=f, fill=C["cyan"], anchor="lm")
         else:
-            if cur: lines.append(cur)
-            cur = w
-    if cur: lines.append(cur)
-    return lines
+            k = back_out(lt / 0.28, 2.6); a = clamp(lt / 0.1)
+            if a <= 0: continue
+            s = 0.55 + 0.45 * k; f = font(it["wgt"], it["px"] * s)
+            col = it["col"]
+            if it["hl"]:
+                hk = ease_out((lt - 0.12) / 0.25)
+                if hk > 0:
+                    pad = 10; x0 = it["cx"] - it["w"] / 2 - pad; y0 = it["cy"] - it["px"] * 0.55
+                    d.rounded_rectangle((x0, y0, x0 + (it["w"] + 2 * pad) * hk, y0 + it["px"] * 1.12), 12, fill=hl_col)
+                col = NIGHT if hk > 0.5 else col
+            d.text((it["cx"], it["cy"]), it["text"], font=f, fill=col + (int(255 * a),), anchor="mm")
 
-def antenna(d, t):
+def antenna(d, gt, pulse):
     cx, cy = 905, 300
     d.line((cx, cy, cx, cy + 120), fill=C["cyan"], width=8)
     d.polygon([(cx - 40, cy + 160), (cx + 40, cy + 160), (cx, cy + 40)], outline=C["cyan"], width=6)
-    d.ellipse((cx - 12, cy - 12, cx + 12, cy + 12), fill=C["magenta"])
+    r0 = 12 + 10 * pulse
+    d.ellipse((cx - r0, cy - r0, cx + r0, cy + r0), fill=C["magenta"])
     for i in range(4):
-        r = ((t * 120 + i * 60) % 240) + 30; a = max(0, 1 - r / 270)
-        col = tuple(int(c * a) for c in C["cyan"]) + (int(255 * a),)
-        d.arc((cx - r, cy - r, cx + r, cy + r), 200, 340, fill=col, width=6)
+        r = ((gt * 160 + i * 60) % 240) + 30; a = max(0, 1 - r / 270)
+        d.arc((cx - r, cy - r, cx + r, cy + r), 200, 340, fill=tuple(int(c * a) for c in C["cyan"]), width=6)
 
-def layout(scene, measure):
-    """Return list of drawable items with y positions; shrink fonts if they don't fit."""
-    for scale in [1.0, 0.92, 0.85, 0.78, 0.7]:
-        items, y = [], 470
-        if scene.get("pill"):
-            items.append(("pill", scene["pill"], C[scene.get("pill_color", "cyan")], y)); y += 120
-        if scene.get("big"):
-            f = font("Black", int(260 * scale)); items.append(("big", scene["big"], f, y)); y += int(300 * scale)
-        for text, size, col in scene["lines"]:
-            wgt, px = SIZES[size]; f = font(wgt, int(px * scale))
-            ls = wrap(measure, text, f, W - 170); lh = int(f.size * 1.2)
-            items.append(("text", ls, f, C[col], y, lh)); y += lh * len(ls) + int(40 * scale)
-        if y < H - 230: return items
-    return items
-
-def auto_dur(scene):
-    words = sum(len(l[0].split()) for l in scene["lines"]) + len(scene.get("pill", "").split())
-    return max(3.5, min(8.0, 1.6 + words / 3.0))
-
-def render_scene(bg, scene, start, total, out):
-    dur = scene.get("dur") or auto_dur(scene)
-    meas = ImageDraw.Draw(Image.new("RGB", (1, 1)))
-    items = layout(scene, meas)
+def render_scene(bg, scene, start, total, idx, out, rng):
+    items, reveal_end = layout(scene); dur = scene_dur(scene, reveal_end)
+    hl_col = [C["cyan"], C["magenta"], C["orange"], C["violet"]][idx % 4]
     n = int(round(dur * FPS)); tmp = out + ".part.mp4"
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                           "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
                           "-crf", "20", "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
+    BW, BH = bg.size
+    shake = [(rng.uniform(-1, 1), rng.uniform(-1, 1)) for _ in range(8)]
     for k in range(n):
         t = k / FPS; gt = start + t
-        im = bg.copy(); d = ImageDraw.Draw(im); antenna(d, gt)
-        out_a = ease((t - (dur - 0.3)) / 0.3)
-        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
-        delay = 0.0
-        for it in items:
-            k_ = ease((t - delay) / 0.45); a = k_ * (1 - out_a); dy = int((1 - k_) * 60)
-            if a > 0:
-                A = int(255 * a)
-                if it[0] == "pill":
-                    f = font("Black", 40); tw = ld.textlength(it[1], font=f)
-                    ld.rounded_rectangle((80, it[3] + dy, 80 + tw + 64, it[3] + dy + 78), 39, fill=it[2] + (A,))
-                    ld.text((112, it[3] + dy + 39), it[1], font=f, fill=NIGHT + (A,), anchor="lm")
-                elif it[0] == "big":
-                    s = 0.75 + 0.25 * k_; f = font("Black", int(it[2].size * s))
-                    ld.text((80, it[3]), it[1], font=f, fill=C["cyan"] + (A,))
-                else:
-                    _, ls, f, col, y, lh = it; yy = y + dy
-                    for ln in ls: ld.text((80, yy), ln, font=f, fill=col + (A,)); yy += lh
-            delay += 0.5 if it[0] != "text" else 0.7
-        glow = lay.filter(ImageFilter.GaussianBlur(14))
-        im = Image.alpha_composite(Image.alpha_composite(im, glow), lay)
-        d = ImageDraw.Draw(im)
-        d.rectangle((0, H - 14, W, H), fill=(30, 25, 60))
-        d.rectangle((0, H - 14, int(W * gt / total), H), fill=C["magenta"])
-        p.stdin.write(im.convert("RGB").tobytes())
+        beat_ph = (gt % BEAT) / BEAT; pulse = np.exp(-beat_ph * 6)
+        # camera drift + zoom punch at scene start
+        ox = int((BW - W) / 2 + np.sin(gt * 0.35) * (BW - W) * 0.4)
+        oy = int((BH - H) / 2 + np.cos(gt * 0.27) * (BH - H) * 0.4)
+        frame = bg.crop((ox, oy, ox + W, oy + H)).convert("RGBA")
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        draw_items(lay, items, t, dur, hl_col)
+        # quick exit: slide up + fade in the last 0.18 s
+        ex = ease_out((t - (dur - 0.18)) / 0.18)
+        if ex > 0:
+            lay = lay.transform((W, H), Image.AFFINE, (1, 0, 0, 0, 1, int(ex * 140)))
+            lay.putalpha(lay.getchannel("A").point(lambda v: int(v * (1 - ex))))
+        glow = lay.filter(ImageFilter.GaussianBlur(16))
+        frame = Image.alpha_composite(Image.alpha_composite(frame, glow), lay)
+        d = ImageDraw.Draw(frame)
+        antenna(d, gt, pulse)
+        d.rounded_rectangle((80, 140, 470, 212), 36, fill=C["cyan"])
+        d.text((275, 176), "TELECO · HOY", font=font("Black", 36), fill=NIGHT, anchor="mm")
+        d.text((80, H - 100), HANDLE, font=font("SemiBold", 34), fill=C["grey"])
+        d.rectangle((0, H - 16, W, H), fill=(30, 25, 60))
+        d.rectangle((0, H - 16, int(W * gt / total), H), fill=C["magenta"])
+        frame = frame.convert("RGB")
+        # zoom punch + shake + flash on the cut
+        if t < 0.25:
+            z = 1 + 0.09 * (1 - ease_out(t / 0.25))
+            zw, zh = int(W / z), int(H / z); i_ = min(len(shake) - 1, k)
+            sx = int(shake[i_][0] * 18 * (1 - t / 0.25)); sy = int(shake[i_][1] * 18 * (1 - t / 0.25))
+            x0 = (W - zw) // 2 + sx; y0 = (H - zh) // 2 + sy
+            frame = frame.crop((x0, y0, x0 + zw, y0 + zh)).resize((W, H), Image.BILINEAR)
+        if t < 0.12 and idx > 0:
+            frame = Image.blend(frame, Image.new("RGB", (W, H), (255, 255, 255)), 0.55 * (1 - t / 0.12))
+        # subtle beat flash
+        frame = Image.blend(frame, Image.new("RGB", (W, H), (255, 255, 255)), 0.035 * pulse)
+        p.stdin.write(frame.tobytes())
     p.stdin.close()
     if p.wait() != 0: raise SystemExit("ffmpeg failed")
     os.rename(tmp, out)
     return dur
 
-# ---------------- music ----------------
-def music(path, dur, seed):
+# ---------------- music (124 BPM, sidechained house/pop) ----------------
+def music(path, total, cuts, seed):
     from scipy.signal import butter, lfilter
-    SR = 44100; rng = np.random.default_rng(seed)
-    progs = [[[57, 60, 64, 69], [53, 57, 60, 65], [48, 55, 60, 64], [55, 59, 62, 67]],
-             [[50, 57, 62, 65], [46, 53, 58, 62], [48, 55, 60, 64], [45, 52, 57, 60]],
-             [[52, 59, 64, 67], [48, 55, 60, 64], [55, 62, 67, 71], [50, 57, 62, 66]],
-             [[53, 60, 65, 69], [55, 62, 67, 70], [57, 64, 69, 72], [52, 59, 64, 67]]]
-    prog = progs[seed % len(progs)]; bpm = [96, 100, 104, 110][seed // 4 % 4]; beat = 60 / bpm; bar = 4 * beat
-    N = int(SR * dur); out = np.zeros((N, 2))
-    note = lambda m: 440 * 2 ** ((m - 69) / 12)
-    def lp(x, fc): b, a = butter(2, fc / (SR / 2), "low"); return lfilter(b, a, x)
-    for i in range(int(dur / (2 * bar)) + 1):
-        st = int(i * 2 * bar * SR)
-        if st >= N: break
-        en = min(N, st + int(2 * bar * SR)); tt = np.arange(en - st) / SR
-        env = np.minimum(1, tt / 0.6) * np.minimum(1, np.maximum(0, (2 * bar - tt) / 0.4))
-        for m in prog[i % 4]:
-            for det, pan in [(-0.12, 0.3), (0.12, 0.7)]:
-                ff = note(m) * 2 ** (det / 12)
-                w = lp(sum(np.sin(2 * np.pi * ff * k * tt) / k for k in range(1, 6)), 1800) * env * 0.035
-                out[st:en, 0] += w * (1 - pan); out[st:en, 1] += w * pan
-    for k in range(int(dur / (beat / 2))):
-        s = k * beat / 2; st = int(s * SR); ln = int(beat / 2 * SR * 0.9)
-        if st + ln > N: break
-        tt = np.arange(ln) / SR; f = note(prog[int(s // (2 * bar)) % 4][0] - 12)
-        out[st:st + ln] += ((np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(4 * np.pi * f * tt)) * np.exp(-tt * 6) * 0.18)[:, None]
-    pat = [0, 2, 3, 1, 2, 3, 1, 2] if seed % 2 == 0 else [0, 1, 2, 3, 2, 1, 3, 2]
-    for k in range(int(dur / (beat / 4))):
-        s = k * beat / 4
-        if s < 2 * bar: continue
-        st = int(s * SR); ln = int(0.35 * SR)
-        if st + ln > N: break
-        tt = np.arange(ln) / SR; m = prog[int(s // (2 * bar)) % 4][pat[k % 8]] + 12
-        w = np.sin(2 * np.pi * note(m) * tt) * np.exp(-tt * 9) * 0.05; pan = 0.3 if k % 2 else 0.7
-        out[st:st + ln, 0] += w * (1 - pan); out[st:st + ln, 1] += w * pan
-    for k in range(int(dur / beat)):
-        s = k * beat
-        if s < bar: continue
-        st = int(s * SR); ln = int(0.3 * SR)
-        if st + ln < N:
-            tt = np.arange(ln) / SR; ph = 2 * np.pi * np.cumsum(50 + 90 * np.exp(-tt * 30)) / SR
-            out[st:st + ln] += (np.sin(ph) * np.exp(-tt * 9) * 0.45)[:, None]
-        hs = int((s + beat / 2) * SR); ln = int(0.06 * SR)
-        if hs + ln < N:
-            b, a = butter(2, 7000 / (SR / 2), "high"); nz = lfilter(b, a, rng.standard_normal(ln))
-            out[hs:hs + ln] += (nz * np.exp(-np.arange(ln) / SR * 60) * 0.05)[:, None]
-        if k % 2 == 1:
-            ln = int(0.18 * SR)
-            if st + ln < N:
-                b, a = butter(2, [1200 / (SR / 2), 4000 / (SR / 2)], "band"); nz = lfilter(b, a, rng.standard_normal(ln))
-                out[st:st + ln] += (nz * np.exp(-np.arange(ln) / SR * 22) * 0.12)[:, None]
-    fade = np.ones(N); fi, fo = int(0.5 * SR), int(2 * SR)
-    fade[:fi] = np.linspace(0, 1, fi); fade[-fo:] = np.linspace(1, 0, fo)
-    out = np.tanh(out * fade[:, None] * 1.2); out = out / np.max(np.abs(out)) * 0.6
     from scipy.io import wavfile
+    SR = 44100; rng = np.random.default_rng(seed + 100)
+    N = int(SR * total) + SR; out = np.zeros((N, 2)); t_all = np.arange(N) / SR
+    key = [0, 2, -3, 5, -2, 3, -5, 1][seed % 8]
+    progs = [[(57, "m"), (53, "M"), (48, "M"), (55, "M")], [(57, "m"), (55, "M"), (53, "M"), (55, "M")],
+             [(50, "m"), (58, "M"), (53, "M"), (48, "M")], [(52, "m"), (48, "M"), (55, "M"), (50, "M")]]
+    prog = [(r + key, q) for r, q in progs[(seed // 2) % 4]]
+    bar = 4 * BEAT
+    note = lambda m: 440 * 2 ** ((m - 69) / 12)
+    chord = lambda r, q: [r, r + (3 if q == "m" else 4), r + 7, r + 12]
+    def bf(x, lo=None, hi=None, order=2):
+        if lo and hi: b, a = butter(order, [lo / (SR / 2), hi / (SR / 2)], "band")
+        elif lo: b, a = butter(order, lo / (SR / 2), "high")
+        else: b, a = butter(order, hi / (SR / 2), "low")
+        return lfilter(b, a, x)
+    def saw(f, tt): return 2 * ((f * tt) % 1.0) - 1
+    def add(st, sig, g=1.0, pan=0.5):
+        st = int(st * SR); en = min(N, st + len(sig))
+        if st >= N or en <= st: return
+        out[st:en, 0] += sig[:en - st] * g * (1 - pan)
+        out[st:en, 1] += sig[:en - st] * g * pan
+    # sidechain envelope from kicks
+    sc = np.ones(N)
+    nbeats = int(total / BEAT) + 1
+    for b in range(nbeats):
+        st = int(b * BEAT * SR); ln = int(BEAT * SR); tt = np.arange(min(ln, N - st)) / SR
+        sc[st:st + len(tt)] = 1 - 0.75 * np.exp(-tt * 9)
+    # pads (supersaw chords)
+    pads = np.zeros(N)
+    for i in range(int(total / bar) + 1):
+        r, q = prog[i % 4]; st = int(i * bar * SR); en = min(N, int((i + 1) * bar * SR)); tt = t_all[st:en] - i * bar
+        seg = np.zeros(en - st)
+        for m in chord(r, q):
+            for det in (-0.15, -0.05, 0.05, 0.15): seg += saw(note(m) * 2 ** (det / 12), tt + rng.uniform(0, 1))
+        pads[st:en] += seg * np.minimum(1, tt / 0.02)
+    pads = bf(pads, hi=2600) * sc * 0.016
+    out[:, 0] += pads; out[:, 1] += pads
+    # offbeat bass
+    for b in range(nbeats):
+        s = b * BEAT + BEAT / 2; r, _ = prog[int(s // bar) % 4]; ln = int(BEAT / 2 * SR * 0.85)
+        tt = np.arange(ln) / SR; sig = bf(saw(note(r - 12), tt), hi=700) * np.exp(-tt * 5)
+        sig += np.sin(2 * np.pi * note(r - 24) * tt) * np.exp(-tt * 4) * 0.8
+        add(s, sig, 0.32)
+    # kick
+    for b in range(nbeats):
+        tt = np.arange(int(0.35 * SR)) / SR
+        ph = 2 * np.pi * np.cumsum(45 + 110 * np.exp(-tt * 35)) / SR
+        sig = np.sin(ph) * np.exp(-tt * 7) + bf(rng.standard_normal(len(tt)), lo=3000) * np.exp(-tt * 300) * 0.3
+        add(b * BEAT, sig, 0.75)
+    # clap on 2 & 4, hats
+    for b in range(nbeats):
+        if b % 2 == 1:
+            ln = int(0.22 * SR); tt = np.arange(ln) / SR
+            nz = bf(rng.standard_normal(ln), 1000, 5000); env = np.exp(-tt * 18)
+            for o in (0, 0.012, 0.024): add(b * BEAT + o, nz * env, 0.16)
+        ln = int(0.12 * SR); tt = np.arange(ln) / SR
+        add(b * BEAT + BEAT / 2, bf(rng.standard_normal(ln), lo=8000) * np.exp(-tt * 25), 0.12, 0.6)
+        for q in (0.25, 0.75):
+            ln = int(0.03 * SR); tt = np.arange(ln) / SR
+            add(b * BEAT + q * BEAT, bf(rng.standard_normal(ln), lo=9000) * np.exp(-tt * 120), 0.06, 0.4)
+    # lead hook (pluck), from 2nd scene on
+    motifs = [[0, 0, 7, 0, 10, 0, 7, 5], [12, 10, 7, 0, 7, 10, 12, 15], [0, 3, 7, 10, 7, 3, 0, -2], [7, 7, 10, 12, 10, 7, 5, 3]]
+    mot = motifs[seed % 4]; lead_start = cuts[1] if len(cuts) > 1 else 0
+    for k in range(int(total / (BEAT / 2))):
+        s = k * BEAT / 2
+        if s < lead_start or s > total - 1.0: continue
+        r, q = prog[int(s // bar) % 4]; m = r + 12 + mot[k % 8] + (0 if q == "m" else 0)
+        ln = int(0.22 * SR); tt = np.arange(ln) / SR
+        sig = bf(saw(note(m), tt) + 0.5 * saw(note(m) * 1.005, tt), hi=3500) * np.exp(-tt * 12)
+        add(s, sig, 0.07, 0.35 if k % 2 else 0.65)
+    # risers before cuts + impacts on cuts
+    for c in cuts[1:]:
+        rl = 2 * BEAT; st = c - rl
+        if st < 0: continue
+        ln = int(rl * SR); tt = np.arange(ln) / SR; ramp = (tt / rl) ** 2
+        nz = rng.standard_normal(ln); nz = bf(nz, lo=1500) * ramp * 0.22
+        sw = np.sin(2 * np.pi * np.cumsum(300 + 1500 * ramp) / SR) * ramp * 0.05
+        add(st, nz + sw, 1.0)
+    for c in cuts:
+        ln = int(1.2 * SR); tt = np.arange(ln) / SR
+        boom = np.sin(2 * np.pi * np.cumsum(40 + 60 * np.exp(-tt * 10)) / SR) * np.exp(-tt * 3)
+        crash = bf(rng.standard_normal(ln), lo=4000) * np.exp(-tt * 4) * 0.35
+        add(c, boom * 0.5 + crash * 0.5, 0.8)
+    out = out[:int(SR * total)]
+    fo = int(1.2 * SR); out[-fo:] *= np.linspace(1, 0, fo)[:, None]
+    out = np.tanh(out * 1.8); out = out / np.max(np.abs(out)) * 0.92
     wavfile.write(path, SR, (out * 32767).astype(np.int16))
 
 def main():
     spec = json.load(open(sys.argv[1])); outp = sys.argv[2]; seed = int(spec.get("seed", 0))
-    scenes = spec["scenes"]; total = sum(s.get("dur") or auto_dur(s) for s in scenes)
-    bg = make_bg(seed); tmpd = tempfile.mkdtemp(); files = []; start = 0.0
+    rng = np.random.default_rng(seed)
+    scenes = spec["scenes"]
+    durs = [scene_dur(s, layout(s)[1]) for s in scenes]; total = sum(durs)
+    bg = make_bg(seed); tmpd = tempfile.mkdtemp(); files = []; start = 0.0; cuts = []
     for i, sc in enumerate(scenes):
-        f = os.path.join(tmpd, f"s{i}.mp4"); start += render_scene(bg, sc, start, total, f); files.append(f)
+        f = os.path.join(tmpd, f"s{i}.mp4"); cuts.append(start)
+        start += render_scene(bg, sc, start, total, i, f, rng); files.append(f)
     lst = os.path.join(tmpd, "list.txt"); open(lst, "w").write("".join(f"file '{f}'\n" for f in files))
-    wav = os.path.join(tmpd, "m.wav"); music(wav, total, seed)
+    wav = os.path.join(tmpd, "m.wav"); music(wav, total, cuts, seed)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-i", wav,
                     "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest",
                     outp + ".part.mp4"], check=True)
