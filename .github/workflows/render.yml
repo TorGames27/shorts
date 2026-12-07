@@ -46,7 +46,7 @@ jobs:
         if: steps.pending.outputs.count != '0'
         env:
           TTS_ENGINE: edge
-          TTS_RATE: "+8%"
+          TTS_RATE: "-6%"
         run: |
           set -e
           VOICES=(es-ES-AlvaroNeural es-ES-ElviraNeural es-ES-XimenaNeural es-MX-JorgeNeural)

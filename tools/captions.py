@@ -161,7 +161,7 @@ def render(spec, outp):
         say = sc.get("say") or " ".join(clean(l[0]) for l in sc["lines"])
         wav = os.path.join(tmpd, f"n{i}.wav"); ad = tts(say, wav)
         speech = ad if ad else max(2.2, sum(len(c) for c in ch) / 2.6)
-        dur = speech + 0.35
+        dur = speech + 0.8   # pausa para asimilar cada escena
         weights = [max(1.0, sum(len(w[0]) for w in c) / 5) for c in ch]
         tot = sum(weights); times, acc = [], 0.08
         for wgt in weights: times.append(acc); acc += speech * wgt / tot
