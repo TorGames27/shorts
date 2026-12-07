@@ -11,6 +11,8 @@ W, H, FPS = M.W, M.H, M.FPS
 def _dur(wav):
     with wave.open(wav) as w: return w.getnframes() / w.getframerate()
 
+VOICE = None   # set per video by render() from spec["voice"]
+
 def tts(text, out_wav):
     """Narrate text into out_wav. Engine from env TTS_ENGINE: edge | kokoro | piper.
     Returns duration in s, or None if no engine is available (video is then made without voice)."""
@@ -18,7 +20,7 @@ def tts(text, out_wav):
     try:
         if eng == "edge":
             mp3 = out_wav + ".mp3"
-            r = subprocess.run(["edge-tts", "--voice", os.environ.get("TTS_VOICE", "es-ES-AlvaroNeural"),
+            r = subprocess.run(["edge-tts", "--voice", VOICE or os.environ.get("TTS_VOICE", "es-ES-AlvaroNeural"),
                                 "--rate", os.environ.get("TTS_RATE", "+8%"), "--text", text, "--write-media", mp3],
                                capture_output=True)
             if r.returncode != 0: return None
@@ -148,6 +150,7 @@ def draw_chunk(lay, words, k, accent):
         y += lh
 
 def render(spec, outp):
+    global VOICE; VOICE = spec.get("voice")
     seed = int(spec.get("seed", 0)); rng = np.random.default_rng(seed)
     tmpd = tempfile.mkdtemp(); scenes = spec["scenes"]
     # 1) narration + timings

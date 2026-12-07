@@ -1,8 +1,11 @@
 name: Render Shorts (con voz)
 
+# Se lanza al subir un guion y, por si GitHub no lo lanza, también cada 10 minutos.
 on:
   push:
     paths: ["specs/**.json"]
+  schedule:
+    - cron: "*/10 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -21,37 +24,54 @@ jobs:
         with:
           fetch-depth: 1
 
+      - name: ¿Hay vídeos pendientes?
+        id: pending
+        run: |
+          n=0
+          for spec in specs/*.json; do [ -f "videos/$(basename "$spec" .json).mp4" ] || n=$((n+1)); done
+          echo "count=$n" >> "$GITHUB_OUTPUT"; echo "Pendientes: $n"
+
+      - uses: actions/setup-python@v5
+        if: steps.pending.outputs.count != '0'
+        with:
+          python-version: "3.11"
+
       - name: Dependencias
+        if: steps.pending.outputs.count != '0'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-          pip install -q numpy scipy pillow piper-tts
+          pip install -q numpy scipy pillow edge-tts
 
-      - name: Voz en español (Piper, es_ES davefx)
-        run: |
-          mkdir -p ~/voices && cd ~/voices
-          base=https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/davefx/medium
-          curl -sSLfO $base/es_ES-davefx-medium.onnx
-          curl -sSLfO $base/es_ES-davefx-medium.onnx.json
-
-      - name: Generar vídeos pendientes
+      - name: Generar vídeos pendientes (voces Microsoft en rotación)
+        if: steps.pending.outputs.count != '0'
         env:
-          PIPER_MODEL: /home/runner/voices/es_ES-davefx-medium.onnx
+          TTS_ENGINE: edge
+          TTS_RATE: "+8%"
         run: |
           set -e
+          VOICES=(es-ES-AlvaroNeural es-ES-ElviraNeural es-ES-XimenaNeural es-MX-JorgeNeural)
           for spec in specs/*.json; do
             name=$(basename "$spec" .json)
-            if [ ! -f "videos/$name.mp4" ]; then
-              echo "::group::$name"
-              python3 tools/make_short.py "$spec" "videos/$name.mp4"
-              echo "::endgroup::"
-            fi
+            [ -f "videos/$name.mp4" ] && continue
+            n=$(ls videos/*.mp4 2>/dev/null | wc -l)
+            v=$(python3 -c "import json,sys; print(json.load(open('$spec')).get('voice',''))")
+            [ -n "$v" ] || v=${VOICES[$((n % 4))]}
+            python3 - "$spec" "$v" <<'PY'
+          import json, sys
+          s = json.load(open(sys.argv[1])); s["voice"] = sys.argv[2]
+          json.dump(s, open(sys.argv[1], "w"), ensure_ascii=False, indent=1)
+          PY
+            echo "::group::$name ($v)"
+            python3 tools/make_short.py "$spec" "videos/$name.mp4"
+            echo "::endgroup::"
           done
 
       - name: Subir vídeos
+        if: steps.pending.outputs.count != '0'
         run: |
           git config user.name "shorts-bot"
           git config user.email "shorts-bot@users.noreply.github.com"
-          git add videos
+          git add videos specs
           if git diff --cached --quiet; then echo "Nada nuevo"; exit 0; fi
-          git commit -m "Render: $(git diff --cached --name-only | xargs -n1 basename | tr '\n' ' ')"
+          git commit -m "Render: $(git diff --cached --name-only -- videos | xargs -n1 basename | tr '\n' ' ')"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
