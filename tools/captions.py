@@ -195,7 +195,7 @@ def render(spec, outp):
                 if p["big"] and ci == 0:
                     d = ImageDraw.Draw(lay); txt = p["chunks"][0][0][0]
                     m = re.search(r"\d+(?:[.,]\d+)?", txt)
-                    if m and kk < 4:
+                    if m and kk < 4 and not re.fullmatch(r"(19|20)\d\d", m.group(0)):   # years don't count up
                         num = float(m.group(0).replace(",", ".")); cur = num * M.ease_out(kk / 4)
                         txt = txt[:m.start()] + (f"{cur:.0f}" if num == int(num) else f"{cur:.1f}".replace(".", ",")) + txt[m.end():]
                     s = .5 + .5 * M.back_out(kk, 3); f = M.font("Black", 300 * s)
