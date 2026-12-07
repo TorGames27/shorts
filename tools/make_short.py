@@ -6,6 +6,7 @@ Usage:  python3 tools/make_short.py spec.json out.mp4
 spec.json:
 {
   "seed": 7,                                   # 0-15: varies key, chords, melody, background
+  "theme": "sunset",                           # optional: neon|sunset|ocean|matrix|fire|candy (default: by seed)
   "scenes": [
     {"lines": [["La IA ya no vive solo en el *data center*.", "xl", "white"],
                ["Ahora está entrando en la *antena*.", "xl", "cyan"]]},
@@ -40,6 +41,26 @@ def font(w, s):
 C = {"white": (255, 255, 255), "grey": (200, 205, 235), "cyan": (0, 229, 255),
      "violet": (170, 100, 255), "magenta": (255, 40, 180), "orange": (255, 160, 30)}
 NIGHT = (10, 6, 30)
+# Colour themes: the names cyan/violet/magenta/orange in specs map to each theme's 4 accents,
+# so every video (and every scene background) looks different. Chosen by "theme" or seed.
+THEMES = [
+    {"name": "neon",   "a": [(0, 229, 255), (170, 100, 255), (255, 40, 180), (255, 160, 30)],
+     "bg": [(45, 5, 95), (10, 6, 30), (0, 40, 85)]},
+    {"name": "sunset", "a": [(255, 170, 40), (255, 80, 120), (255, 60, 60), (255, 220, 90)],
+     "bg": [(90, 20, 60), (25, 5, 30), (110, 40, 10)]},
+    {"name": "ocean",  "a": [(0, 255, 200), (60, 140, 255), (0, 200, 255), (180, 255, 120)],
+     "bg": [(0, 50, 80), (2, 12, 30), (0, 80, 90)]},
+    {"name": "matrix", "a": [(60, 255, 120), (0, 220, 255), (200, 255, 60), (255, 255, 255)],
+     "bg": [(0, 45, 20), (3, 12, 8), (0, 60, 50)]},
+    {"name": "fire",   "a": [(255, 200, 0), (255, 90, 0), (255, 40, 80), (255, 240, 150)],
+     "bg": [(80, 10, 0), (20, 4, 4), (90, 30, 0)]},
+    {"name": "candy",  "a": [(255, 120, 220), (120, 200, 255), (190, 120, 255), (255, 230, 100)],
+     "bg": [(70, 20, 90), (15, 8, 35), (20, 50, 100)]},
+]
+def apply_theme(th):
+    C["cyan"], C["violet"], C["magenta"], C["orange"] = th["a"]
+    global BG_STOPS; BG_STOPS = th["bg"]
+BG_STOPS = THEMES[0]["bg"]
 SIZES = {"xl": ("Black", 100), "l": ("ExtraBold", 80), "m": ("Bold", 58), "s": ("SemiBold", 44)}
 HANDLE = "Pablo Trevejo · Teleco & IT"
 BPM = 124
@@ -63,9 +84,11 @@ def make_bg(seed):
     """Oversized background (for slow camera drift)."""
     BW, BH = int(W * 1.15), int(H * 1.15)
     rng = np.random.default_rng(seed)
-    im = lin_grad(BW, BH, [(0, (45, 5, 95)), (0.5, NIGHT), (1, (0, 40, 85))], rng.uniform(40, 110)).convert("RGBA")
+    im = lin_grad(BW, BH, [(0, BG_STOPS[0]), (0.5, BG_STOPS[1]), (1, BG_STOPS[2])], rng.uniform(20, 160)).convert("RGBA")
     bl = Image.new("RGBA", (BW, BH), (0, 0, 0, 0)); d = ImageDraw.Draw(bl)
-    for col, a in [(C["magenta"], 160), (C["cyan"], 140), (C["violet"], 160)]:
+    order = [(C["magenta"], 160), (C["cyan"], 140), (C["violet"], 160), (C["orange"], 120)]
+    rng.shuffle(order)
+    for col, a in order[:3]:
         cx, cy = rng.uniform(0, BW), rng.uniform(200, BH - 200); r = rng.uniform(420, 620)
         d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=col + (a,))
     im = Image.alpha_composite(im, bl.filter(ImageFilter.GaussianBlur(240)))
@@ -300,16 +323,19 @@ def music(path, total, cuts, seed):
         add(c, boom * 0.5 + crash * 0.5, 0.8)
     out = out[:int(SR * total)]
     fo = int(1.2 * SR); out[-fo:] *= np.linspace(1, 0, fo)[:, None]
-    out = np.tanh(out * 1.8); out = out / np.max(np.abs(out)) * 0.92
+    out = np.tanh(out * 1.8); out = out / np.max(np.abs(out)) * 0.45   # background level (~-19 dB mean)
     wavfile.write(path, SR, (out * 32767).astype(np.int16))
 
 def main():
     spec = json.load(open(sys.argv[1])); outp = sys.argv[2]; seed = int(spec.get("seed", 0))
+    th = next((t for t in THEMES if t["name"] == spec.get("theme")), THEMES[seed % len(THEMES)])
+    apply_theme(th)
     rng = np.random.default_rng(seed)
     scenes = spec["scenes"]
     durs = [scene_dur(s, layout(s)[1]) for s in scenes]; total = sum(durs)
-    bg = make_bg(seed); tmpd = tempfile.mkdtemp(); files = []; start = 0.0; cuts = []
+    tmpd = tempfile.mkdtemp(); files = []; start = 0.0; cuts = []
     for i, sc in enumerate(scenes):
+        bg = make_bg(seed * 31 + i)          # new colour layout every scene
         f = os.path.join(tmpd, f"s{i}.mp4"); cuts.append(start)
         start += render_scene(bg, sc, start, total, i, f, rng); files.append(f)
     lst = os.path.join(tmpd, "list.txt"); open(lst, "w").write("".join(f"file '{f}'\n" for f in files))
