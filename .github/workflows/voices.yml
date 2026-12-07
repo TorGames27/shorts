@@ -3,6 +3,7 @@ name: Muestras de voz
 on:
   push:
     paths: ["samples/texto.txt", ".github/workflows/voices.yml"]
+  workflow_dispatch:
 
 permissions:
   contents: write
