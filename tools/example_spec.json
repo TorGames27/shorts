@@ -1,7 +1,12 @@
 {"seed": 5, "scenes": [
- {"lines": [["La IA ya no vive solo en el *data center*.", "xl", "white"], ["Ahora está entrando en la *antena*.", "xl", "cyan"]]},
- {"pill": "QUÉ ES AI-RAN", "pill_color": "violet", "lines": [["Redes de acceso radio con *IA integrada*.", "l", "white"], ["La estación base decide en tiempo real cómo transmitir a cada móvil.", "m", "grey"]]},
- {"pill": "ORANGE ESPAÑA + ERICSSON", "big": "+20%", "lines": [["de velocidad de *bajada*", "l", "white"], ["Prueba en 5G Standalone cerca de Madrid.", "m", "grey"], ["Dato aportado por las empresas", "s", "grey"]]},
- {"pill": "MI HIPÓTESIS", "pill_color": "magenta", "lines": [["Lo importante no es el +20%.", "l", "white"], ["Si la antena se vuelve un *mini data center*, la operadora vende algo más que conectividad.", "m", "grey"], ["…y compite con los *hiperescalares*.", "l", "white"]]},
- {"lines": [["¿Ventaja real para las operadoras…", "xl", "white"], ["…o la próxima *promesa* del 5G?", "xl", "white"], ["Te leo en comentarios ↓", "s", "grey"]]}
+ {"lines": [["La IA ya no vive solo en el *data center*. Ahora entra en la *antena*.", "xl", "white"]],
+  "say": "La inteligencia artificial ya no vive solo en el centro de datos. Ahora está entrando en la antena."},
+ {"pill": "QUÉ ES AI-RAN", "pill_color": "violet", "lines": [["Redes de radio con *IA integrada* que deciden en tiempo real.", "l", "white"]],
+  "say": "Se llama ai ran: redes de acceso radio con inteligencia artificial integrada, que deciden en tiempo real cómo transmitir a cada móvil."},
+ {"pill": "ORANGE ESPAÑA + ERICSSON", "big": "+20%", "lines": [["de velocidad de *bajada* en 5G", "l", "white"]],
+  "say": "Orange España y Ericsson la han probado cerca de Madrid, y según las empresas la velocidad de bajada sube más de un veinte por ciento."},
+ {"pill": "MI HIPÓTESIS", "pill_color": "magenta", "lines": [["La antena se vuelve un *mini data center*.", "l", "white"], ["Y compite con los *hiperescalares*.", "l", "white"]],
+  "say": "Mi hipótesis: lo importante no es la velocidad. Si la antena se convierte en un pequeño centro de datos, la operadora puede competir con los gigantes de la nube."},
+ {"lines": [["¿Ventaja real o *humo*?", "xl", "white"], ["Te leo en comentarios ↓", "m", "white"]],
+  "say": "¿Ventaja real para las operadoras, o la próxima promesa del cinco G? Te leo en comentarios."}
 ]}
