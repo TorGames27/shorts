@@ -13,10 +13,14 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
       - name: Dependencias
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng > /dev/null
-          pip install -q edge-tts kokoro soundfile numpy
+          pip install -q edge-tts soundfile numpy
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch kokoro || echo "kokoro no disponible"
       - name: Generar muestras
         run: |
           T="$(cat samples/texto.txt)"
@@ -24,7 +28,7 @@ jobs:
           for v in es-ES-AlvaroNeural es-ES-ElviraNeural es-ES-XimenaNeural es-MX-JorgeNeural; do
             edge-tts --voice $v --rate +8% --text "$T" --write-media "voz-edge-$v.mp3" || echo "fallo $v"
           done
-          python3 - <<'PY'
+          python3 - <<'PY' || true
           import numpy as np, soundfile as sf
           from kokoro import KPipeline
           T = open("texto.txt").read()
@@ -35,7 +39,7 @@ jobs:
                   sf.write(f"voz-kokoro-{v}.wav", a, 24000)
               except Exception as e: print("fallo", v, e)
           PY
-          for f in voz-kokoro-*.wav; do ffmpeg -y -loglevel error -i "$f" -b:a 128k "${f%.wav}.mp3" && rm "$f"; done
+          for f in voz-kokoro-*.wav; do [ -f "$f" ] || continue; ffmpeg -y -loglevel error -i "$f" -b:a 128k "${f%.wav}.mp3" && rm "$f"; done
           ls -la
       - name: Subir
         run: |
