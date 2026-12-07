@@ -8,15 +8,41 @@ import make_short as M
 W, H, FPS = M.W, M.H, M.FPS
 
 # ---------------- narration (Piper TTS, available in GitHub Actions) ----------------
+def _dur(wav):
+    with wave.open(wav) as w: return w.getnframes() / w.getframerate()
+
 def tts(text, out_wav):
-    """Return duration in s, or None if no TTS engine is available."""
-    model = os.environ.get("PIPER_MODEL")
-    if not model or not os.path.exists(model): return None
-    r = subprocess.run(["piper", "--model", model, "--output_file", out_wav, "--length_scale",
-                        os.environ.get("PIPER_SPEED", "0.92"), "--sentence_silence", "0.15"],
-                       input=text.encode(), capture_output=True)
-    if r.returncode != 0 or not os.path.exists(out_wav): return None
-    with wave.open(out_wav) as w: return w.getnframes() / w.getframerate()
+    """Narrate text into out_wav. Engine from env TTS_ENGINE: edge | kokoro | piper.
+    Returns duration in s, or None if no engine is available (video is then made without voice)."""
+    eng = os.environ.get("TTS_ENGINE", "piper")
+    try:
+        if eng == "edge":
+            mp3 = out_wav + ".mp3"
+            r = subprocess.run(["edge-tts", "--voice", os.environ.get("TTS_VOICE", "es-ES-AlvaroNeural"),
+                                "--rate", os.environ.get("TTS_RATE", "+8%"), "--text", text, "--write-media", mp3],
+                               capture_output=True)
+            if r.returncode != 0: return None
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-ar", "44100", "-ac", "1", out_wav], check=True)
+            return _dur(out_wav)
+        if eng == "kokoro":
+            from kokoro import KPipeline
+            import soundfile as sf
+            global _KP
+            if "_KP" not in globals(): _KP = KPipeline(lang_code="e")
+            audio = [a for _, _, a in _KP(text, voice=os.environ.get("TTS_VOICE", "em_alex"),
+                                           speed=float(os.environ.get("TTS_SPEED", "1.05")))]
+            if not audio: return None
+            sf.write(out_wav, np.concatenate([np.asarray(a) for a in audio]), 24000)
+            return _dur(out_wav)
+        model = os.environ.get("PIPER_MODEL")
+        if not model or not os.path.exists(model): return None
+        r = subprocess.run(["piper", "--model", model, "--output_file", out_wav, "--length_scale",
+                            os.environ.get("PIPER_SPEED", "0.92"), "--sentence_silence", "0.15"],
+                           input=text.encode(), capture_output=True)
+        if r.returncode != 0 or not os.path.exists(out_wav): return None
+        return _dur(out_wav)
+    except Exception as e:
+        print("TTS error:", e); return None
 
 def clean(text): return re.sub(r"\*", "", text)
 
