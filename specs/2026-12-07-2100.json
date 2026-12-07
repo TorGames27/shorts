@@ -1,0 +1,82 @@
+{
+ "seed": 11,
+ "scenes": [
+  {
+   "lines": [
+    [
+     "Tu *router* puede estar atacando a tu propia *operadora*.",
+     "xl",
+     "white"
+    ]
+   ],
+   "say": "Puede que tu router o tu cámara wifi estén atacando a tu propia operadora sin que lo sepas."
+  },
+  {
+   "pill": "INFORME NOKIA 2026",
+   "pill_color": "violet",
+   "lines": [
+    [
+     "Nokia analiza los *ciberataques* a las telecos este año.",
+     "l",
+     "white"
+    ]
+   ],
+   "say": "Nokia acaba de publicar su informe anual de ciberamenazas contra las operadoras."
+  },
+  {
+   "pill": "DDoS DESDE EQUIPOS INFECTADOS",
+   "big": "72%",
+   "lines": [
+    [
+     "en junio. En enero era el *28%*",
+     "l",
+     "white"
+    ],
+    [
+     "Dato de Nokia",
+     "s",
+     "grey"
+    ]
+   ],
+   "say": "Según Nokia, en enero el veintiocho por ciento de los ataques de denegación de servicio salía de equipos infectados. En junio, el setenta y dos."
+  },
+  {
+   "pill": "Y RECUPERARSE CUESTA",
+   "lines": [
+    [
+     "Más de la mitad tarda *una semana* o más.",
+     "l",
+     "white"
+    ]
+   ],
+   "say": "Y tras un ataque grave, más de la mitad de las operadoras tarda una semana o más en recuperarse."
+  },
+  {
+   "pill": "MI HIPÓTESIS",
+   "pill_color": "magenta",
+   "lines": [
+    [
+     "El eslabón débil ya no es la red: es *tu casa*.",
+     "l",
+     "white"
+    ]
+   ],
+   "say": "Mi hipótesis: el punto débil ya no es la red, sino millones de aparatos baratos que nadie actualiza."
+  },
+  {
+   "lines": [
+    [
+     "¿Debería la operadora *cortar* tu equipo infectado?",
+     "xl",
+     "white"
+    ],
+    [
+     "Te leo en comentarios ↓",
+     "m",
+     "white"
+    ]
+   ],
+   "say": "¿Debería la operadora poder cortar la conexión de un equipo infectado? Te leo en comentarios."
+  }
+ ]
+}
