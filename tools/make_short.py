@@ -29,7 +29,7 @@ spec.json:
   {"kicker": "OPERADORAS", "title": "Tu factura *sube* en enero", "big": "+3,2%", "image": "smartphone bill"}
   title max ~6 words with 1-2 *highlights*; big = short key figure (optional); image = English Pixabay keywords.
 - "icon" per scene (optional): antenna | chip | satellite | lock | cloud | globe (auto-picked from the text).
-- "style": "captions" (default, big centred subtitles) or "slides" (older layout).
+- "style": "captions" (default, big centred subtitles), "story" (explainer style: see tools/story.py) or "slides".
 - Words between *asterisks* get a coloured highlighter (1-2 per scene, the key words).
 - Sizes: xl | l | m | s.  Colors: white | grey | cyan | violet | magenta | orange.
 - "big": a short figure ("+20%", "3x", "1.000 M€"); numbers count up.
@@ -339,6 +339,10 @@ def music(path, total, cuts, seed):
 def main():
     spec = json.load(open(sys.argv[1])); outp = sys.argv[2]; seed = int(spec.get("seed", 0))
     th = next((t for t in THEMES if t["name"] == spec.get("theme")), THEMES[seed % len(THEMES)])
+    if spec.get("style") == "story":
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import make_short as MM, story
+        MM.apply_theme(th); story.render(spec, outp); return
     if spec.get("style", "captions") == "captions":
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import make_short as MM, captions
