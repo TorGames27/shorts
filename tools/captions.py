@@ -12,18 +12,33 @@ def _dur(wav):
     with wave.open(wav) as w: return w.getnframes() / w.getframerate()
 
 VOICE = None   # set per video by render() from spec["voice"]
+LAST_WORDS = []   # [(start_s, end_s, text)] word timings of the last narration (edge only)
+
+def _edge(text, voice, rate, mp3):
+    import asyncio, edge_tts
+    async def go():
+        try: c = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary")
+        except TypeError: c = edge_tts.Communicate(text, voice, rate=rate)
+        ws = []
+        with open(mp3, "wb") as f:
+            async for ch in c.stream():
+                if ch["type"] == "audio": f.write(ch["data"])
+                elif ch["type"] == "WordBoundary":
+                    ws.append((ch["offset"] / 1e7, (ch["offset"] + ch["duration"]) / 1e7, ch["text"]))
+        return ws
+    return asyncio.run(go())
 
 def tts(text, out_wav):
     """Narrate text into out_wav. Engine from env TTS_ENGINE: edge | kokoro | piper.
     Returns duration in s, or None if no engine is available (video is then made without voice)."""
+    global LAST_WORDS; LAST_WORDS = []
     eng = os.environ.get("TTS_ENGINE", "piper")
     try:
         if eng == "edge":
             mp3 = out_wav + ".mp3"
-            r = subprocess.run(["edge-tts", "--voice", VOICE or os.environ.get("TTS_VOICE", "es-ES-AlvaroNeural"),
-                                "--rate=" + os.environ.get("TTS_RATE", "+0%"), "--text=" + text, "--write-media", mp3],
-                               capture_output=True)
-            if r.returncode != 0: return None
+            LAST_WORDS = _edge(text, VOICE or os.environ.get("TTS_VOICE", "es-ES-AlvaroNeural"),
+                               os.environ.get("TTS_RATE", "+0%"), mp3)
+            if not os.path.exists(mp3) or os.path.getsize(mp3) == 0: return None
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-ar", "44100", "-ac", "1", out_wav], check=True)
             return _dur(out_wav)
         if eng == "kokoro":
@@ -47,6 +62,28 @@ def tts(text, out_wav):
         print("TTS error:", e); return None
 
 def clean(text): return re.sub(r"\*", "", text)
+
+def norm(w): return re.sub(r"[^0-9a-záéíóúüñ]", "", w.lower())
+
+def timed_subtitles(say, bounds, hl_words):
+    """Subtitles = exactly the narrated words, each with its real start time.
+    Returns (chunks, times): chunks of (word, highlighted, colour) and the start time of each chunk."""
+    toks, j, words = say.split(), 0, []
+    for st, en, txt in bounds:
+        nb, disp = norm(txt), txt
+        for k in range(j, min(j + 4, len(toks))):
+            nt = norm(toks[k])
+            if nt and (nt.startswith(nb) or nb.startswith(nt)):
+                disp, j = toks[k], k + 1; break
+        words.append((st, disp))
+    chunks, times, cur, cur_t = [], [], [], 0
+    for st, w in words:
+        if not cur: cur_t = st
+        cur.append((w, norm(w) in hl_words, M.C["white"]))
+        if len(cur) >= 3 or sum(len(x[0]) + 1 for x in cur) > 17 or w[-1] in ".?!,:;…":
+            chunks.append(cur); times.append(cur_t); cur = []
+    if cur: chunks.append(cur); times.append(cur_t)
+    return chunks, times
 
 # ---------------- chunking ----------------
 def scene_words(scene):
@@ -135,12 +172,12 @@ def fit_font(d, words, size0):
         if len(lines) <= 2: return f, sp, lines
     return f, sp, lines
 
-def draw_chunk(lay, words, k, accent):
+def draw_chunk(lay, words, k, accent, cy=0.47):
     d = ImageDraw.Draw(lay)
     f0, sp, lines = fit_font(d, words, 132)
     s = 0.6 + 0.4 * M.back_out(k, 2.8)
     f = M.font("Black", f0.size * s); sp *= s
-    lh = f.size * 1.12; y = H * 0.47 - lh * len(lines) / 2
+    lh = f.size * 1.12; y = H * cy - lh * len(lines) / 2
     for ln in lines:
         tw = sum(ww * s for _, ww in ln) + sp * (len(ln) - 1); x = W / 2 - tw / 2
         for (w, ww) in ln:
@@ -162,11 +199,18 @@ def render(spec, outp):
         wav = os.path.join(tmpd, f"n{i}.wav"); ad = tts(say, wav)
         speech = ad if ad else max(2.2, sum(len(c) for c in ch) / 2.6)
         dur = speech + 0.8   # pausa para asimilar cada escena
-        weights = [max(1.0, sum(len(w[0]) for w in c) / 5) for c in ch]
-        tot = sum(weights); times, acc = [], 0.08
-        for wgt in weights: times.append(acc); acc += speech * wgt / tot
+        synced = bool(ad and LAST_WORDS)
+        if synced:
+            # subtitles follow the voice word by word (real timings from the TTS engine)
+            hl = {norm(w) for l in sc["lines"] for grp in re.findall(r"\*([^*]+)\*", l[0]) for w in grp.split() if len(norm(w)) > 2}
+            ch, times = timed_subtitles(say, LAST_WORDS, hl)
+        else:
+            weights = [max(1.0, sum(len(w[0]) for w in c) / 5) for c in ch]
+            tot = sum(weights); times, acc = [], 0.08
+            for wgt in weights: times.append(acc); acc += speech * wgt / tot
         plan.append(dict(scene=sc, chunks=ch, times=times, start=t0, dur=dur, wav=wav if ad else None,
-                         icon=pick_icon(sc), big=bool(sc.get("big"))))
+                         icon=pick_icon(sc), big=bool(sc.get("big")) and not synced,
+                         bigtop=sc.get("big") if synced else None))
         t0 += dur
     total = t0; narrated = any(p["wav"] for p in plan)
     accents = [M.C["cyan"], M.C["magenta"], M.C["orange"], M.C["violet"]]
@@ -201,7 +245,15 @@ def render(spec, outp):
                     s = .5 + .5 * M.back_out(kk, 3); f = M.font("Black", 300 * s)
                     d.text((W / 2, H * .47), txt, font=f, fill=accent, anchor="mm", stroke_width=10, stroke_fill=M.NIGHT)
                 else:
-                    draw_chunk(lay, p["chunks"][ci], kk, accent)
+                    draw_chunk(lay, p["chunks"][ci], kk, accent, cy=0.6 if p["bigtop"] else 0.47)
+            if p["bigtop"]:
+                d = ImageDraw.Draw(lay); txt = p["bigtop"]; kb = t / 0.2
+                m = re.search(r"\d+(?:[.,]\d+)?", txt)
+                if m and kb < 4 and not re.fullmatch(r"(19|20)\d\d", m.group(0)):
+                    num = float(m.group(0).replace(",", ".")); cur = num * M.ease_out(kb / 4)
+                    txt = txt[:m.start()] + (f"{cur:.0f}" if num == int(num) else f"{cur:.1f}".replace(".", ",")) + txt[m.end():]
+                s = .5 + .5 * M.back_out(kb, 3); f = M.font("Black", 230 * s)
+                d.text((W / 2, H * .33), txt, font=f, fill=accent, anchor="mm", stroke_width=9, stroke_fill=M.NIGHT)
             glow = lay.filter(ImageFilter.GaussianBlur(18))
             fr = Image.alpha_composite(Image.alpha_composite(fr, glow), lay)
             d = ImageDraw.Draw(fr)

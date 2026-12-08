@@ -1,0 +1,86 @@
+{
+ "seed": 9,
+ "theme": "ocean",
+ "voice": "es-ES-AlvaroNeural",
+ "scenes": [
+  {
+   "icon": "globe",
+   "lines": [
+    [
+     "Seguramente has visto su foto *miles de veces*.",
+     "xl",
+     "white"
+    ]
+   ],
+   "say": "Seguramente has visto su foto miles de veces, aunque no sepas su nombre."
+  },
+  {
+   "pill": "ADIÓS A CHUCK O'REAR",
+   "pill_color": "violet",
+   "lines": [
+    [
+     "El autor de *Bliss*, la colina de *Windows XP*, ha muerto a los 84 años.",
+     "l",
+     "white"
+    ]
+   ],
+   "say": "Chac O Rir, el fotógrafo de Blis, la colina verde de Windows equis pe, ha muerto a los ochenta y cuatro años, tras una breve enfermedad."
+  },
+  {
+   "pill": "ENERO DE 1996",
+   "icon": "globe",
+   "lines": [
+    [
+     "Paró el coche en *Sonoma*, California, tras una tormenta.",
+     "l",
+     "white"
+    ]
+   ],
+   "say": "En enero de mil novecientos noventa y seis paró el coche en Sonoma, en California, justo después de una tormenta, y sacó unas pocas fotos."
+  },
+  {
+   "pill": "LA FOTO MÁS VISTA",
+   "big": "2001",
+   "lines": [
+    [
+     "Microsoft compró los derechos y la puso de *fondo* en Windows XP.",
+     "l",
+     "white"
+    ]
+   ],
+   "say": "Microsoft compró los derechos y, desde dos mil uno, fue el fondo de pantalla de cientos de millones de ordenadores. Para muchos, la foto más vista de la historia."
+  },
+  {
+   "pill": "SU LEGADO",
+   "pill_color": "magenta",
+   "lines": [
+    [
+     "Antes, 25 años en *National Geographic*.",
+     "l",
+     "white"
+    ],
+    [
+     "Una foto que es parte de la *historia digital*.",
+     "l",
+     "white"
+    ]
+   ],
+   "say": "Antes fue fotógrafo de National Geographic durante veinticinco años. Pero su colina se quedó para siempre en la memoria digital de toda una generación."
+  },
+  {
+   "lines": [
+    [
+     "¿Tú también la tenías de *fondo*?",
+     "xl",
+     "white"
+    ],
+    [
+     "Descanse en paz.",
+     "m",
+     "white"
+    ]
+   ],
+   "say": "¿Tú también la tenías de fondo de pantalla? Descanse en paz."
+  }
+ ]
+}
