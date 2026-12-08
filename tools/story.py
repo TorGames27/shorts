@@ -282,14 +282,63 @@ def draw_sub(d, chunk, kk, acc):
             d.text((x, y), w, font=f, fill=WHITE, anchor="lm", stroke_width=3, stroke_fill=(0, 0, 0))
         x += wd + sp
 
+def _hl(say_raw):
+    return {CAP.norm(w) for g in re.findall(r"\*([^*]+)\*", say_raw) for w in g.split() if CAP.norm(w)}
+
+def continuous_plan(scenes, tmpd, CD):
+    """Narrate the whole script in ONE call (natural intonation instead of a fresh 'announcer' start per scene),
+    then cut scenes and subtitles with the word timings. Returns [] if timings are unavailable."""
+    says = []
+    for sc in scenes:
+        t = sc["say"].replace("*", "").strip()
+        says.append(t if t[-1:] in ".?!…:;," else t + ".")
+    full = " ".join(says); wav = os.path.join(tmpd, "voice.wav")
+    ad = CAP.tts(full, wav)
+    if not ad or not CAP.LAST_WORDS: return []
+    toks = full.split(); mt = CAP.speakable(full).split()
+    if len(mt) != len(toks): mt = toks
+    owner = [i for i, t in enumerate(says) for _ in t.split()]
+    wt, j = [None] * len(toks), 0
+    for st, en, txt in CAP.LAST_WORDS:
+        nb = CAP.norm(txt)
+        if not nb: continue
+        for k in range(j, min(j + 4, len(toks))):
+            nt = CAP.norm(mt[k])
+            if nt and (nt.startswith(nb) or nb.startswith(nt)):
+                if wt[k] is None: wt[k] = st
+                j = k + 1; break
+    if sum(x is not None for x in wt) < len(toks) * .6: return []
+    last = 0.0
+    for k in range(len(wt)):          # fill gaps forward
+        if wt[k] is None: wt[k] = last
+        last = wt[k]
+    first = [owner.index(i) for i in range(len(scenes))]
+    starts = [0.0] + [max(0.0, wt[first[i]] - .12) for i in range(1, len(scenes))]
+    plan, step = [], 0
+    for i, sc in enumerate(scenes):
+        end = starts[i + 1] if i + 1 < len(scenes) else ad + .7
+        hl = _hl(sc["say"]); ch, times, cur, ct = [], [], [], 0
+        for k in [k for k in range(len(toks)) if owner[k] == i]:
+            w = toks[k]
+            if not cur: ct = max(0.0, wt[k] - starts[i])
+            cur.append((w, CAP.norm(w) in hl, WHITE))
+            if len(cur) >= 3 or sum(len(x[0]) + 1 for x in cur) > 17 or w[-1] in ".?!,:;…":
+                ch.append(cur); times.append(ct); cur = []
+        if cur: ch.append(cur); times.append(ct)
+        if sc.get("step"): step += 1
+        plan.append(dict(sc=sc, ch=ch or [[]], times=times or [0.0], start=CD + starts[i], dur=max(.6, end - starts[i]),
+                         wav=wav if i == 0 else None, step=step))
+    return plan
+
 def render(spec, outp):
     CAP.VOICE = spec.get("voice")
     seed = int(spec.get("seed", 0)); scenes = spec["scenes"]
     acc = ACC.get(spec.get("accent"), list(ACC.values())[seed % 5])
     tmpd = tempfile.mkdtemp()
     cov = spec.get("cover"); CD = 0.6 if cov else 0.0
-    plan, t0, step = [], CD, 0
-    for i, sc in enumerate(scenes):
+    plan = continuous_plan(scenes, tmpd, CD)   # one natural narration for the whole video
+    t0, step = (plan[-1]["start"] + plan[-1]["dur"], 0) if plan else (CD, 0)
+    for i, sc in enumerate(scenes if not plan else []):
         say_raw = sc["say"]; hl = {CAP.norm(w) for g in re.findall(r"\*([^*]+)\*", say_raw) for w in g.split() if CAP.norm(w)}
         say = say_raw.replace("*", "")
         wav = os.path.join(tmpd, f"n{i}.wav"); ad = CAP.tts(say, wav)
