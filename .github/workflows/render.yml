@@ -50,7 +50,7 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: |
           set -e
-          VOICES=(es-ES-AlvaroNeural es-ES-ElviraNeural es-ES-XimenaNeural es-MX-JorgeNeural)
+          VOICES=(es-ES-AlvaroNeural en-US-BrianMultilingualNeural)
           for spec in specs/*.json; do
             name=$(basename "$spec" .json)
             [ -f "videos/$name.mp4" ] && continue
