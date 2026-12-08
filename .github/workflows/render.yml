@@ -3,7 +3,7 @@ name: Render Shorts (con voz)
 # Se lanza al subir un guion y, por si GitHub no lo lanza, también cada 10 minutos.
 on:
   push:
-    paths: ["specs/**.json"]
+    paths: ["specs/**.json", "cards/specs/**.json"]
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
@@ -29,6 +29,7 @@ jobs:
         run: |
           n=0
           for spec in specs/*.json; do [ -f "videos/$(basename "$spec" .json).mp4" ] || n=$((n+1)); done
+          for spec in cards/specs/*.json; do [ -f "$spec" ] || continue; [ -f "cards/$(basename "$spec" .json).jpg" ] || n=$((n+1)); done
           echo "count=$n" >> "$GITHUB_OUTPUT"; echo "Pendientes: $n"
 
       - uses: actions/setup-python@v5
@@ -41,6 +42,18 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           pip install -q numpy scipy pillow edge-tts
+
+      - name: Generar imágenes de tuits pendientes
+        if: steps.pending.outputs.count != '0'
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: |
+          for spec in cards/specs/*.json; do
+            [ -f "$spec" ] || continue
+            name=$(basename "$spec" .json)
+            [ -f "cards/$name.jpg" ] && continue
+            python3 tools/make_card.py "$spec" "cards/$name.jpg" || echo "fallo $name"
+          done
 
       - name: Generar vídeos pendientes (voces Microsoft en rotación)
         if: steps.pending.outputs.count != '0'
@@ -72,7 +85,7 @@ jobs:
         run: |
           git config user.name "shorts-bot"
           git config user.email "shorts-bot@users.noreply.github.com"
-          git add videos specs
+          git add videos specs cards
           if git diff --cached --quiet; then echo "Nada nuevo"; exit 0; fi
-          git commit -m "Render: $(git diff --cached --name-only -- videos | xargs -n1 basename | tr '\n' ' ')"
+          git commit -m "Render: $(git diff --cached --name-only -- videos cards | xargs -n1 basename | tr '\n' ' ')"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
