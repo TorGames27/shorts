@@ -1,9 +1,82 @@
-{"style":"story","seed":4,"accent":"cyan","counter":{"total":4},
- "cover":{"kicker":"¿SABÍAS QUE...?","title":"Tu WhatsApp viaja *bajo el mar*","big":"6.600 km","image":"submarine cable ocean"},
- "scenes":[
-  {"say":"Mandas un *WhatsApp* a Nueva York.","visual":{"type":"hero","icon":"phone","label":"Enviado ✓"}},
-  {"say":"Sale de tu casa y salta de *router* en router.","step":true,"visual":{"type":"terminal","title":"cmd — tracert","lines":["> tracert nueva-york","1   192.168.1.1     2 ms","2   Madrid          8 ms","3   Bilbao         14 ms","4   ???  (bajo el mar)"]}},
-  {"say":"Y en Bilbao se mete *bajo el mar*.","step":true,"visual":{"type":"hero","icon":"cable"},"card":{"tag":"CABLE MAREA","value":"6.600 km","sub":"Bilbao → Virginia (EE. UU.)"}},
-  {"say":"Por cables así viaja casi *todo* internet entre continentes.","step":true,"visual":{"type":"stat","value":"99%","label":"del tráfico entre continentes"}},
-  {"say":"Y la luz cruza el Atlántico en unos *33 milisegundos*.","step":true,"visual":{"type":"progress","title":"Bilbao → Virginia","label":"Luz en la fibra","from":0,"to":33,"unit":"ms","sub":"≈ 200.000 km por segundo"}},
-  {"say":"La próxima vez que mandes un audio, piensa en el *fondo del mar*. ¿Lo sabías?","visual":{"type":"hero","icon":"globe"}}]}
+{
+ "style": "story",
+ "seed": 4,
+ "accent": "cyan",
+ "counter": {
+  "total": 4
+ },
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "Tu WhatsApp viaja *bajo el mar*",
+  "big": "6.600 km",
+  "image": "submarine cable ocean"
+ },
+ "scenes": [
+  {
+   "say": "Mandas un *WhatsApp* a Nueva York.",
+   "visual": {
+    "type": "hero",
+    "icon": "phone",
+    "label": "Enviado ✓"
+   }
+  },
+  {
+   "say": "Sale de tu casa y salta de *router* en router.",
+   "step": true,
+   "visual": {
+    "type": "terminal",
+    "title": "cmd — tracert",
+    "lines": [
+     "> tracert nueva-york",
+     "1   192.168.1.1     2 ms",
+     "2   Madrid          8 ms",
+     "3   Bilbao         14 ms",
+     "4   ???  (bajo el mar)"
+    ]
+   }
+  },
+  {
+   "say": "Y en Bilbao se mete *bajo el mar*.",
+   "step": true,
+   "visual": {
+    "type": "hero",
+    "icon": "cable"
+   },
+   "card": {
+    "tag": "CABLE MAREA",
+    "value": "6.600 km",
+    "sub": "Bilbao → Virginia (EE. UU.)"
+   }
+  },
+  {
+   "say": "Por cables así viaja casi *todo* internet entre continentes.",
+   "step": true,
+   "visual": {
+    "type": "stat",
+    "value": "99%",
+    "label": "del tráfico entre continentes"
+   }
+  },
+  {
+   "say": "Y la luz cruza el Atlántico en unos *33 milisegundos*.",
+   "step": true,
+   "visual": {
+    "type": "progress",
+    "title": "Bilbao → Virginia",
+    "label": "Luz en la fibra",
+    "from": 0,
+    "to": 33,
+    "unit": "ms",
+    "sub": "≈ 200.000 km por segundo"
+   }
+  },
+  {
+   "say": "La próxima vez que mandes un audio, piensa en el *fondo del mar*. ¿Lo sabías?",
+   "visual": {
+    "type": "hero",
+    "icon": "globe"
+   }
+  }
+ ],
+ "voice": "es-ES-AlvaroNeural"
+}
