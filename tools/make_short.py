@@ -20,8 +20,10 @@ spec.json:
                ["Te leo en comentarios ↓", "s", "grey"]]}
   ]
 }
-- "say" per scene (recommended): the sentence(s) the narrator reads for that scene, natural spoken Spanish,
-  same idea as the on-screen words (which are shown 2-3 words at a time as big subtitles). If there is no
+- "say" per scene (recommended): the sentence(s) the narrator reads. The subtitles show EXACTLY these words,
+  synced word by word with the voice, so write them normally (digits, %, acronyms like 5G, IA, Windows XP,
+  real names) - never phonetic spellings. "lines" are then only used to pick the *highlighted* words and as a
+  fallback when there is no voice. If there is no
   narration engine (no PIPER_MODEL), the video is made without voice.
 - "icon" per scene (optional): antenna | chip | satellite | lock | cloud | globe (auto-picked from the text).
 - "style": "captions" (default, big centred subtitles) or "slides" (older layout).
