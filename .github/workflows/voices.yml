@@ -26,8 +26,9 @@ jobs:
         run: |
           T="$(cat samples/texto.txt)"
           cd samples
-          for v in en-US-AndrewMultilingualNeural en-US-BrianMultilingualNeural en-US-AvaMultilingualNeural en-US-EmmaMultilingualNeural fr-FR-RemyMultilingualNeural fr-FR-VivienneMultilingualNeural de-DE-FlorianMultilingualNeural de-DE-SeraphinaMultilingualNeural it-IT-GiuseppeMultilingualNeural es-ES-AlvaroNeural; do
-            edge-tts --voice $v --rate=-6% --text "$T" --write-media "voz-edge-$v.mp3" || echo "fallo $v"
+          for spec in "es-ES-AlvaroNeural|+0%|+0Hz" "es-ES-AlvaroNeural|+8%|+4Hz" "es-MX-JorgeNeural|+5%|+0Hz" "es-US-AlonsoNeural|+5%|+0Hz" "es-CO-GonzaloNeural|+5%|+0Hz" "es-AR-TomasNeural|+5%|+0Hz" "it-IT-GiuseppeMultilingualNeural|+5%|+0Hz" "en-US-BrianMultilingualNeural|+5%|+3Hz"; do
+            IFS='|' read v r pt <<< "$spec"
+            edge-tts --voice $v --rate=$r --pitch=$pt --text "$T" --write-media "voz-edge-$v-r${r}-p${pt}.mp3" || echo "fallo $v"
           done
           python3 - <<'PY' || true
           import numpy as np, soundfile as sf
