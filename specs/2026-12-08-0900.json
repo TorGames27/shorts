@@ -85,5 +85,11 @@
    "image": "wifi router home"
   }
  ],
- "voice": "es-ES-AlvaroNeural"
+ "voice": "es-ES-AlvaroNeural",
+ "cover": {
+  "kicker": "OPERADORAS",
+  "title": "Tu factura de fibra y móvil *sube* en enero",
+  "big": "+3,2%",
+  "image": "smartphone bill invoice"
+ }
 }

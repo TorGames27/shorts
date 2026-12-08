@@ -191,7 +191,8 @@ def render(spec, outp):
     seed = int(spec.get("seed", 0)); rng = np.random.default_rng(seed)
     tmpd = tempfile.mkdtemp(); scenes = spec["scenes"]
     # 1) narration + timings
-    plan, t0 = [], 0.0
+    cov = spec.get("cover"); CD = 0.6 if cov else 0.0   # portada al principio (miniatura)
+    plan, t0 = [], CD
     for i, sc in enumerate(scenes):
         words = scene_words(sc); ch = chunks_of(words)
         if sc.get("big"): ch = [[(sc["big"], True, M.C["white"])]] + ch
@@ -216,6 +217,16 @@ def render(spec, outp):
     accents = [M.C["cyan"], M.C["magenta"], M.C["orange"], M.C["violet"]]
     # 2) video per scene
     files = []
+    if cov:
+        import cover
+        cimg = cover.render(cov, accents[0], seed, scenes[0].get("image"))
+        cpng = os.path.join(tmpd, "cover.png"); cimg.save(cpng)
+        cimg.save(os.path.splitext(outp)[0] + ".jpg", quality=90)
+        cout = os.path.join(tmpd, "cover.mp4")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", cpng, "-vf",
+                        f"format=yuv420p,loop=-1:1,trim=duration={CD}", "-c:v", "libx264", "-preset", "veryfast",
+                        "-crf", "21", "-pix_fmt", "yuv420p", "-r", str(FPS), cout], check=True)
+        files.append(cout)
     for i, p in enumerate(plan):
         accent = accents[i % 4]
         img = None

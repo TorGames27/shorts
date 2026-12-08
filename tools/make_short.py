@@ -25,6 +25,9 @@ spec.json:
   real names) - never phonetic spellings. "lines" are then only used to pick the *highlighted* words and as a
   fallback when there is no voice. If there is no
   narration engine (no PIPER_MODEL), the video is made without voice.
+- "cover" (recommended): thumbnail shown as the first 0.6 s and saved as <out>.jpg:
+  {"kicker": "OPERADORAS", "title": "Tu factura *sube* en enero", "big": "+3,2%", "image": "smartphone bill"}
+  title max ~6 words with 1-2 *highlights*; big = short key figure (optional); image = English Pixabay keywords.
 - "icon" per scene (optional): antenna | chip | satellite | lock | cloud | globe (auto-picked from the text).
 - "style": "captions" (default, big centred subtitles) or "slides" (older layout).
 - Words between *asterisks* get a coloured highlighter (1-2 per scene, the key words).
