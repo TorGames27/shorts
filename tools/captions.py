@@ -217,7 +217,16 @@ def render(spec, outp):
     # 2) video per scene
     files = []
     for i, p in enumerate(plan):
-        bg = M.make_bg(seed * 31 + i); BW, BH = bg.size; accent = accents[i % 4]
+        accent = accents[i % 4]
+        img = None
+        if p["scene"].get("image"):
+            try:
+                import images
+                img = images.search(p["scene"]["image"], seed + i)
+            except Exception as e:
+                print("image skipped:", e); img = None
+        bg = images.background(img, (int(W * 1.12), int(H * 1.12)), accent) if img else M.make_bg(seed * 31 + i)
+        BW, BH = bg.size
         n = int(round(p["dur"] * FPS)); out = os.path.join(tmpd, f"s{i}.mp4")
         pr = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                                "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
@@ -228,9 +237,10 @@ def render(spec, outp):
             ox = int((BW - W) / 2 + np.sin(gt * .35) * (BW - W) * .4); oy = int((BH - H) / 2 + np.cos(gt * .27) * (BH - H) * .4)
             fr = bg.crop((ox, oy, ox + W, oy + H)).convert("RGBA")
             # icon (faded, behind)
-            il = Image.new("RGBA", (W, H), (0, 0, 0, 0)); idr = ImageDraw.Draw(il)
-            draw_icon(idr, p["icon"], W / 2, H * .47, 330 * (1 + .05 * pulse), accent + (95,), gt)
-            fr = Image.alpha_composite(fr, il.filter(ImageFilter.GaussianBlur(2)))
+            if not img:
+                il = Image.new("RGBA", (W, H), (0, 0, 0, 0)); idr = ImageDraw.Draw(il)
+                draw_icon(idr, p["icon"], W / 2, H * .47, 330 * (1 + .05 * pulse), accent + (95,), gt)
+                fr = Image.alpha_composite(fr, il.filter(ImageFilter.GaussianBlur(2)))
             # current chunk
             ci = max(j for j, tt in enumerate(p["times"]) if tt <= t) if t >= p["times"][0] else -1
             lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -264,6 +274,8 @@ def render(spec, outp):
                 d.text((W / 2, y0 + 40), p["scene"]["pill"], font=f, fill=M.NIGHT, anchor="mm")
             d.rounded_rectangle((W / 2 - 195, 140, W / 2 + 195, 212), 36, fill=M.C["cyan"])
             d.text((W / 2, 176), "TELECO · HOY", font=M.font("Black", 36), fill=M.NIGHT, anchor="mm")
+            if img:
+                d.text((W - 36, H - 44), "Imágenes: Pixabay", font=M.font("SemiBold", 24), fill=(200, 200, 215), anchor="rm")
             d.text((W / 2, H - 120), M.HANDLE, font=M.font("SemiBold", 34), fill=M.C["grey"], anchor="mm")
             d.rectangle((0, H - 16, W, H), fill=(30, 25, 60)); d.rectangle((0, H - 16, int(W * gt / total), H), fill=M.C["magenta"])
             fr = fr.convert("RGB")

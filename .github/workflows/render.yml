@@ -47,6 +47,7 @@ jobs:
         env:
           TTS_ENGINE: edge
           TTS_RATE: "-6%"
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: |
           set -e
           VOICES=(es-ES-AlvaroNeural es-ES-ElviraNeural es-ES-XimenaNeural es-MX-JorgeNeural)
