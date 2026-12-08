@@ -1,6 +1,36 @@
-{"style":"story","seed":7,"accent":"orange","voice":"es-ES-AlvaroNeural",
- "scenes":[
-  {"say":"*Orange* y Vodafone suben sus tarifas.","visual":{"type":"hero","icon":"phone"}},
-  {"say":"Microsoft, Google y Nvidia invierten en *cloud*.","visual":{"type":"hero","icon":"cloud"}},
-  {"say":"Tu router y el WiFi de casa, contra el *ransomware*.","visual":{"type":"hero","icon":"router"}},
-  {"say":"Lo vi en YouTube y me llegó por WhatsApp.","visual":{"type":"hero","icon":"globe"}}]}
+{
+ "style": "story",
+ "seed": 7,
+ "accent": "orange",
+ "voice": "es-ES-AlvaroNeural",
+ "scenes": [
+  {
+   "say": "*Orange* y Vodafone suben sus tarifas.",
+   "visual": {
+    "type": "hero",
+    "icon": "phone"
+   }
+  },
+  {
+   "say": "Microsoft, Google y Nvidia invierten en *cloud*.",
+   "visual": {
+    "type": "hero",
+    "icon": "cloud"
+   }
+  },
+  {
+   "say": "Tu router y el WiFi de casa, contra el *ransomware*.",
+   "visual": {
+    "type": "hero",
+    "icon": "router"
+   }
+  },
+  {
+   "say": "Lo vi en YouTube y me llegó por WhatsApp.",
+   "visual": {
+    "type": "hero",
+    "icon": "globe"
+   }
+  }
+ ]
+}
