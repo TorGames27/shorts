@@ -2,39 +2,85 @@
  "seed": 11,
  "scenes": [
   {
-   "lines": [["Sin cables, tan rápido como la *fibra*.", "xl", "white"]],
+   "lines": [
+    [
+     "Sin cables, tan rápido como la *fibra*.",
+     "xl",
+     "white"
+    ]
+   ],
    "say": "Imagina una conexión sin cables que va tan rápido como la fibra de un centro de datos.",
    "image": "antenna rooftop sky"
   },
   {
    "pill": "PRUEBA MÁS ALLÁ DEL 6G",
    "pill_color": "violet",
-   "lines": [["Etisalat prueba un enlace *inalámbrico* en Emiratos.", "l", "white"]],
+   "lines": [
+    [
+     "Etisalat prueba un enlace *inalámbrico* en Emiratos.",
+     "l",
+     "white"
+    ]
+   ],
    "say": "La operadora Etisalat, de Emiratos Árabes, ha probado un enlace inalámbrico experimental pensado para más allá del 6G.",
    "image": "desert city skyline"
   },
   {
    "pill": "RÉCORD",
    "big": "350 Gbps",
-   "lines": [["Más del *doble* que en 2025", "l", "white"], ["Dato de la operadora", "s", "grey"]],
+   "lines": [
+    [
+     "Más del *doble* que en 2025",
+     "l",
+     "white"
+    ],
+    [
+     "Dato de la operadora",
+     "s",
+     "grey"
+    ]
+   ],
    "say": "Según la propia operadora, alcanzó 350 Gbps, más del doble que los 145 Gbps de su prueba de 2025.",
    "image": "speedometer light trails"
   },
   {
    "pill": "CÓMO",
-   "lines": [["Frecuencias de *285 GHz*: los terahercios.", "l", "white"]],
+   "lines": [
+    [
+     "Frecuencias de *285 GHz*: los terahercios.",
+     "l",
+     "white"
+    ]
+   ],
    "say": "El truco está en usar 285 GHz, la banda de los terahercios, con dos flujos de datos y doble polarización. Mucha capacidad, pero muy poco alcance.",
    "image": "circuit board chip"
   },
   {
    "pill": "MI HIPÓTESIS",
    "pill_color": "magenta",
-   "lines": [["No llegará a tu móvil: sustituirá *cables*.", "l", "white"]],
+   "lines": [
+    [
+     "No llegará a tu móvil: sustituirá *cables*.",
+     "l",
+     "white"
+    ]
+   ],
    "say": "Mi hipótesis: esto no llegará a tu móvil pronto. Su uso real será sustituir tramos de fibra entre antenas o edificios donde no compensa abrir zanja.",
    "image": "fiber optic cable"
   },
   {
-   "lines": [["¿El 6G matará a la *fibra*?", "xl", "white"], ["Te leo en comentarios ↓", "m", "white"]],
+   "lines": [
+    [
+     "¿El 6G matará a la *fibra*?",
+     "xl",
+     "white"
+    ],
+    [
+     "Te leo en comentarios ↓",
+     "m",
+     "white"
+    ]
+   ],
    "say": "¿Crees que algún día el inalámbrico jubilará a la fibra? Te leo en comentarios.",
    "image": "server room cables"
   }
