@@ -26,10 +26,17 @@ jobs:
         run: |
           T="$(cat samples/texto.txt)"
           cd samples
-          for spec in "es-ES-AlvaroNeural|+0%|+0Hz" "es-ES-AlvaroNeural|+8%|+4Hz" "es-MX-JorgeNeural|+5%|+0Hz" "es-US-AlonsoNeural|+5%|+0Hz" "es-CO-GonzaloNeural|+5%|+0Hz" "es-AR-TomasNeural|+5%|+0Hz" "it-IT-GiuseppeMultilingualNeural|+5%|+0Hz" "en-US-BrianMultilingualNeural|+5%|+3Hz"; do
-            IFS='|' read v r pt <<< "$spec"
-            edge-tts --voice $v --rate=$r --pitch=$pt --text "$T" --write-media "voz-edge-$v-r${r}-p${pt}.mp3" || echo "fallo $v"
-          done
+          A="Y la luz cruza el Atlántico en unos 33 milisegundos."
+          Q1="¿Tú sabías que tus audios viajan por el fondo del mar?"
+          Q2="¿Sabías que tus audios viajan por el fondo del mar?"
+          Q3="Y tú, ¿sabías que tus audios viajan por el fondo del mar?"
+          edge-tts --voice es-ES-AlvaroNeural --rate=-6% --text "$A $Q1" --write-media q_cont.mp3
+          edge-tts --voice es-ES-AlvaroNeural --rate=-6% --text "$Q1" --write-media q_sep1.mp3
+          edge-tts --voice es-ES-AlvaroNeural --rate=-6% --text "$Q2" --write-media q_sep2.mp3
+          edge-tts --voice es-ES-AlvaroNeural --rate=-6% --text "$Q3" --write-media q_sep3.mp3
+          edge-tts --voice es-ES-ElviraNeural --rate=-6% --text "$Q1" --write-media q_elvira.mp3
+          edge-tts --voice en-US-BrianMultilingualNeural --rate=-6% --text "$Q1" --write-media q_brian.mp3
+          edge-tts --voice es-MX-JorgeNeural --rate=-6% --text "$Q1" --write-media q_jorge.mp3
           python3 - <<'PY' || true
           import numpy as np, soundfile as sf
           from kokoro import KPipeline
