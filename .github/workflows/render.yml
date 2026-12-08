@@ -85,7 +85,7 @@ jobs:
         run: |
           git config user.name "shorts-bot"
           git config user.email "shorts-bot@users.noreply.github.com"
-          git add videos specs cards
+          git add -A videos specs; [ -d cards ] && git add -A cards || true
           if git diff --cached --quiet; then echo "Nada nuevo"; exit 0; fi
           git commit -m "Render: $(git diff --cached --name-only -- videos cards | xargs -n1 basename | tr '\n' ' ')"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
