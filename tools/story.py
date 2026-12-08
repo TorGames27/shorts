@@ -207,7 +207,7 @@ def draw_visual(fr, v, t, dur, acc, step_n=None):
         y0 = cy - hh / 2 + (1 - k) * 120
         window(lay, x0, y0, x1, y0 + hh, v.get("title", "terminal"), acc, k)
         d.rectangle((x0 + 2, y0 + 74, x1 - 2, y0 + hh - 28), fill=(12, 12, 14))
-        chars = max(0, (t - .3) * 38); used = 0
+        chars = max(0, (t - .25) * 60); used = 0
         for j, ln in enumerate(lines):
             n = int(min(len(ln), chars - used)); used += len(ln) + 6
             if n <= 0: break
