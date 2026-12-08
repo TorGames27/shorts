@@ -28,6 +28,26 @@ def _edge(text, voice, rate, mp3):
         return ws
     return asyncio.run(go())
 
+_LEX = None
+def lex_word(tok):
+    """Pronunciation for Spanish voices: 'Orange,' -> 'Órench,' (keeps punctuation)."""
+    global _LEX
+    if _LEX is None:
+        import json
+        try: _LEX = {k: v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lexicon.json"))).items() if not k.startswith("_")}
+        except Exception: _LEX = {}
+    m = re.match(r"^([¿¡(\"«']*)(.*?)([.,;:!?)\"»'…]*)$", tok)
+    pre, core, post = m.groups() if m else ("", tok, "")
+    rep = _LEX.get(core) or _LEX.get(core.lower()) if core else None
+    return pre + rep.replace(" ", "-") + post if rep else tok
+
+def spanish_voice():
+    v = VOICE or os.environ.get("TTS_VOICE", "es-ES-AlvaroNeural")
+    return v.startswith("es-")
+
+def speakable(text):
+    return " ".join(lex_word(t) for t in text.split()) if spanish_voice() else text
+
 def tts(text, out_wav):
     """Narrate text into out_wav. Engine from env TTS_ENGINE: edge | kokoro | piper.
     Returns duration in s, or None if no engine is available (video is then made without voice)."""
@@ -36,7 +56,7 @@ def tts(text, out_wav):
     try:
         if eng == "edge":
             mp3 = out_wav + ".mp3"
-            LAST_WORDS = _edge(text, VOICE or os.environ.get("TTS_VOICE", "es-ES-AlvaroNeural"),
+            LAST_WORDS = _edge(speakable(text), VOICE or os.environ.get("TTS_VOICE", "es-ES-AlvaroNeural"),
                                os.environ.get("TTS_RATE", "+0%"), mp3)
             if not os.path.exists(mp3) or os.path.getsize(mp3) == 0: return None
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-ar", "44100", "-ac", "1", out_wav], check=True)
@@ -69,10 +89,11 @@ def timed_subtitles(say, bounds, hl_words):
     """Subtitles = exactly the narrated words, each with its real start time.
     Returns (chunks, times): chunks of (word, highlighted, colour) and the start time of each chunk."""
     toks, j, words = say.split(), 0, []
+    mtoks = speakable(say).split() if len(speakable(say).split()) == len(toks) else toks
     for st, en, txt in bounds:
         nb, disp = norm(txt), txt
         for k in range(j, min(j + 4, len(toks))):
-            nt = norm(toks[k])
+            nt = norm(mtoks[k])
             if nt and (nt.startswith(nb) or nb.startswith(nt)):
                 disp, j = toks[k], k + 1; break
         words.append((st, disp))
