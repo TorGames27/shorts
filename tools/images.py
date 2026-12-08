@@ -29,7 +29,9 @@ def search(query, seed=0):
                                             "safesearch": "true", "per_page": 20, "min_width": 1000})
                 hits = json.loads(_get("https://pixabay.com/api/?" + q)).get("hits", [])
                 if hits: break
-            hits = [{"id": x["id"], "url": x.get("largeImageURL") or x.get("webformatURL")} for x in hits]
+            people = {"woman", "man", "girl", "boy", "people", "person", "portrait", "face", "model", "child", "lady", "couple", "fashion"}
+            ok = [x for x in hits if not people & {t.strip() for t in x.get("tags", "").lower().split(",")}]
+            hits = [{"id": x["id"], "url": x.get("largeImageURL") or x.get("webformatURL")} for x in (ok or hits)]
             json.dump(hits, open(meta, "w"))
         if not hits: return None
         pick = hits[seed % min(len(hits), 8)]
