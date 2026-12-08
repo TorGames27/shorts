@@ -1,0 +1,111 @@
+{
+ "style": "story",
+ "seed": 13,
+ "accent": "red",
+ "counter": {
+  "total": 3
+ },
+ "cover": {
+  "kicker": "CIBERATAQUE",
+  "title": "Le roban la *dirección* a 273 millones",
+  "big": "273M",
+  "image": "food delivery night city"
+ },
+ "scenes": [
+  {
+   "say": "Pides la cena por una app. Y das tu *dirección*.",
+   "visual": {
+    "type": "hero",
+    "icon": "phone",
+    "label": "Pedido en camino"
+   }
+  },
+  {
+   "say": "En noviembre, unos hackers entraron en *DoorDash*, el gigante del reparto de comida.",
+   "step": true,
+   "visual": {
+    "type": "terminal",
+    "title": "acceso no autorizado",
+    "lines": [
+     "> login admin@doordash",
+     "Acceso concedido",
+     "> export clientes.db",
+     "Exportando...",
+     "OK  273.000.000 filas"
+    ]
+   }
+  },
+  {
+   "say": "Según la propia empresa, usaron *herramientas de IA* para colarse.",
+   "step": true,
+   "visual": {
+    "type": "hero",
+    "icon": "chip",
+    "label": "Ataque asistido por IA"
+   },
+   "card": {
+    "tag": "SEGÚN DOORDASH",
+    "value": "IA",
+    "sub": "usada para entrar"
+   }
+  },
+  {
+   "say": "Have I Been Pwned cifra los afectados en más de *273 millones*.",
+   "visual": {
+    "type": "stat",
+    "value": "273.000.000",
+    "label": "clientes afectados"
+   },
+   "card": {
+    "tag": "AFECTADOS",
+    "value": "273 M",
+    "sub": "según Have I Been Pwned"
+   }
+  },
+  {
+   "say": "Se llevaron nombres, correos, teléfonos y el *lugar de entrega*.",
+   "step": true,
+   "visual": {
+    "type": "window",
+    "title": "Datos filtrados",
+    "rows": [
+     "Nombre | Laura M.",
+     "Email | laura@...",
+     "Teléfono | +1 555 ...",
+     "Entrega | Calle Mayor 12, 3ºB"
+    ],
+    "highlight": 3
+   }
+  },
+  {
+   "say": "Eso es *dónde vives* o trabajas. El oro de cualquier estafador.",
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "Riesgo de phishing"
+   }
+  },
+  {
+   "say": "Mi hipótesis: la IA ya abarata el ataque, y la defensa va *por detrás*.",
+   "visual": {
+    "type": "hero",
+    "icon": "shield",
+    "label": "Defensa"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "IA vs IA",
+    "sub": "gana quien automatice antes"
+   }
+  },
+  {
+   "say": "¿Cuántas apps tienen hoy la dirección de tu casa? Te leo en *comentarios*.",
+   "visual": {
+    "type": "grid",
+    "n": 12,
+    "icon": "phone",
+    "label": "tus apps"
+   }
+  }
+ ]
+}
