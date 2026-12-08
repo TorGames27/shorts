@@ -1,0 +1,4 @@
+{"style":"story","seed":8,"accent":"cyan","voice":"es-ES-AlvaroNeural",
+ "scenes":[
+  {"say":"*Orange* mejora el WiFi de casa.","visual":{"type":"hero","icon":"wifi"}},
+  {"say":"El wifi de Orange, a prueba.","visual":{"type":"hero","icon":"router"}}]}
