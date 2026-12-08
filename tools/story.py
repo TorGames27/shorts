@@ -20,6 +20,14 @@ Spec (spec["style"] = "story"):
  } ]
 }
 Iconos: zip, file, mail, router, server, phone, laptop, shield, lock, chip, wifi, satellite, globe, cloud, cable, antenna, warning.
+
+CONSEJOS DE GUION (la voz lee todo el guion seguido, como un texto):
+- Escribe como se habla: frases cortas pero completas, unidas con naturalidad ("Y en Bilbao, se mete bajo el mar.").
+- Preguntas: UNA sola, al final, completa y natural (6-12 palabras), p. ej. "¿Tú cambiarías de operadora por esto?".
+  Evita coletillas sueltas tipo "¿Lo sabías?", "¿Real?" o "¿Y tú?" y nunca dos preguntas seguidas: la voz las entona raro.
+- Nada de exclamaciones en cadena ni frases de una sola palabra ("Increíble."): suenan forzadas.
+- Anglicismos y marcas se escriben bien (Orange, WhatsApp, WiFi); tools/lexicon.json dice cómo pronunciarlos.
+  Si usas una palabra inglesa que no está, añádela al lexicon (clave = como se escribe, valor = cómo se lee en español).
 """
 import os, re, subprocess, tempfile, math
 import numpy as np
@@ -271,16 +279,20 @@ def draw_card(d, c, t, acc):
 def draw_sub(d, chunk, kk, acc):
     """Small subtitle at the top third: 1-3 words, highlighted word boxed in accent."""
     if not chunk: return
-    f = F("Bold", 62); sp = d.textlength(" ", font=f)
+    size = 62
+    while size > 40 and sum(d.textlength(w[0], font=F("Bold", size)) for w in chunk) + 120 > W - 120: size -= 4
+    f = F("Bold", size); sp = d.textlength(" ", font=f)
     words = [w[0] for w in chunk]; widths = [d.textlength(w, font=f) for w in words]
-    tw = sum(widths) + sp * (len(words) - 1); x = W / 2 - tw / 2; y = H * .2 + (1 - ease(kk)) * 16
-    for w, wd, c in zip(words, widths, chunk):
+    pad = [26 if c[1] else 0 for c in chunk]
+    tw = sum(widths) + sp * (len(words) - 1) + 2 * sum(pad); x = W / 2 - tw / 2; y = H * .2 + (1 - ease(kk)) * 16
+    for w, wd, c, pd in zip(words, widths, chunk, pad):
+        x += pd
         if c[1]:
             d.rounded_rectangle((x - 12, y - 46, x + wd + 12, y + 44), 12, outline=acc, width=4)
             d.text((x, y), w, font=f, fill=WHITE, anchor="lm", stroke_width=3, stroke_fill=(0, 0, 0))
         else:
             d.text((x, y), w, font=f, fill=WHITE, anchor="lm", stroke_width=3, stroke_fill=(0, 0, 0))
-        x += wd + sp
+        x += wd + sp + pd
 
 def _hl(say_raw):
     return {CAP.norm(w) for g in re.findall(r"\*([^*]+)\*", say_raw) for w in g.split() if CAP.norm(w)}

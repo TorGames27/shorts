@@ -36,7 +36,7 @@
    }
   },
   {
-   "say": "Y en Bilbao se mete *bajo el mar*.",
+   "say": "Y en Bilbao, se mete *bajo el mar*.",
    "step": true,
    "visual": {
     "type": "hero",
@@ -71,7 +71,7 @@
    }
   },
   {
-   "say": "La próxima vez que mandes un audio, piensa en el *fondo del mar*. ¿Lo sabías?",
+   "say": "¿Tú sabías que tus audios viajan por el *fondo del mar*?",
    "visual": {
     "type": "hero",
     "icon": "globe"

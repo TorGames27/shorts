@@ -30,7 +30,7 @@
  "Meta": "Meta",
  "YouTube": "Yutub",
  "Facebook": "Féisbuk",
- "WhatsApp": "Guasáp",
+ "WhatsApp": "wasap",
  "TikTok": "Tiktok",
  "Amazon": "Ámason",
  "AWS": "a-uve-doble-ese",
@@ -56,5 +56,7 @@
  "chip": "chip",
  "Fortinet": "Fórtinet",
  "Linux": "Línux",
- "Wifi": "wifi"
+ "Wifi": "wifi",
+ "Whatsapp": "wasap",
+ "whatsapp": "wasap"
 }
