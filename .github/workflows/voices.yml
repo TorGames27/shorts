@@ -26,17 +26,8 @@ jobs:
         run: |
           T="$(cat samples/texto.txt)"
           cd samples
-          A="Y la luz cruza el Atlántico en unos 33 milisegundos."
-          Q1="¿Tú sabías que tus audios viajan por el fondo del mar?"
-          Q2="¿Sabías que tus audios viajan por el fondo del mar?"
-          Q3="Y tú, ¿sabías que tus audios viajan por el fondo del mar?"
-          edge-tts --voice es-ES-AlvaroNeural --rate=-6% --text "$A $Q1" --write-media q_cont.mp3
-          edge-tts --voice es-ES-AlvaroNeural --rate=-6% --text "$Q1" --write-media q_sep1.mp3
-          edge-tts --voice es-ES-AlvaroNeural --rate=-6% --text "$Q2" --write-media q_sep2.mp3
-          edge-tts --voice es-ES-AlvaroNeural --rate=-6% --text "$Q3" --write-media q_sep3.mp3
-          edge-tts --voice es-ES-ElviraNeural --rate=-6% --text "$Q1" --write-media q_elvira.mp3
-          edge-tts --voice en-US-BrianMultilingualNeural --rate=-6% --text "$Q1" --write-media q_brian.mp3
-          edge-tts --voice es-MX-JorgeNeural --rate=-6% --text "$Q1" --write-media q_jorge.mp3
+          edge-tts --voice es-ES-AlvaroNeural --rate=-6% --text "¿Tú sabías que tus audios viajaban por el fondo del mar?" --write-media q2_alvaro.mp3
+          edge-tts --voice es-ES-AlvaroNeural --rate=-6% --text "Oye, ¿tú sabías que tus audios viajaban por el fondo del mar?" --write-media q2_alvaro_oye.mp3
           python3 - <<'PY' || true
           import numpy as np, soundfile as sf
           from kokoro import KPipeline
