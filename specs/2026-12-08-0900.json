@@ -1,0 +1,42 @@
+{
+ "seed": 3,
+ "scenes": [
+  {
+   "lines": [["Tu factura de *fibra y móvil* sube en enero.", "xl", "white"]],
+   "say": "Tu factura de fibra y móvil va a subir en enero. Y no es solo una operadora.",
+   "image": "fiber optic cable"
+  },
+  {
+   "pill": "CUESTA DE ENERO",
+   "pill_color": "violet",
+   "lines": [["Movistar, Vodafone y Orange *suben a la vez*.", "l", "white"]],
+   "say": "Movistar, Vodafone y Orange ya han confirmado su subida anual de tarifas para 2027.",
+   "image": "cell tower antenna"
+  },
+  {
+   "pill": "SUBIDA MEDIA",
+   "big": "+3%",
+   "lines": [["Movistar *3,2%* · Vodafone 3,1% · Orange 3%", "l", "white"], ["Datos de las operadoras", "s", "grey"]],
+   "say": "Según las propias operadoras, Movistar sube un 3,2%, Vodafone un 3,1% y Orange un 3% de media, con subidas de hasta 7 euros al mes.",
+   "image": "smartphone screen"
+  },
+  {
+   "pill": "FECHAS",
+   "lines": [["Vodafone el 1, Orange el 11 y Movistar el *13 de enero*.", "l", "white"]],
+   "say": "Vodafone empieza el 1 de enero, Orange el 11 y Movistar el 13. Marcas low cost como Lowi o Pepephone, por ahora, se libran.",
+   "image": "calendar desk"
+  },
+  {
+   "pill": "MI HIPÓTESIS",
+   "pill_color": "magenta",
+   "lines": [["La subida empuja a más gente al *low cost*.", "l", "white"]],
+   "say": "Mi hipótesis: cada subida de las grandes es publicidad gratis para las marcas baratas, y enero será un mes récord de portabilidades.",
+   "image": "data center servers"
+  },
+  {
+   "lines": [["¿Te quedas o te *cambias*?", "xl", "white"], ["Te leo en comentarios ↓", "m", "white"]],
+   "say": "¿Tú te quedas con tu operadora o te cambias? Te leo en comentarios.",
+   "image": "wifi router home"
+  }
+ ]
+}
