@@ -21,6 +21,15 @@ Spec (spec["style"] = "story"):
 }
 Iconos: zip, file, mail, router, server, phone, laptop, shield, lock, chip, wifi, satellite, globe, cloud, cable, antenna, warning.
 
+EXPERIMENTO DE FORMATOS (diciembre 2026; al final de mes se compara cuál funciona mejor).
+Elige la variante según el día del mes (hora de Madrid) y pon "variant": "A", "B" o "C" en el spec:
+- Día % 3 == 0 -> "A" CORTO: 25-35 s, 5-6 escenas, una sola idea muy directa.
+- Día % 3 == 1 -> "B" LARGO: 62-75 s (más de 1 minuto: es lo que paga TikTok), 10-13 escenas,
+  más contexto y un segundo dato sorprendente antes de la hipótesis.
+- Día % 3 == 2 -> "C" LISTA: "3 cosas que..." / "3 claves de...", con "counter": {"total": 3} y "step": true
+  en cada punto; 40-55 s.
+(Esto manda sobre la duración "30-50 s" que diga la tarea.) En el texto de YouTube/TikTok no menciones la variante.
+
 CONSEJOS DE GUION (la voz lee todo el guion seguido, como un texto):
 - Escribe como se habla: frases cortas pero completas, unidas con naturalidad ("Y en Bilbao, se mete bajo el mar.").
 - Preguntas: UNA sola, al final, completa y natural (6-12 palabras), p. ej. "¿Tú cambiarías de operadora por esto?".
