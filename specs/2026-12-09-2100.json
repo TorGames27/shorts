@@ -1,0 +1,92 @@
+{
+ "style": "story",
+ "variant": "A",
+ "seed": 10,
+ "accent": "orange",
+ "cover": {
+  "kicker": "CIBERSEGURIDAD",
+  "title": "Microsoft parchea un *récord* de *fallos*",
+  "big": "1.541",
+  "image": "server room dark"
+ },
+ "scenes": [
+  {
+   "say": "Microsoft acaba de lanzar su mayor tanda de *parches* de la historia: 1.541 fallos.",
+   "visual": {
+    "type": "stat",
+    "value": "1.541",
+    "label": "fallos corregidos en un solo día"
+   }
+  },
+  {
+   "say": "De ellos, 105 son *críticos*, y cuatro ya se conocían antes del arreglo.",
+   "visual": {
+    "type": "window",
+    "title": "Windows Update",
+    "rows": [
+     "Críticos | 105 fallos",
+     "Día cero | 4 ya conocidos",
+     "Total | 1.541 corregidos"
+    ],
+    "highlight": 0
+   },
+   "card": {
+    "tag": "CRÍTICOS",
+    "value": "105",
+    "sub": "de 1.541, según BleepingComputer"
+   }
+  },
+  {
+   "say": "El peor afecta a servidores web con .NET, y una sola *petición* basta para entrar.",
+   "visual": {
+    "type": "terminal",
+    "title": "iis-log",
+    "lines": [
+     "> POST /app.aspx HTTP/1.1",
+     "[!] CVE-2026-142748",
+     "Gravedad: 9.8 CRÍTICA",
+     "Ejecución remota: SÍ",
+     "Estado: sin parchear"
+    ]
+   }
+  },
+  {
+   "say": "Lo encontró un investigador ayudado por *IA*. Y, según Huntress, ya hay unos 400 servidores atacados.",
+   "visual": {
+    "type": "grid",
+    "n": 16,
+    "icon": "server",
+    "label": "~400 servidores atacados"
+   },
+   "card": {
+    "tag": "ATACADOS",
+    "value": "~400",
+    "sub": "servidores, según Huntress"
+   }
+  },
+  {
+   "say": "Mi hipótesis: con la IA cazando fallos tan rápido, los *parches* gigantes serán lo normal.",
+   "visual": {
+    "type": "hero",
+    "icon": "shield",
+    "label": "IA contra IA"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "IA vs IA",
+    "sub": "más fallos hallados, más parches"
+   }
+  },
+  {
+   "say": "¿Actualizas nada más salir el aviso o lo vas dejando? Te leo en *comentarios*.",
+   "visual": {
+    "type": "progress",
+    "title": "Windows Update",
+    "from": 8,
+    "to": 100,
+    "unit": "%",
+    "label": "Instalando actualizaciones..."
+   }
+  }
+ ]
+}
