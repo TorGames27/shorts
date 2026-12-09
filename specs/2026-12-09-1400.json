@@ -2,7 +2,9 @@
  "style": "story",
  "seed": 14,
  "accent": "green",
- "counter": {"total": 3},
+ "counter": {
+  "total": 3
+ },
  "cover": {
   "kicker": "¿SABÍAS QUE...?",
   "title": "El primer *SMS* no salió de un *móvil*",
@@ -12,41 +14,98 @@
  "scenes": [
   {
    "say": "¿Sabías que el primer *SMS* no se escribió en un móvil?",
-   "visual": {"type": "hero", "icon": "phone", "label": "1 mensaje nuevo"}
+   "visual": {
+    "type": "hero",
+    "icon": "phone",
+    "label": "1 mensaje nuevo"
+   }
   },
   {
    "say": "Lo tecleó Neil Papworth, un ingeniero de 22 años, desde un *ordenador*.",
    "step": true,
-   "visual": {"type": "hero", "icon": "laptop", "label": "Neil Papworth, 22 años"}
+   "visual": {
+    "type": "hero",
+    "icon": "laptop",
+    "label": "Neil Papworth, 22 años"
+   }
   },
   {
    "say": "Fue el 3 de diciembre de *1992*.",
-   "visual": {"type": "stat", "value": "1992", "label": "3 de diciembre"},
-   "card": {"tag": "PRIMER SMS", "value": "1992", "sub": "red de Vodafone, Reino Unido"}
+   "visual": {
+    "type": "stat",
+    "value": "1992",
+    "label": "3 de diciembre"
+   },
+   "card": {
+    "tag": "PRIMER SMS",
+    "value": "1992",
+    "sub": "red de Vodafone, Reino Unido"
+   }
   },
   {
    "say": "El texto era corto: *Merry Christmas*.",
    "step": true,
-   "visual": {"type": "window", "title": "Mensajes", "rows": ["Neil Papworth | Merry Christmas", "Richard Jarvis | (sin poder responder)"], "highlight": 0}
+   "visual": {
+    "type": "window",
+    "title": "Mensajes",
+    "rows": [
+     "Neil Papworth | Merry Christmas",
+     "Richard Jarvis | (sin poder responder)"
+    ],
+    "highlight": 0
+   }
   },
   {
    "say": "Lo recibió Richard Jarvis, directivo de Vodafone, en plena cena de *Navidad*.",
    "step": true,
-   "visual": {"type": "terminal", "title": "sms-gateway", "lines": ["> send --to jarvis", "Mensaje: Merry Christmas", "Longitud: 15 caracteres", "Entregado OK"]}
+   "visual": {
+    "type": "terminal",
+    "title": "sms-gateway",
+    "lines": [
+     "> send --to jarvis",
+     "Mensaje: Merry Christmas",
+     "Longitud: 15 caracteres",
+     "Entregado OK"
+    ]
+   }
   },
   {
    "say": "Y no pudo contestar, porque los móviles aún no sabían *enviar* mensajes.",
-   "visual": {"type": "progress", "title": "Límite de un SMS", "from": 0, "to": 160, "unit": " car.", "label": "Máximo 160 caracteres"},
-   "card": {"tag": "LÍMITE", "value": "160", "sub": "caracteres por SMS"}
+   "visual": {
+    "type": "progress",
+    "title": "Límite de un SMS",
+    "from": 0,
+    "to": 160,
+    "unit": " car.",
+    "label": "Máximo 160 caracteres"
+   },
+   "card": {
+    "tag": "LÍMITE",
+    "value": "160",
+    "sub": "caracteres por SMS"
+   }
   },
   {
    "say": "Mi hipótesis: las tecnologías que cambian todo suelen empezar como un simple *experimento*.",
-   "visual": {"type": "hero", "icon": "chip", "label": "Prueba de red"},
-   "card": {"tag": "MI HIPÓTESIS", "value": "Prueba", "sub": "lo que empieza como test acaba en hábito"}
+   "visual": {
+    "type": "hero",
+    "icon": "chip",
+    "label": "Prueba de red"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Prueba",
+    "sub": "lo que empieza como test acaba en hábito"
+   }
   },
   {
    "say": "¿Recuerdas cuál fue tu primer mensaje de texto? Te leo en *comentarios*.",
-   "visual": {"type": "hero", "icon": "mail", "label": "Te leo en comentarios"}
+   "visual": {
+    "type": "hero",
+    "icon": "mail",
+    "label": "Te leo en comentarios"
+   }
   }
- ]
+ ],
+ "voice": "en-US-BrianMultilingualNeural"
 }
