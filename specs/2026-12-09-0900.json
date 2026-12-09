@@ -2,7 +2,9 @@
  "style": "story",
  "seed": 6,
  "accent": "violet",
- "counter": {"total": 3},
+ "counter": {
+  "total": 3
+ },
  "cover": {
   "kicker": "OPERADORAS",
   "title": "Orange y Vodafone, ¿*una sola* red móvil?",
@@ -12,37 +14,84 @@
  "scenes": [
   {
    "say": "Tu móvil se conecta cada día a una *antena*. Pero puede que pronto no sea de tu operadora.",
-   "visual": {"type": "hero", "icon": "antenna", "label": "Conectado"}
+   "visual": {
+    "type": "hero",
+    "icon": "antenna",
+    "label": "Conectado"
+   }
   },
   {
    "say": "Según Expansión, Orange y Vodafone han vuelto a negociar para *juntar* sus redes móviles.",
    "step": true,
-   "visual": {"type": "window", "title": "Redes móviles", "rows": ["Orange | 25,6 M de líneas", "Vodafone | 11,6 M de líneas", "Sociedad conjunta | en negociación"], "highlight": 2}
+   "visual": {
+    "type": "window",
+    "title": "Redes móviles",
+    "rows": [
+     "Orange | 25,6 M de líneas",
+     "Vodafone | 11,6 M de líneas",
+     "Sociedad conjunta | en negociación"
+    ],
+    "highlight": 2
+   }
   },
   {
    "say": "Sería una empresa común de antenas, controlada por Orange, que daría servicio a unos *37 millones* de líneas.",
    "step": true,
-   "visual": {"type": "stat", "value": "37.200.000", "label": "líneas móviles"},
-   "card": {"tag": "LÍNEAS", "value": "37,2 M", "sub": "Orange + Vodafone"}
+   "visual": {
+    "type": "stat",
+    "value": "37.200.000",
+    "label": "líneas móviles"
+   },
+   "card": {
+    "tag": "LÍNEAS",
+    "value": "37,2 M",
+    "sub": "Orange + Vodafone"
+   }
   },
   {
    "say": "Juntas sumarían unas 8.850 antenas 5G. Telefónica tiene más de *11.000*.",
    "step": true,
-   "visual": {"type": "grid", "n": 16, "icon": "antenna", "label": "8.850 frente a 11.050"},
-   "card": {"tag": "5G 3,5 GHZ", "value": "-25%", "sub": "frente a Telefónica"}
+   "visual": {
+    "type": "grid",
+    "n": 16,
+    "icon": "antenna",
+    "label": "8.850 frente a 11.050"
+   },
+   "card": {
+    "tag": "5G 3,5 GHZ",
+    "value": "-25%",
+    "sub": "frente a Telefónica"
+   }
   },
   {
    "say": "Eso sí, Orange dice que ahora mismo no hay *ningún proyecto* activo. Y Vodafone no comenta.",
-   "visual": {"type": "hero", "icon": "warning", "label": "Sin confirmar"}
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "Sin confirmar"
+   }
   },
   {
    "say": "Mi hipótesis es que compartir antenas abarata la red, pero deja *menos competencia* en cobertura.",
-   "visual": {"type": "hero", "icon": "globe", "label": "Una red, dos marcas"},
-   "card": {"tag": "MI HIPÓTESIS", "value": "Menos red", "sub": "más ahorro, menos competencia"}
+   "visual": {
+    "type": "hero",
+    "icon": "globe",
+    "label": "Una red, dos marcas"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Menos red",
+    "sub": "más ahorro, menos competencia"
+   }
   },
   {
    "say": "¿Te importa de quién es la antena si tu factura baja? Te leo en *comentarios*.",
-   "visual": {"type": "hero", "icon": "phone", "label": "Te leo"}
+   "visual": {
+    "type": "hero",
+    "icon": "phone",
+    "label": "Te leo"
+   }
   }
- ]
+ ],
+ "voice": "es-ES-AlvaroNeural"
 }
