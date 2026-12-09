@@ -253,7 +253,9 @@ def draw_visual(fr, v, t, dur, acc, step_n=None):
             r, c = divmod(j, cols)
             icon(d, v.get("icon", "file"), W / 2 - gw / 2 + c * cell + cell / 2, gy0 + r * cell + cell / 2, cell * .78, acc, t)
         if v.get("label"):
-            d.text((W / 2, gy0 + rows_ * cell + 90), v["label"], font=F("Black", 76), fill=WHITE, anchor="mm")
+            ls = 76
+            while ls > 36 and d.textlength(v["label"], font=F("Black", ls)) > W - 140: ls -= 4
+            d.text((W / 2, gy0 + rows_ * cell + 90), v["label"], font=F("Black", ls), fill=WHITE, anchor="mm")
     elif typ == "stat":
         txt = v.get("value", ""); m = re.search(r"\d[\d.,]*", txt); kk = ease((t - .1) / 1.4)
         if m and not re.fullmatch(r"(19|20)\d\d", m.group(0)):
@@ -266,7 +268,10 @@ def draw_visual(fr, v, t, dur, acc, step_n=None):
         while size > 90 and d.textlength(txt, font=F("Black", size)) > W - 120: size -= 10
         sc = .7 + .3 * pop(t / .4)
         d.text((W / 2, cy - 40), txt, font=F("Black", int(size * sc)), fill=acc, anchor="mm")
-        if v.get("label"): d.text((W / 2, cy + size * .75), v["label"], font=F("Bold", 54), fill=WHITE, anchor="mm")
+        if v.get("label"):
+            ls = 54
+            while ls > 32 and d.textlength(v["label"], font=F("Bold", ls)) > W - 140: ls -= 4
+            d.text((W / 2, cy + size * .75), v["label"], font=F("Bold", ls), fill=WHITE, anchor="mm")
     glow = lay.filter(ImageFilter.GaussianBlur(26))
     g2 = Image.new("RGBA", (W, H), (0, 0, 0, 0)); g2.paste(glow, (0, 0), glow)
     return Image.alpha_composite(Image.alpha_composite(fr, Image.blend(Image.new("RGBA", (W, H), (0, 0, 0, 0)), g2, .55)), lay)
