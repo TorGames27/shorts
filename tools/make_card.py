@@ -74,7 +74,7 @@ def main(specp, outp):
         y += int(size * 1.12)
     # footer
     d.rectangle((80, H - 112, 200, H - 106), fill=acc)
-    d.text((80, H - 70), M.HANDLE + "  ·  @PabloTrevejoIT", font=M.font("SemiBold", 32), fill=M.C["grey"], anchor="lm")
+    d.text((80, H - 70), M.BRAND["name"] + "  ·  " + M.BRAND["handle"], font=M.font("SemiBold", 32), fill=M.C["grey"], anchor="lm")
     if img: d.text((W - 30, H - 26), "Imagen: Pixabay", font=M.font("SemiBold", 22), fill=(200, 200, 215), anchor="rm")
     os.makedirs(os.path.dirname(os.path.abspath(outp)), exist_ok=True)
     fr.convert("RGB").save(outp + ".part.jpg", quality=90); os.replace(outp + ".part.jpg", outp)

@@ -72,7 +72,10 @@ def apply_theme(th):
     global BG_STOPS; BG_STOPS = th["bg"]
 BG_STOPS = THEMES[0]["bg"]
 SIZES = {"xl": ("Black", 100), "l": ("ExtraBold", 80), "m": ("Bold", 58), "s": ("SemiBold", 44)}
-HANDLE = "Pablo Trevejo · Teleco & IT"
+import json as _json
+try: BRAND = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "brand.json")))
+except Exception: BRAND = {"name": "Nodo Cero", "handle": "@nodocero", "tagline": "Teleco & IT en un minuto"}
+HANDLE = f"{BRAND['name']} · {BRAND['tagline']}"
 BPM = 124
 BEAT = 60 / BPM
 

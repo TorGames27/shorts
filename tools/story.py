@@ -391,7 +391,7 @@ def render(spec, outp):
                 txt = f"✓ {p['step']}/{cnt['total']}"; f = F("Black", 40); tw = d.textlength(txt, font=f)
                 d.rounded_rectangle((60, 120, 60 + tw + 50, 190), 16, fill=(245, 242, 235))
                 d.text((85, 155), txt, font=f, fill=(20, 120, 60), anchor="lm")
-            d.text((W - 60, H - 150), "@PabloTrevejoIT", font=F("SemiBold", 30), fill=(150, 150, 160), anchor="rm")
+            d.text((W - 60, H - 150), M.BRAND["handle"], font=F("SemiBold", 30), fill=(150, 150, 160), anchor="rm")
             d.rectangle((0, H - 10, W, H), fill=(25, 25, 30)); d.rectangle((0, H - 10, int(W * gt / total), H), fill=acc)
             im = fr.convert("RGB")
             if t < .18:   # punch-in on cut
