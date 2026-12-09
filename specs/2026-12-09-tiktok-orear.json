@@ -1,0 +1,83 @@
+{
+ "style": "story",
+ "seed": 11,
+ "accent": "green",
+ "variant": "A",
+ "cover": {
+  "kicker": "WINDOWS XP",
+  "title": "Adiós al autor de la *foto más vista*",
+  "big": "1996",
+  "image": "green hill blue sky"
+ },
+ "scenes": [
+  {
+   "say": "Seguro que has visto *esta foto* miles de veces.",
+   "visual": {
+    "type": "hero",
+    "icon": "laptop",
+    "label": "Windows XP"
+   }
+  },
+  {
+   "say": "Es «Bliss», la colina verde del fondo de *Windows XP*.",
+   "visual": {
+    "type": "window",
+    "title": "Escritorio",
+    "rows": [
+     "Bliss | Fondo de pantalla de Windows XP",
+     "Sonoma, California | Enero de 1996"
+    ],
+    "highlight": 0
+   }
+  },
+  {
+   "say": "La hizo Charles O'Rear, fotógrafo de *National Geographic*.",
+   "visual": {
+    "type": "hero",
+    "icon": "globe"
+   },
+   "card": {
+    "tag": "FOTÓGRAFO",
+    "value": "O'Rear",
+    "sub": "National Geographic"
+   }
+  },
+  {
+   "say": "Paró el coche en una carretera de Sonoma y disparó. Así de simple.",
+   "visual": {
+    "type": "stat",
+    "value": "1996",
+    "label": "el año de la foto"
+   }
+  },
+  {
+   "say": "Para muchos es la *foto más vista* de la historia.",
+   "visual": {
+    "type": "grid",
+    "n": 25,
+    "icon": "laptop",
+    "label": "cientos de millones de pantallas"
+   }
+  },
+  {
+   "say": "Charles O'Rear ha muerto a los 84 años. Descanse en paz.",
+   "visual": {
+    "type": "stat",
+    "value": "84",
+    "label": "años"
+   },
+   "card": {
+    "tag": "DEP",
+    "value": "2026",
+    "sub": "Hendersonville, EE. UU."
+   }
+  },
+  {
+   "say": "Y tú, ¿cuántas horas pasaste delante de *esa colina*?",
+   "visual": {
+    "type": "hero",
+    "icon": "laptop"
+   }
+  }
+ ]
+}
