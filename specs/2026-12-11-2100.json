@@ -84,7 +84,7 @@
    "visual": {
     "type": "hero",
     "icon": "cloud",
-    "label": "AWS sigue como socio"
+    "label": "Socio AWS"
    }
   },
   {
@@ -92,7 +92,7 @@
    "visual": {
     "type": "hero",
     "icon": "shield",
-    "label": "Un solo proveedor"
+    "label": "1 proveedor"
    },
    "card": {
     "tag": "MI HIPÓTESIS",
