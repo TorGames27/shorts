@@ -1,0 +1,50 @@
+{
+ "style": "story",
+ "variant": "C",
+ "seed": 2,
+ "accent": "violet",
+ "counter": {"total": 3},
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "La primera *webcam* vigilaba una *cafetera*",
+  "big": "1991",
+  "image": "vintage coffee pot"
+ },
+ "scenes": [
+  {
+   "say": "¿Sabías que la primera *webcam* de la historia apuntaba a una cafetera?",
+   "visual": {"type": "hero", "icon": "laptop", "label": "Cafetera en directo"}
+  },
+  {
+   "say": "Primera clave: en 1991, en la Universidad de Cambridge, la cafetera estaba lejos de muchos *despachos*.",
+   "step": true,
+   "visual": {"type": "stat", "value": "1991", "label": "Universidad de Cambridge"},
+   "card": {"tag": "INICIO", "value": "1991", "sub": "laboratorio de informática"}
+  },
+  {
+   "say": "Así que pusieron una cámara en red para ver desde la pantalla si quedaba *café*.",
+   "visual": {"type": "window", "title": "XCoffee", "rows": ["Cafetera | Llena", "Imagen | 128 x 128, gris", "Red | Solo el laboratorio"], "highlight": 0},
+   "card": {"tag": "IMAGEN", "value": "128 px", "sub": "en blanco y negro"}
+  },
+  {
+   "say": "Segunda clave: en 1993 la conectaron a la *web*, y cualquiera podía mirar la cafetera.",
+   "step": true,
+   "visual": {"type": "terminal", "title": "httpd", "lines": ["> GET /coffee", "200 OK image/jpeg", "Visitas: 1.000.000", "Visitas: 2.000.000"]}
+  },
+  {
+   "say": "Tercera clave: en 2001 la apagaron, y la cafetera se subastó en eBay por 3.350 *libras*.",
+   "step": true,
+   "visual": {"type": "stat", "value": "3.350 £", "label": "subasta en eBay, 2001"},
+   "card": {"tag": "SUBASTA", "value": "3.350 £", "sub": "la compró Spiegel Online"}
+  },
+  {
+   "say": "Mi hipótesis: muchos inventos nacen de resolver una *pereza* cotidiana.",
+   "visual": {"type": "hero", "icon": "globe", "label": "De un pasillo a internet"},
+   "card": {"tag": "MI HIPÓTESIS", "value": "Pereza", "sub": "el mejor motor de la innovación"}
+  },
+  {
+   "say": "¿Qué problema de tu día a día automatizarías con una cámara? Te leo en *comentarios*.",
+   "visual": {"type": "hero", "icon": "mail", "label": "Te leo en comentarios"}
+  }
+ ]
+}
