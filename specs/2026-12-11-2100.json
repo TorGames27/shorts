@@ -1,0 +1,53 @@
+{
+  "style": "story",
+  "variant": "C",
+  "seed": 8,
+  "accent": "cyan",
+  "counter": {"total": 3},
+  "cover": {
+    "kicker": "5G CORE",
+    "title": "Telefónica *deja* a Nokia y *AWS*",
+    "big": "35 M",
+    "image": "data center servers"
+  },
+  "scenes": [
+    {
+      "say": "Telefónica Alemania acaba de cambiar el *cerebro* de su red 5G.",
+      "visual": {"type": "hero", "icon": "server", "label": "Núcleo 5G"}
+    },
+    {
+      "say": "Primera clave: Ericsson será su único proveedor del *núcleo* 5G.",
+      "step": true,
+      "visual": {"type": "window", "title": "Proveedores del núcleo 5G", "rows": ["Ericsson | Exclusivo", "Nokia + AWS | Cancelado"], "highlight": 0},
+      "card": {"tag": "PROVEEDOR", "value": "1", "sub": "en exclusiva"}
+    },
+    {
+      "say": "Ese núcleo da servicio a unos 35 millones de *clientes*.",
+      "visual": {"type": "stat", "value": "35.000.000", "label": "clientes en la red"},
+      "card": {"tag": "CLIENTES", "value": "35 M", "sub": "en el núcleo 5G"}
+    },
+    {
+      "say": "Segunda clave: cierra el núcleo paralelo que montó en 2024 con Nokia en la nube de *Amazon*.",
+      "step": true,
+      "visual": {"type": "terminal", "title": "core-migration.log", "lines": ["> status nokia-aws-core", "Lanzado: mayo 2024", "Clientes: 1.000.000", "Objetivo: migrar 20%", "Estado: DETENIDO"]}
+    },
+    {
+      "say": "Ese núcleo en la nube empezó con un *millón* de clientes.",
+      "visual": {"type": "progress", "title": "Migración a la nube", "from": 0, "to": 20, "unit": "%", "label": "El plan era llegar al 20%"}
+    },
+    {
+      "say": "Tercera clave: AWS no desaparece, porque Ericsson usará sus equipos *Outposts*.",
+      "step": true,
+      "visual": {"type": "hero", "icon": "cloud", "label": "AWS sigue como socio"}
+    },
+    {
+      "say": "Mi hipótesis: las operadoras quieren nube, pero con un solo *responsable* si algo falla.",
+      "visual": {"type": "hero", "icon": "shield", "label": "Un solo proveedor"},
+      "card": {"tag": "MI HIPÓTESIS", "value": "1 dueño", "sub": "nube sí, pero sin líos"}
+    },
+    {
+      "say": "¿Tú dejarías el núcleo de una red en manos de un solo *proveedor*? Te leo en comentarios.",
+      "visual": {"type": "grid", "n": 9, "icon": "antenna", "label": "Te leo en comentarios"}
+    }
+  ]
+}
