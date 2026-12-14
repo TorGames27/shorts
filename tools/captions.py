@@ -48,6 +48,72 @@ def spanish_voice():
 def speakable(text):
     return " ".join(lex_word(t) for t in text.split()) if spanish_voice() else text
 
+
+# ---------------- entonación de preguntas ----------------
+# Las voces neuronales leen las preguntas de sí/no ("¿Tú sabías que...?") con el tono CAYENDO al final,
+# como una afirmación. Aquí: 1) se añade el "¿" si falta; 2) en las preguntas de sí/no se sube el tono
+# de la última palabra (rampa con rubberband, conservando el timbre). Las preguntas con qué/cómo/cuál...
+# se dejan como están: en español esas bajan de forma natural.
+WH = {"qué", "cómo", "cuál", "cuáles", "quién", "quiénes", "dónde", "adónde", "cuándo", "cuánto", "cuánta", "cuántos", "cuántas"}
+
+def fix_questions(text):
+    """Añade el ¿ inicial a las preguntas que no lo llevan."""
+    parts = re.split(r"(?<=[.!?…])\s+", text.strip())
+    out = []
+    for p in parts:
+        if p.endswith("?") and "¿" not in p:
+            m = re.match(r"^(\W*)(.*)$", p); p = m.group(1) + "¿" + m.group(2)
+        out.append(p)
+    return " ".join(out)
+
+def _yesno_last_tokens(text):
+    """Índices (en text.split()) de la última palabra de cada pregunta de sí/no."""
+    toks, res, q_start = text.split(), [], None
+    for i, t in enumerate(toks):
+        if "¿" in t: q_start = i
+        if t.endswith("?") and q_start is not None:
+            words = {norm(w) for w in toks[q_start:i + 1]}
+            if not any(norm(w) in words for w in WH): res.append(i)
+            q_start = None
+    return res
+
+def _align(text, bounds):
+    """Para cada token de text, el índice de su WordBoundary (o None)."""
+    toks = text.split(); idx, j = [None] * len(toks), 0
+    for b, (st, en, txt) in enumerate(bounds):
+        nb = norm(txt)
+        if not nb: continue
+        for k in range(j, min(j + 4, len(toks))):
+            nt = norm(toks[k])
+            if nt and (nt.startswith(nb) or nb.startswith(nt)):
+                if idx[k] is None: idx[k] = b
+                j = k + 1 if nt == nb or len(nb) >= len(nt) else k; break
+    return idx
+
+def question_rise(wav, text, bounds, amount=None):
+    """Sube el tono al final de las preguntas de sí/no. Si algo falla, deja el audio como estaba."""
+    amount = float(os.environ.get("TTS_QRISE", "0.45")) if amount is None else amount
+    if amount <= 0 or not bounds: return
+    last = _yesno_last_tokens(text)
+    if not last: return
+    idx = _align(text, bounds); cmds = []
+    for k in last:
+        b = idx[k] if k < len(idx) else None
+        if b is None: continue
+        st, en = bounds[b][0], bounds[b][1]
+        if en - st < .3 and b > 0: st = bounds[b - 1][0]     # palabra corta: la rampa empieza en la anterior
+        en += .06
+        for s in range(13):
+            x = s / 12; cmds.append(f"{st + (en - st) * x:.3f} rubberband pitch {1 + amount * x ** 1.3:.3f};")
+        cmds.append(f"{en + .04:.3f} rubberband pitch 1.0;")
+    if not cmds: return
+    cf, tmp = wav + ".cmd", wav + ".q.wav"
+    open(cf, "w").write("\n".join(cmds))
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-af",
+                        f"asendcmd=f={cf},rubberband=pitch=1:formant=preserved:pitchq=quality", tmp], capture_output=True)
+    if r.returncode == 0 and os.path.exists(tmp) and abs(_dur(tmp) - _dur(wav)) < .05: os.replace(tmp, wav)
+    else: print("question_rise skipped:", r.stderr[-300:])
+
 def tts(text, out_wav):
     """Narrate text into out_wav. Engine from env TTS_ENGINE: edge | kokoro | piper.
     Returns duration in s, or None if no engine is available (video is then made without voice)."""
@@ -55,11 +121,12 @@ def tts(text, out_wav):
     eng = os.environ.get("TTS_ENGINE", "piper")
     try:
         if eng == "edge":
-            mp3 = out_wav + ".mp3"
+            mp3 = out_wav + ".mp3"; text = fix_questions(text)
             LAST_WORDS = _edge(speakable(text), VOICE or os.environ.get("TTS_VOICE", "es-ES-AlvaroNeural"),
                                os.environ.get("TTS_RATE", "+0%"), mp3)
             if not os.path.exists(mp3) or os.path.getsize(mp3) == 0: return None
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-ar", "44100", "-ac", "1", out_wav], check=True)
+            question_rise(out_wav, speakable(text), LAST_WORDS)
             return _dur(out_wav)
         if eng == "kokoro":
             from kokoro import KPipeline

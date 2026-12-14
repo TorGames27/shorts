@@ -40,7 +40,7 @@ jobs:
       - name: Dependencias
         if: steps.pending.outputs.count != '0'
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null; ffmpeg -hide_banner -filters | grep -q rubberband && echo 'rubberband OK' || echo 'SIN rubberband: preguntas sin corregir'
           pip install -q numpy scipy pillow edge-tts
 
       - name: Generar imágenes de tuits pendientes
@@ -55,7 +55,7 @@ jobs:
             python3 tools/make_card.py "$spec" "cards/$name.jpg" || echo "fallo $name"
           done
 
-      - name: Generar vídeos pendientes (voces Microsoft en rotación)
+      - name: Generar vídeos pendientes (voz de Álvaro + preguntas con entonación corregida)
         if: steps.pending.outputs.count != '0'
         env:
           TTS_ENGINE: edge
@@ -63,7 +63,7 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: |
           set -e
-          VOICES=(es-ES-AlvaroNeural en-US-BrianMultilingualNeural)
+          VOICES=(es-ES-AlvaroNeural)   # una sola voz española: es la voz del avatar (Brian entonaba raro en español)
           for spec in specs/*.json; do
             name=$(basename "$spec" .json)
             [ -f "videos/$name.mp4" ] && continue

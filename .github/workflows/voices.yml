@@ -2,7 +2,7 @@ name: Muestras de voz
 
 on:
   push:
-    paths: ["samples/texto.txt", ".github/workflows/voices.yml"]
+    paths: ["samples/texto.txt", ".github/workflows/voices.yml", "tools/qsample.py"]
   workflow_dispatch:
 
 permissions:
@@ -20,27 +20,9 @@ jobs:
       - name: Dependencias
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng > /dev/null
-          pip install -q edge-tts soundfile numpy
-          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch kokoro || echo "kokoro no disponible"
+          pip install -q edge-tts numpy pillow
       - name: Generar muestras
-        run: |
-          T="$(cat samples/texto.txt)"
-          cd samples
-          edge-tts --voice es-ES-AlvaroNeural --rate=-6% --text "¿Tú sabías que tus audios viajaban por el fondo del mar?" --write-media q2_alvaro.mp3
-          edge-tts --voice es-ES-AlvaroNeural --rate=-6% --text "Oye, ¿tú sabías que tus audios viajaban por el fondo del mar?" --write-media q2_alvaro_oye.mp3
-          python3 - <<'PY' || true
-          import numpy as np, soundfile as sf
-          from kokoro import KPipeline
-          T = open("texto.txt").read()
-          p = KPipeline(lang_code="e")
-          for v in ["em_alex", "ef_dora", "em_santa"]:
-              try:
-                  a = np.concatenate([np.asarray(x) for _, _, x in p(T, voice=v, speed=1.05)])
-                  sf.write(f"voz-kokoro-{v}.wav", a, 24000)
-              except Exception as e: print("fallo", v, e)
-          PY
-          for f in voz-kokoro-*.wav; do [ -f "$f" ] || continue; ffmpeg -y -loglevel error -i "$f" -b:a 128k "${f%.wav}.mp3" && rm "$f"; done
-          ls -la
+        run: python3 tools/qsample.py samples
       - name: Subir
         run: |
           git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"

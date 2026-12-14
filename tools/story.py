@@ -276,10 +276,10 @@ def draw_visual(fr, v, t, dur, acc, step_n=None):
     g2 = Image.new("RGBA", (W, H), (0, 0, 0, 0)); g2.paste(glow, (0, 0), glow)
     return Image.alpha_composite(Image.alpha_composite(fr, Image.blend(Image.new("RGBA", (W, H), (0, 0, 0, 0)), g2, .55)), lay)
 
-def draw_card(d, c, t, acc):
+def draw_card(d, c, t, acc, y0=500):
     k = pop((t - .5) / .35)
     if k <= 0: return
-    x1, y0 = W - 60, 500; tag, val, sub = c.get("tag", ""), c.get("value", ""), c.get("sub", "")
+    x1 = W - 60; tag, val, sub = c.get("tag", ""), c.get("value", ""), c.get("sub", "")
     fv = F("Black", 92); wv = max(d.textlength(val, font=fv), d.textlength(sub, font=F("Medium", 30)), d.textlength(tag, font=F("Black", 28)) + 30)
     x0 = x1 - wv - 60; dy = (1 - k) * -40
     d.rounded_rectangle((x0, y0 + dy, x1, y0 + 230 + dy), 18, fill=(245, 242, 235))
@@ -356,8 +356,71 @@ def continuous_plan(scenes, tmpd, CD):
                          wav=wav if i == 0 else None, step=step))
     return plan
 
+# ---------------- formatos (se rotan para ver cuál funciona mejor) ----------------
+# "story": el clásico (visual grande + subtítulo arriba), sin avatar.
+# "pip": el clásico + Pablo en caricatura hablando en una burbuja abajo a la izquierda.
+# "presenter": Pablo en grande abajo, como presentador; el visual arriba, más pequeño.
+# "captions": subtítulos gigantes en el centro sobre el visual atenuado + Pablo abajo en el centro.
+FORMATS = ("story", "pip", "presenter", "captions")
+
+def setup_avatar(fmt, plan, total):
+    if fmt == "story": return None
+    import avatar as AV
+    width = {"pip": 430, "presenter": 820, "captions": 560}[fmt]
+    segs = [(p["wav"], p["start"]) for p in plan if p["wav"]]
+    mouth, lev = AV.mouth_track(segs, total, FPS)
+    mask = None
+    if fmt == "pip":
+        mask = Image.new("L", (360, 360), 0); ImageDraw.Draw(mask).ellipse((0, 0, 359, 359), fill=255)
+    return dict(AV=AV, spr=AV.sprites(width), mouth=mouth, lev=lev, mask=mask, w=width)
+
+def _avatar_img(av, gt):
+    k = min(len(av["mouth"]) - 1, int(round(gt * FPS)))
+    return av["AV"].frame(av["spr"], av["mouth"][k], gt, float(av["lev"][k]))
+
+def compose(fmt, base, vis, p, t, gt, acc, ci, av):
+    sc = p["sc"]
+    if fmt in ("story", "pip"):
+        fr = draw_visual(base.copy(), vis, t, p["dur"], acc); d = ImageDraw.Draw(fr)
+        if sc.get("card"): draw_card(d, sc["card"], t, acc)
+        if ci >= 0: draw_sub(d, p["ch"][ci], (t - p["times"][ci]) / .15, acc)
+        if fmt == "pip":
+            im, dy, dx = _avatar_img(av, gt); R = 360; cx, cy = 230, H - 400
+            bub = Image.new("RGBA", (R, R), acc + (255,))
+            bub.alpha_composite(Image.new("RGBA", (R, R), (20, 20, 26, 200)))
+            bub.alpha_composite(im, ((R - im.width) // 2 + dx, 4 + dy))
+            ring = Image.new("RGBA", (R + 24, R + 24), (0, 0, 0, 0)); rd = ImageDraw.Draw(ring)
+            rd.ellipse((0, 0, R + 23, R + 23), fill=acc + (255,))
+            ring.paste(bub, (12, 12), av["mask"])
+            fr.alpha_composite(ring, (cx - R // 2 - 12, cy - R // 2 - 12))
+        return fr
+    if fmt == "presenter":
+        lay = draw_visual(Image.new("RGBA", (W, H), (0, 0, 0, 0)), vis, t, p["dur"], acc)
+        sc_ = .66; small = lay.resize((int(W * sc_), int(H * sc_)), Image.BILINEAR)
+        fr = base.copy(); fr.alpha_composite(small, ((W - small.width) // 2, int(H * .44 - H * .56 * sc_)))
+        glow = Image.new("RGBA", (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
+        gd.ellipse((-60, H - 880, 880, H + 200), fill=acc + (70,))
+        fr.alpha_composite(glow.filter(ImageFilter.GaussianBlur(90)))
+        im, dy, dx = _avatar_img(av, gt)
+        fr.alpha_composite(im, (-70 + dx, H - im.height + 70 + dy))
+        d = ImageDraw.Draw(fr)
+        if sc.get("card"): draw_card(d, sc["card"], t, acc, y0=H - 520)
+        if ci >= 0: draw_sub(d, p["ch"][ci], (t - p["times"][ci]) / .15, acc)
+        return fr
+    # captions
+    fr = draw_visual(base.copy(), vis, t, p["dur"], acc)
+    fr.alpha_composite(Image.new("RGBA", (W, H), (8, 8, 10, 165)))
+    im, dy, dx = _avatar_img(av, gt)
+    fr.alpha_composite(im, ((W - im.width) // 2 + dx, H - im.height + 40 + dy))
+    if ci >= 0:
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        CAP.draw_chunk(lay, p["ch"][ci], (t - p["times"][ci]) / .2, acc, cy=.36)
+        fr.alpha_composite(lay)
+    return fr
+
 def render(spec, outp):
     CAP.VOICE = spec.get("voice")
+    if "qrise" in spec: os.environ["TTS_QRISE"] = str(spec["qrise"])
     seed = int(spec.get("seed", 0)); scenes = spec["scenes"]
     acc = ACC.get(spec.get("accent"), list(ACC.values())[seed % 5])
     tmpd = tempfile.mkdtemp()
@@ -378,6 +441,9 @@ def render(spec, outp):
         plan.append(dict(sc=sc, ch=ch, times=times, start=t0, dur=dur, wav=wav if ad else None, step=step))
         t0 += dur
     total = t0; base = background(acc, seed)
+    fmt = spec.get("format", "story")
+    if fmt not in FORMATS: fmt = "story"
+    av = setup_avatar(fmt, plan, total)
     files = []
     if cov:
         import cover
@@ -396,11 +462,9 @@ def render(spec, outp):
                                "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
         for kf in range(n):
             t = kf / FPS; gt = p["start"] + t
-            fr = draw_visual(base.copy(), p["sc"].get("visual", {"type": "hero", "icon": "globe"}), t, p["dur"], acc)
-            d = ImageDraw.Draw(fr)
-            if p["sc"].get("card"): draw_card(d, p["sc"]["card"], t, acc)
+            vis = p["sc"].get("visual", {"type": "hero", "icon": "globe"})
             ci = max([j for j, tt in enumerate(p["times"]) if tt <= t], default=-1)
-            if ci >= 0: draw_sub(d, p["ch"][ci], (t - p["times"][ci]) / .15, acc)
+            fr = compose(fmt, base, vis, p, t, gt, acc, ci, av); d = ImageDraw.Draw(fr)
             if cnt:
                 txt = f"✓ {p['step']}/{cnt['total']}"; f = F("Black", 40); tw = d.textlength(txt, font=f)
                 d.rounded_rectangle((60, 120, 60 + tw + 50, 190), 16, fill=(245, 242, 235))
