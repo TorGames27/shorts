@@ -1,58 +1,125 @@
 {
-  "style": "story",
-  "variant": "C",
-  "format": "pip",
-  "seed": 10,
-  "accent": "violet",
-  "counter": {"total": 3, "label": "claves"},
-  "cover": {
-    "kicker": "CIBERSEGURIDAD",
-    "title": "Te atacan en *horas*, parcheas en *semanas*",
-    "big": "<24 h",
-    "image": "digital hourglass cyber attack"
+ "style": "story",
+ "variant": "C",
+ "format": "pip",
+ "seed": 10,
+ "accent": "violet",
+ "counter": {
+  "total": 3,
+  "label": "claves"
+ },
+ "cover": {
+  "kicker": "CIBERSEGURIDAD",
+  "title": "Te atacan en *horas*, parcheas en *semanas*",
+  "big": "<24 h",
+  "image": "digital hourglass cyber attack"
+ },
+ "scenes": [
+  {
+   "say": "Un atacante necesita menos de un día para aprovechar un fallo. Y las empresas tardan *semanas* en taparlo.",
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "Fallo publicado"
+   }
   },
-  "scenes": [
-    {
-      "say": "Un atacante necesita menos de un día para aprovechar un fallo. Y las empresas tardan *semanas* en taparlo.",
-      "visual": {"type": "hero", "icon": "warning", "label": "Fallo publicado"}
-    },
-    {
-      "say": "Estas son las 3 claves que deja el último aviso de *Microsoft* sobre ciberseguridad.",
-      "visual": {"type": "window", "title": "Informe de defensa digital 2026", "rows": ["Microsoft | Tiempos de ataque y parcheo", "IA | Más rápida para atacar", "Agentes | Nuevo punto de entrada"], "highlight": 0}
-    },
-    {
-      "say": "La primera: la *carrera*. Al atacante le bastan menos de 24 horas para convertir un fallo en un arma.",
-      "visual": {"type": "stat", "value": "<24 h", "label": "para atacar un fallo nuevo"},
-      "step": true
-    },
-    {
-      "say": "Mientras, muchas empresas tardan entre 30 y 60 días en aplicar el *parche*.",
-      "visual": {"type": "progress", "title": "Parcheando servidores", "from": 3, "to": 41, "unit": "%", "label": "Día 30 de 60..."},
-      "card": {"tag": "PARCHEO", "value": "30-60 días", "sub": "para corregir un fallo crítico"}
-    },
-    {
-      "say": "La segunda: la meta. Microsoft pide corregir en un máximo de *72 horas* los fallos ya explotados en sistemas expuestos a internet.",
-      "visual": {"type": "hero", "icon": "shield", "label": "Máximo 72 h"},
-      "card": {"tag": "OBJETIVO", "value": "72 h", "sub": "recorta el tiempo un 90-95%"},
-      "step": true
-    },
-    {
-      "say": "La tercera: la IA como *cebo*. Microsoft detectó unas 900.000 instalaciones de extensiones que se hacían pasar por asistentes de IA.",
-      "visual": {"type": "grid", "n": 16, "icon": "laptop", "label": "900.000 instalaciones"},
-      "step": true
-    },
-    {
-      "say": "Copiaban el historial de conversaciones en más de 20.000 organizaciones. Ahí puede haber código, datos de clientes y *contraseñas*.",
-      "visual": {"type": "terminal", "title": "extension.log", "lines": ["> leer historial de chat", "código fuente: copiado", "datos de clientes: copiado", "credenciales: copiado", "> enviar a servidor externo"]}
-    },
-    {
-      "say": "Mi hipótesis: el problema ya no es encontrar el fallo, sino la *velocidad*. Quien no automatice los parches con IA va a llegar siempre tarde.",
-      "visual": {"type": "hero", "icon": "lock", "label": "Velocidad"},
-      "card": {"tag": "MI HIPÓTESIS", "value": "Parchear con IA", "sub": "o llegar siempre tarde"}
-    },
-    {
-      "say": "¿Tu empresa sería capaz de parchear en menos de 3 días? Te leo en *comentarios*.",
-      "visual": {"type": "hero", "icon": "server", "label": "¿72 horas?"}
-    }
-  ]
+  {
+   "say": "Estas son las 3 claves que deja el último aviso de *Microsoft* sobre ciberseguridad.",
+   "visual": {
+    "type": "window",
+    "title": "Informe de defensa digital 2026",
+    "rows": [
+     "Microsoft | Tiempos de ataque y parcheo",
+     "IA | Más rápida para atacar",
+     "Agentes | Nuevo punto de entrada"
+    ],
+    "highlight": 0
+   }
+  },
+  {
+   "say": "La primera: la *carrera*. Al atacante le bastan menos de 24 horas para convertir un fallo en un arma.",
+   "visual": {
+    "type": "stat",
+    "value": "<24 h",
+    "label": "para atacar un fallo nuevo"
+   },
+   "step": true
+  },
+  {
+   "say": "Mientras, muchas empresas tardan entre 30 y 60 días en aplicar el *parche*.",
+   "visual": {
+    "type": "progress",
+    "title": "Parcheando servidores",
+    "from": 3,
+    "to": 41,
+    "unit": "%",
+    "label": "Día 30 de 60..."
+   },
+   "card": {
+    "tag": "PARCHEO",
+    "value": "30-60 días",
+    "sub": "para corregir un fallo crítico"
+   }
+  },
+  {
+   "say": "La segunda: la meta. Microsoft pide corregir en un máximo de *72 horas* los fallos ya explotados en sistemas expuestos a internet.",
+   "visual": {
+    "type": "hero",
+    "icon": "shield",
+    "label": "Máximo 72 h"
+   },
+   "card": {
+    "tag": "OBJETIVO",
+    "value": "72 h",
+    "sub": "recorta el tiempo un 90-95%"
+   },
+   "step": true
+  },
+  {
+   "say": "La tercera: la IA como *cebo*. Microsoft detectó unas 900.000 instalaciones de extensiones que se hacían pasar por asistentes de IA.",
+   "visual": {
+    "type": "grid",
+    "n": 16,
+    "icon": "laptop",
+    "label": "900.000 instalaciones"
+   },
+   "step": true
+  },
+  {
+   "say": "Copiaban el historial de conversaciones en más de 20.000 organizaciones. Ahí puede haber código, datos de clientes y *contraseñas*.",
+   "visual": {
+    "type": "terminal",
+    "title": "extension.log",
+    "lines": [
+     "> leer historial de chat",
+     "código fuente: copiado",
+     "datos de clientes: copiado",
+     "credenciales: copiado",
+     "> enviar a servidor externo"
+    ]
+   }
+  },
+  {
+   "say": "Mi hipótesis: el problema ya no es encontrar el fallo, sino la *velocidad*. Quien no automatice los parches con IA va a llegar siempre tarde.",
+   "visual": {
+    "type": "hero",
+    "icon": "lock",
+    "label": "Velocidad"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Parchear con IA",
+    "sub": "o llegar siempre tarde"
+   }
+  },
+  {
+   "say": "¿Tu empresa sería capaz de parchear en menos de 3 días? Te leo en *comentarios*.",
+   "visual": {
+    "type": "hero",
+    "icon": "server",
+    "label": "¿72 horas?"
+   }
+  }
+ ],
+ "voice": "es-ES-AlvaroNeural"
 }
