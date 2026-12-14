@@ -1,0 +1,133 @@
+{
+ "style": "story",
+ "variant": "C",
+ "format": "presenter",
+ "seed": 7,
+ "accent": "red",
+ "counter": {
+  "total": 3
+ },
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "El primer *bug* fue una *polilla*",
+  "big": "1947",
+  "image": "moth vintage computer relay"
+ },
+ "scenes": [
+  {
+   "say": "A los fallos informáticos los llamamos *bugs*, que en inglés significa bichos. Y detrás hay un bicho de verdad.",
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "BUG = bicho"
+   }
+  },
+  {
+   "say": "Te cuento 3 cosas que casi nadie sabe de esta *historia*.",
+   "visual": {
+    "type": "window",
+    "title": "Expediente: el primer bug",
+    "rows": [
+     "1 | El bicho",
+     "2 | El cuaderno",
+     "3 | La palabra"
+    ],
+    "highlight": 0
+   }
+  },
+  {
+   "say": "Primera: el bicho era una *polilla*, y apareció dentro de un ordenador gigante de Harvard.",
+   "visual": {
+    "type": "hero",
+    "icon": "chip",
+    "label": "Harvard Mark II"
+   },
+   "step": true
+  },
+  {
+   "say": "Fue el 9 de septiembre de *1947*. Se quedó atrapada entre los contactos de un relé y la máquina empezó a fallar.",
+   "visual": {
+    "type": "stat",
+    "value": "1947",
+    "label": "9 de septiembre"
+   },
+   "card": {
+    "tag": "EL CULPABLE",
+    "value": "1 polilla",
+    "sub": "atrapada en un relé"
+   }
+  },
+  {
+   "say": "Segunda: los ingenieros la sacaron y la pegaron con *cinta* en el cuaderno de registro.",
+   "visual": {
+    "type": "terminal",
+    "title": "cuaderno de registro",
+    "lines": [
+     "9/9/1947",
+     "> Relé bloqueado",
+     "> Causa: polilla",
+     "> Acción: retirada",
+     "\"First actual case",
+     "  of bug being found\""
+    ]
+   },
+   "step": true
+  },
+  {
+   "say": "Al lado apuntaron que era el primer caso real de bug encontrado. Hoy ese cuaderno lo guarda el museo *Smithsonian*.",
+   "visual": {
+    "type": "window",
+    "title": "Smithsonian · Historia Americana",
+    "rows": [
+     "Objeto | Cuaderno con polilla",
+     "Año | 1947",
+     "Estado | No expuesto"
+    ],
+    "highlight": 0
+   },
+   "card": {
+    "tag": "DÓNDE ESTÁ",
+    "value": "Smithsonian",
+    "sub": "en Washington"
+   }
+  },
+  {
+   "say": "Tercera: la palabra no nació ese día. Thomas *Edison* ya llamaba bugs a los fallos de sus circuitos hacia 1870.",
+   "visual": {
+    "type": "stat",
+    "value": "1870",
+    "label": "Edison ya hablaba de bugs"
+   },
+   "step": true
+  },
+  {
+   "say": "La programadora Grace *Hopper* estaba en ese equipo, y fue ella quien hizo famosa la anécdota en sus charlas.",
+   "visual": {
+    "type": "hero",
+    "icon": "laptop",
+    "label": "Grace Hopper"
+   }
+  },
+  {
+   "say": "Mi hipótesis: hoy los bugs no entran volando, los escribimos nosotros. Por eso apuntar cada fallo sigue siendo igual de *importante* que en 1947.",
+   "visual": {
+    "type": "hero",
+    "icon": "file",
+    "label": "Documenta tus fallos"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Apunta el fallo",
+    "sub": "como en 1947"
+   }
+  },
+  {
+   "say": "¿Tú sabías que el primer bug fue una polilla de verdad? Te leo en *comentarios*.",
+   "visual": {
+    "type": "hero",
+    "icon": "mail",
+    "label": "Te leo en comentarios"
+   }
+  }
+ ]
+}
