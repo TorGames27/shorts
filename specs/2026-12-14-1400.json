@@ -4,7 +4,9 @@
  "format": "story",
  "seed": 13,
  "accent": "orange",
- "counter": {"total": 3},
+ "counter": {
+  "total": 3
+ },
  "cover": {
   "kicker": "TU FACTURA",
   "title": "Movistar, Orange y Vodafone *suben* en enero",
@@ -14,41 +16,99 @@
  "scenes": [
   {
    "say": "En enero tu factura de fibra y móvil va a *subir*, y casi seguro que aún no te han avisado.",
-   "visual": {"type": "hero", "icon": "warning", "label": "Enero 2027"}
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "Enero 2027"
+   }
   },
   {
    "say": "Movistar, Orange y Vodafone ya han confirmado subidas de alrededor del *3%*.",
-   "visual": {"type": "window", "title": "Subidas confirmadas", "rows": ["Vodafone | +3,1% · 1 de enero", "Orange | +3% · 11 de enero", "Movistar | +3,2% · 13 de enero"], "highlight": 2}
+   "visual": {
+    "type": "window",
+    "title": "Subidas confirmadas",
+    "rows": [
+     "Vodafone | +3,1% · 1 de enero",
+     "Orange | +3% · 11 de enero",
+     "Movistar | +3,2% · 13 de enero"
+    ],
+    "highlight": 2
+   }
   },
   {
    "say": "Primera clave: no es lo mismo para todos. Hay paquetes que suben *1 euro* al mes y otros que suben 7.",
-   "visual": {"type": "stat", "value": "1-7 €", "label": "más al mes según el paquete"},
+   "visual": {
+    "type": "stat",
+    "value": "1-7 €",
+    "label": "más al mes según el paquete"
+   },
    "step": true
   },
   {
    "say": "Los que más suben son los paquetes con *fútbol* de Orange: 7 euros al mes, 84 al año.",
-   "visual": {"type": "progress", "title": "Paquete con fútbol", "from": 0, "to": 84, "unit": " €", "label": "Subida al año"},
-   "card": {"tag": "ORANGE CON FÚTBOL", "value": "+84 €", "sub": "al año"}
+   "visual": {
+    "type": "progress",
+    "title": "Paquete con fútbol",
+    "from": 0,
+    "to": 84,
+    "unit": " €",
+    "label": "Subida al año"
+   },
+   "card": {
+    "tag": "ORANGE CON FÚTBOL",
+    "value": "+84 €",
+    "sub": "al año"
+   }
   },
   {
    "say": "Segunda clave: si tienes un *descuento*, normalmente se mantiene, pero la subida se suma encima.",
-   "visual": {"type": "terminal", "title": "factura", "lines": ["> precio_base += subida", "> descuento: se mantiene", "> total: sube igual"]},
+   "visual": {
+    "type": "terminal",
+    "title": "factura",
+    "lines": [
+     "> precio_base += subida",
+     "> descuento: se mantiene",
+     "> total: sube igual"
+    ]
+   },
    "step": true
   },
   {
    "say": "Tercera clave: ante un cambio así puedes irte *sin penalización*, aunque tengas permanencia.",
-   "visual": {"type": "hero", "icon": "shield", "label": "Sin penalización"},
-   "card": {"tag": "TU DERECHO", "value": "1 mes", "sub": "de aviso previo obligatorio"},
+   "visual": {
+    "type": "hero",
+    "icon": "shield",
+    "label": "Sin penalización"
+   },
+   "card": {
+    "tag": "TU DERECHO",
+    "value": "1 mes",
+    "sub": "de aviso previo obligatorio"
+   },
    "step": true
   },
   {
    "say": "Mi hipótesis: las tres suben a la vez porque saben que pocos clientes se cambian, y las operadoras *baratas* van a aprovecharlo.",
-   "visual": {"type": "grid", "n": 9, "icon": "phone", "label": "Clientes en juego"},
-   "card": {"tag": "MI HIPÓTESIS", "value": "Enero", "sub": "mes de portabilidades"}
+   "visual": {
+    "type": "grid",
+    "n": 9,
+    "icon": "phone",
+    "label": "Clientes en juego"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Enero",
+    "sub": "mes de portabilidades"
+   }
   },
   {
    "say": "¿Tú cambiarías de *operadora* por esta subida? Te leo en comentarios.",
-   "visual": {"type": "hero", "icon": "router", "label": "Te leo en comentarios"}
+   "visual": {
+    "type": "hero",
+    "icon": "router",
+    "label": "Te leo en comentarios"
+   }
   }
- ]
+ ],
+ "voice": "es-ES-AlvaroNeural"
 }
