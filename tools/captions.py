@@ -92,7 +92,7 @@ def _align(text, bounds):
 
 def question_rise(wav, text, bounds, amount=None):
     """Sube el tono al final de las preguntas de sí/no. Si algo falla, deja el audio como estaba."""
-    amount = float(os.environ.get("TTS_QRISE", "0.45")) if amount is None else amount
+    amount = float(os.environ.get("TTS_QRISE", "0.6")) if amount is None else amount
     if amount <= 0 or not bounds: return
     last = _yesno_last_tokens(text)
     if not last: return
