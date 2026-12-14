@@ -359,20 +359,39 @@ def continuous_plan(scenes, tmpd, CD):
 # ---------------- formatos (se rotan para ver cuál funciona mejor) ----------------
 # "story": el clásico (visual grande + subtítulo arriba), sin avatar.
 # "pip": el clásico + Pablo en caricatura hablando en una burbuja abajo a la izquierda.
-# "presenter": Pablo en grande abajo, como presentador; el visual arriba, más pequeño.
-# "captions": subtítulos gigantes en el centro sobre el visual atenuado + Pablo abajo en el centro.
+# "presenter": Pablo de cintura para arriba gesticulando (y cada 3 escenas de cuerpo entero); el visual arriba.
+# "captions": subtítulos gigantes en el centro sobre el visual atenuado + Pablo abajo gesticulando.
+# Los gestos salen solos del guion (avatar.gesture_timeline); una escena puede forzarlo con "gesture":
+# wave, explain, onehand, point, think, idea, shrug, thumb.
 FORMATS = ("story", "pip", "presenter", "captions")
+AVX = 200   # desplazamiento del diseño en el lienzo del cuerpo (avatar.OX)
+
+OUTFIT_I = 0
+def outfit_index(spec, outp):
+    """Ropa del avatar: 6 conjuntos que rotan vídeo a vídeo (o "outfit": 0-5 en el spec)."""
+    if "outfit" in spec: return int(spec["outfit"]) % 6
+    import datetime
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})-(\d{4})", os.path.basename(outp))
+    if not m: return int(spec.get("seed", 0)) % 6
+    day = datetime.date(int(m[1]), int(m[2]), int(m[3])).toordinal()
+    slot = {"0900": 0, "1400": 1, "1730": 2, "2100": 3}.get(m[4], 0)
+    return (day * 4 + slot) % 6
 
 def setup_avatar(fmt, plan, total):
     if fmt == "story": return None
     import avatar as AV
+    AV.set_outfit(OUTFIT_I)
     width = {"pip": 430, "presenter": 820, "captions": 560}[fmt]
     segs = [(p["wav"], p["start"]) for p in plan if p["wav"]]
     mouth, lev = AV.mouth_track(segs, total, FPS)
+    body = {}
+    if fmt == "presenter": body = {"medium": AV.Body(.56, plan, mouth, lev, FPS), "wide": AV.Body(.36, plan, mouth, lev, FPS)}
+    if fmt == "captions": body = {"medium": AV.Body(.5, plan, mouth, lev, FPS)}
     mask = None
     if fmt == "pip":
         mask = Image.new("L", (360, 360), 0); ImageDraw.Draw(mask).ellipse((0, 0, 359, 359), fill=255)
-    return dict(AV=AV, spr=AV.sprites(width), mouth=mouth, lev=lev, mask=mask, w=width)
+    return dict(AV=AV, spr=AV.sprites(width), mouth=mouth, lev=lev, mask=mask, w=width, body=body,
+                idx={id(p["sc"]): i for i, p in enumerate(plan)})
 
 def _avatar_img(av, gt):
     k = min(len(av["mouth"]) - 1, int(round(gt * FPS)))
@@ -401,17 +420,20 @@ def compose(fmt, base, vis, p, t, gt, acc, ci, av):
         glow = Image.new("RGBA", (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
         gd.ellipse((-60, H - 880, 880, H + 200), fill=acc + (70,))
         fr.alpha_composite(glow.filter(ImageFilter.GaussianBlur(90)))
-        im, dy, dx = _avatar_img(av, gt)
-        fr.alpha_composite(im, (-70 + dx, H - im.height + 70 + dy))
+        # plano medio (de cintura para arriba) y, de vez en cuando, plano general con el cuerpo entero
+        i = av["idx"].get(id(sc), 0); wide = i % 3 == 2
+        b = av["body"]["wide" if wide else "medium"]; im = b.frame(gt); k = b.k
+        cx = W * (.26 if wide else .4); top = H - im.height - 20 if wide else 1050
+        fr.alpha_composite(im, (int(cx - (AVX + 500) * k), int(top)))
         d = ImageDraw.Draw(fr)
-        if sc.get("card"): draw_card(d, sc["card"], t, acc, y0=H - 520)
+        if sc.get("card"): draw_card(d, sc["card"], t, acc, y0=H - 560)
         if ci >= 0: draw_sub(d, p["ch"][ci], (t - p["times"][ci]) / .15, acc)
         return fr
     # captions
     fr = draw_visual(base.copy(), vis, t, p["dur"], acc)
     fr.alpha_composite(Image.new("RGBA", (W, H), (8, 8, 10, 165)))
-    im, dy, dx = _avatar_img(av, gt)
-    fr.alpha_composite(im, ((W - im.width) // 2 + dx, H - im.height + 40 + dy))
+    b = av["body"]["medium"]; im = b.frame(gt)
+    fr.alpha_composite(im, (int(W / 2 - (AVX + 500) * b.k), 1180))
     if ci >= 0:
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         CAP.draw_chunk(lay, p["ch"][ci], (t - p["times"][ci]) / .2, acc, cy=.36)
@@ -441,6 +463,8 @@ def render(spec, outp):
         plan.append(dict(sc=sc, ch=ch, times=times, start=t0, dur=dur, wav=wav if ad else None, step=step))
         t0 += dur
     total = t0; base = background(acc, seed)
+    global OUTFIT_I
+    OUTFIT_I = outfit_index(spec, outp)
     fmt = spec.get("format", "story")
     if fmt not in FORMATS: fmt = "story"
     av = setup_avatar(fmt, plan, total)
