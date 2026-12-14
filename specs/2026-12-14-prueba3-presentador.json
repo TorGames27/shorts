@@ -1,0 +1,87 @@
+{
+ "style": "story",
+ "format": "presenter",
+ "seed": 3,
+ "accent": "cyan",
+ "voice": "es-ES-AlvaroNeural",
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "El primer *SMS* de la historia",
+  "big": "1992",
+  "image": "old mobile phone"
+ },
+ "scenes": [
+  {
+   "say": "El primer *SMS* de la historia solo tenía dos palabras.",
+   "visual": {
+    "type": "hero",
+    "icon": "phone",
+    "label": "1992"
+   }
+  },
+  {
+   "say": "Lo envió un ingeniero desde un *ordenador*, porque los móviles aún no podían escribir.",
+   "visual": {
+    "type": "terminal",
+    "title": "sms-gw",
+    "lines": [
+     "> send --to Vodafone",
+     "Mensaje: Merry Christmas",
+     "Entregado OK"
+    ]
+   }
+  },
+  {
+   "say": "El mensaje era Merry Christmas, y llegó el 3 de diciembre de *1992*.",
+   "visual": {
+    "type": "stat",
+    "value": "1992",
+    "label": "3 de diciembre"
+   },
+   "card": {
+    "tag": "LONGITUD",
+    "value": "15",
+    "sub": "caracteres"
+   },
+   "step": true
+  },
+  {
+   "say": "Hoy se mandan *miles de millones* de mensajes cada día.",
+   "visual": {
+    "type": "grid",
+    "n": 16,
+    "icon": "mail",
+    "label": "miles de millones al día"
+   },
+   "step": true
+  },
+  {
+   "say": "Mi hipótesis: el SMS no ha muerto, solo se ha vuelto *invisible*, porque ahora lo usan los bancos.",
+   "visual": {
+    "type": "window",
+    "title": "Mensajes",
+    "rows": [
+     "Banco | Tu código es 482913",
+     "Correos | Tu paquete llega hoy"
+    ],
+    "highlight": 0
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "2FA",
+    "sub": "códigos por SMS"
+   }
+  },
+  {
+   "say": "¿Tú te acuerdas de cuál fue tu primer SMS? Te leo en comentarios.",
+   "visual": {
+    "type": "hero",
+    "icon": "phone"
+   }
+  }
+ ],
+ "outfit": 3,
+ "counter": {
+  "total": 2
+ }
+}

@@ -440,10 +440,11 @@ def compose(fmt, base, vis, p, t, gt, acc, ci, av):
     if fmt == "presenter":
         shot, side = p.get("shot", "medium"), p.get("side", 0)
         lay = draw_visual(Image.new("RGBA", (W, H), (0, 0, 0, 0)), vis, t, p["dur"], acc)
-        sc_ = .62 if shot == "wide" else .66
+        sc_ = {"wide": .62, "medium": .58, "close": .6}[shot]
         small = lay.resize((int(W * sc_), int(H * sc_)), Image.BILINEAR)
         vx = W / 2 - side * 170          # en plano general el visual se aparta al lado contrario de Pablo
-        fr = base.copy(); fr.alpha_composite(small, (int(vx - small.width / 2), int(H * .44 - H * .56 * sc_)))
+        vy = H * (.44 if shot == "wide" else .39)
+        fr = base.copy(); fr.alpha_composite(small, (int(vx - small.width / 2), int(vy - H * .56 * sc_)))
         b = av["body"][shot]
         if shot == "wide":
             # entra andando desde donde estaba hasta su sitio (0,8 s), con paso y pequeño rebote
@@ -453,7 +454,7 @@ def compose(fmt, base, vis, p, t, gt, acc, ci, av):
             stride = (1 if int(t / .14) % 2 else -1) if walking else 0
             im = b.frame(gt, stride); top = H - im.height - 20 - (abs(math.sin(t * 22)) * 10 if walking else 0)
         else:
-            x = W * (.4 if shot == "medium" else .42); im = b.frame(gt); top = 1050 if shot == "medium" else 1150
+            x = W * (.4 if shot == "medium" else .42); im = b.frame(gt); top = 960 if shot == "medium" else 1120
         glow = Image.new("RGBA", (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
         gd.ellipse((x - 470, H - 880, x + 470, H + 200), fill=acc + (70,))
         fr.alpha_composite(glow.filter(ImageFilter.GaussianBlur(90)))
