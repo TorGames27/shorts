@@ -78,10 +78,9 @@
   {
    "say": "La tercera: la IA como *cebo*. Microsoft detectó unas 900.000 instalaciones de extensiones que se hacían pasar por asistentes de IA.",
    "visual": {
-    "type": "grid",
-    "n": 16,
-    "icon": "laptop",
-    "label": "900.000 instalaciones"
+    "type": "stat",
+    "value": "900.000",
+    "label": "extensiones falsas de IA"
    },
    "step": true
   },
