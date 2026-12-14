@@ -1,0 +1,23 @@
+{"style": "story", "variant": "C", "seed": 5, "accent": "green", "counter": {"total": 3},
+ "cover": {"kicker": "AI-RAN", "title": "Ericsson mete *IA* en 60.000 *antenas*", "big": "60.000", "image": "cell tower sunset"},
+ "scenes": [
+  {"say": "Ya hay *IA* funcionando en más de 60.000 antenas 5G, y probablemente no lo has notado.",
+   "visual": {"type": "hero", "icon": "antenna", "label": "+60.000 sitios"}},
+  {"say": "Lo cuenta *Ericsson*: su IA ya trabaja en redes comerciales de varios continentes.",
+   "visual": {"type": "window", "title": "Despliegues AI RAN", "rows": ["Norteamérica | Activo", "Europa | Activo", "Asia | Activo", "Oriente Medio | Activo"], "highlight": 1}},
+  {"say": "Primera clave: no hacen falta antenas nuevas, se activa por *software*.", "step": true,
+   "visual": {"type": "terminal", "title": "ai-ran", "lines": ["> ai-ran enable --site all", "Radio Massive MIMO... OK", "Acelerador neuronal... OK", "Licencia activada", "Sitios activos: +60.000"]},
+   "card": {"tag": "LISTOS", "value": "90%", "sub": "de sus sitios Massive MIMO"}},
+  {"say": "Segunda clave: más *velocidad* con el mismo espectro.", "step": true,
+   "visual": {"type": "progress", "title": "Velocidad de bajada", "from": 100, "to": 125, "unit": "%", "label": "Hasta un 25% más"},
+   "card": {"tag": "SEGÚN ERICSSON", "value": "+25%", "sub": "como máximo"}},
+  {"say": "La IA apunta la señal a cada móvil y atiende hasta el *doble* de usuarios con mucho tráfico.",
+   "visual": {"type": "grid", "n": 16, "icon": "phone", "label": "Hasta 2x usuarios"}},
+  {"say": "Tercera clave: según la empresa, el consumo de *energía* extra es casi nulo.", "step": true,
+   "visual": {"type": "hero", "icon": "chip", "label": "Consumo extra casi nulo"}},
+  {"say": "Mi hipótesis: son cifras máximas del propio fabricante, pero la IA en la red ya no es un *piloto*.",
+   "visual": {"type": "stat", "value": "60.000", "label": "sitios con IA hoy"},
+   "card": {"tag": "MI HIPÓTESIS", "value": "Ya es real", "sub": "aunque falten datos independientes"}},
+  {"say": "¿Crees que tu operadora ya usa IA en tu antena? Te leo en *comentarios*.",
+   "visual": {"type": "hero", "icon": "phone", "label": "Te leo"}}
+ ]}
