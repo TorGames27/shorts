@@ -231,42 +231,43 @@ def frame(spr, mouth, t, level=0.0):
 # "MI HIPÓTESIS", encoger los hombros en la pregunta final, y manos que se mueven al hablar.
 # Coordenadas de diseño = las de la cabeza (1000x1100) desplazadas OX en un lienzo de BW x BH.
 # =====================================================================================
-OX, BW, BH = 200, 1400, 2420
+OX, BW, BH = 200, 1400, 2880   # figura de ~1,70: unas 3,8 cabezas de alto
 JEANS = (58, 78, 118); JEANS_D = (42, 58, 92); SHOE = (245, 245, 245)
 SH_L, SH_R = (222, 1035), (778, 1035)        # hombros (diseño)
-L1, L2 = 290, 270                            # brazo, antebrazo
+L1, L2 = 300, 290                            # brazo, antebrazo
 
-def _body_static(scale):
+def _body_static(scale, stride=0):
     k = scale * SS
     im = Image.new("RGBA", (int(BW * k), int(BH * k)), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     P = lambda pts: [((x + OX) * k, y * k) for x, y in pts]
     B = lambda x0, y0, x1, y1: ((x0 + OX) * k, y0 * k, (x1 + OX) * k, y1 * k)
-    # piernas (vaqueros) y zapatillas
+    # piernas (vaqueros) y zapatillas; stride = -1/0/1 para el paso al andar
     for side in (-1, 1):
-        cx = 500 + side * 125
-        d.polygon(P([(cx - 125, 1700), (cx + 125, 1700), (cx + 92, 2290), (cx - 92, 2290)]), fill=JEANS, outline=LINE, width=int(5 * k))
-        d.line(P([(cx + side * 60, 1760), (cx + side * 45, 2270)]), fill=JEANS_D, width=int(6 * k))
-        d.rounded_rectangle(B(cx - 115 + side * 25, 2265, cx + 115 + side * 25, 2360), int(45 * k), fill=SHOE, outline=LINE, width=int(5 * k))
-        d.line(P([(cx - 100 + side * 25, 2335), (cx + 100 + side * 25, 2335)]), fill=(200, 200, 205), width=int(8 * k))
+        cx = 500 + side * 118; sw = side * 28 * abs(stride)
+        d.polygon(P([(cx - 120, 1800), (cx + 120, 1800), (cx + 90 + sw, 2700), (cx - 90 + sw, 2700)]), fill=JEANS, outline=LINE, width=int(5 * k))
+        d.line(P([(cx + side * 58, 1860), (cx + side * 44 + sw, 2680)]), fill=JEANS_D, width=int(6 * k))
+        fy = 2690 - (40 if stride and side == stride else 0)
+        d.rounded_rectangle(B(cx - 112 + side * 25 + sw, fy - 20, cx + 112 + side * 25 + sw, fy + 75), int(45 * k), fill=SHOE, outline=LINE, width=int(5 * k))
+        d.line(P([(cx - 98 + side * 25 + sw, fy + 50), (cx + 98 + side * 25 + sw, fy + 50)]), fill=(200, 200, 205), width=int(8 * k))
     # cinturón / cintura
-    d.rounded_rectangle(B(240, 1650, 760, 1730), int(30 * k), fill=JEANS_D, outline=LINE, width=int(5 * k))
+    d.rounded_rectangle(B(236, 1750, 764, 1830), int(30 * k), fill=JEANS_D, outline=LINE, width=int(5 * k))
     # torso más estrecho que el busto, para que la figura completa tenga proporciones normales
-    d.polygon(P([(172, 1120), (828, 1120), (770, 1690), (230, 1690)]), fill=SHIRT, outline=LINE, width=int(6 * k))
+    d.polygon(P([(172, 1120), (828, 1120), (768, 1790), (232, 1790)]), fill=SHIRT, outline=LINE, width=int(6 * k))
     d.rounded_rectangle(B(170, 925, 830, 1300), int(150 * k), fill=SHIRT, outline=LINE, width=int(6 * k))
     d.rectangle(B(176, 1110, 824, 1305), fill=SHIRT)
-    d.polygon(P([(178, 1125), (822, 1125), (765, 1684), (235, 1684)]), fill=SHIRT)
-    d.line(P([(255, 1660), (745, 1660)]), fill=SHIRT_D, width=int(10 * k))
+    d.polygon(P([(178, 1125), (822, 1125), (763, 1784), (237, 1784)]), fill=SHIRT)
+    d.line(P([(250, 1760), (750, 1760)]), fill=SHIRT_D, width=int(10 * k))
     det = OUTFIT["detail"]
     if det == "hoodie":
-        d.rounded_rectangle(B(330, 1420, 670, 1600), int(30 * k), outline=SHIRT_D, width=int(8 * k))   # bolsillo canguro
+        d.rounded_rectangle(B(330, 1500, 670, 1700), int(30 * k), outline=SHIRT_D, width=int(8 * k))   # bolsillo canguro
     elif det == "sweater":
-        for j in range(9): d.line(P([(240 + j * 65, 1630), (240 + j * 65, 1680)]), fill=SHIRT_D, width=int(6 * k))
+        for j in range(9): d.line(P([(245 + j * 64, 1730), (245 + j * 64, 1780)]), fill=SHIRT_D, width=int(6 * k))
     elif det == "logo":
         from PIL import ImageFont
         f = ImageFont.truetype(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "DejaVuSansMono-Bold.ttf"), int(120 * k))
         d.text(((500 + OX) * k, 1330 * k), "</>", font=f, fill=(57, 230, 120), anchor="mm")
     elif det == "shirt":
-        d.line(P([(500, 1110), (500, 1640)]), fill=SHIRT_D, width=int(5 * k))
+        d.line(P([(500, 1110), (500, 1740)]), fill=SHIRT_D, width=int(5 * k))
         for j in range(4): d.ellipse(B(492, 1300 + j * 90, 508, 1316 + j * 90), fill=(245, 245, 245), outline=LINE, width=int(2 * k))
     return im.resize((int(BW * scale), int(BH * scale)), Image.LANCZOS)
 
@@ -360,7 +361,7 @@ def _arm(d, S, T, side, shape, n, k, ox=OX):
 
 # ---------- gestos ----------
 # Objetivo de la muñeca (coords de diseño) + forma de la mano, para cada brazo (izq. de pantalla, dcha.)
-IDLE_L, IDLE_R = ((215, 1600), "fist"), ((785, 1600), "fist")
+IDLE_L, IDLE_R = ((205, 1680), "fist"), ((795, 1680), "fist")
 GESTURES = {
     "idle":    lambda t, lv: (IDLE_L, IDLE_R),
     "explain": lambda t, lv: (((360 + 25 * math.sin(t * 5.1) * (.4 + lv), 1300 + 18 * math.sin(t * 3.3)), "open"),
@@ -396,8 +397,9 @@ def gesture_timeline(plan):
             tl += [(st, "onehand"), (st + max(0, du - 2.2), "shrug")]
         elif sc.get("step"):
             tl += [(st, ("count", step)), (st + du * .6, "explain")]
-        elif vis in ("stat", "progress", "grid") or card:
-            tl += [(st, "point"), (st + du * .55, "onehand")]
+        elif vis in ("stat", "progress", "grid", "window", "terminal") or card or sc.get("image"):
+            pt = "pointL" if p.get("side", -1) > 0 else "point"     # señala hacia donde está el visual
+            tl += [(st, pt), (st + du * .6, "onehandL" if pt == "pointL" else "onehand")]
         else:
             tl.append((st, ["explain", "onehand", "thumb" if i % 5 == 3 else "onehandL"][i % 3]))
     return tl
@@ -409,7 +411,7 @@ def _pose(g, t, lv):
 class Body:
     """Figura completa a una escala dada. frame(gt) -> RGBA del lienzo BW x BH * scale."""
     def __init__(self, scale, plan, mouth, lev, fps):
-        self.k = scale; self.static = _body_static(scale)
+        self.k = scale; self.statics = {st: _body_static(scale, st) for st in (-1, 0, 1)}
         self.heads = sprites(int(1000 * scale), shoulders=False); self.tl = gesture_timeline(plan)
         self.mouth, self.lev, self.fps = mouth, lev, fps
     def _targets(self, gt, lv):
@@ -422,9 +424,9 @@ class Body:
         for (ta, sa), (tb, sb) in zip(A, B):
             mix.append(((tb[0] + (ta[0] - tb[0]) * x, tb[1] + (ta[1] - tb[1]) * x), sa if x > .5 else sb))
         return mix, x
-    def frame(self, gt):
+    def frame(self, gt, stride=0):
         fi = min(len(self.mouth) - 1, int(round(gt * self.fps))); lv = float(self.lev[fi])
-        im = self.static.copy()
+        im = self.statics[stride].copy()
         head, _, _ = frame(self.heads, self.mouth[fi], gt, lv)
         im.alpha_composite(head, (int(OX * self.k), int(-2 * self.k * (1 + math.sin(gt * 1.3)))))
         (tL, sL), (tR, sR) = self._targets(gt, lv)[0]

@@ -276,12 +276,13 @@ def draw_visual(fr, v, t, dur, acc, step_n=None):
     g2 = Image.new("RGBA", (W, H), (0, 0, 0, 0)); g2.paste(glow, (0, 0), glow)
     return Image.alpha_composite(Image.alpha_composite(fr, Image.blend(Image.new("RGBA", (W, H), (0, 0, 0, 0)), g2, .55)), lay)
 
-def draw_card(d, c, t, acc, y0=500):
+def draw_card(d, c, t, acc, y0=500, left=False):
     k = pop((t - .5) / .35)
     if k <= 0: return
     x1 = W - 60; tag, val, sub = c.get("tag", ""), c.get("value", ""), c.get("sub", "")
     fv = F("Black", 92); wv = max(d.textlength(val, font=fv), d.textlength(sub, font=F("Medium", 30)), d.textlength(tag, font=F("Black", 28)) + 30)
     x0 = x1 - wv - 60; dy = (1 - k) * -40
+    if left: x0, x1 = 60, 60 + wv + 60
     d.rounded_rectangle((x0, y0 + dy, x1, y0 + 230 + dy), 18, fill=(245, 242, 235))
     tw = d.textlength(tag, font=F("Black", 28))
     d.rectangle((x0 + 28, y0 + 26 + dy, x0 + 28 + tw + 24, y0 + 66 + dy), fill=ACC["red"])
@@ -366,6 +367,26 @@ def continuous_plan(scenes, tmpd, CD):
 FORMATS = ("story", "pip", "presenter", "captions")
 AVX = 200   # desplazamiento del diseño en el lienzo del cuerpo (avatar.OX)
 
+def plan_shots(plan):
+    """Plano de cada escena según lo que se ve en pantalla:
+    - visual con datos/ventana/terminal o tarjeta -> plano general (cuerpo entero) a un lado, señalando el visual,
+      que se desplaza al otro lado; cambia de lado cada vez, así Pablo se mueve por la pantalla.
+    - hipótesis -> primer plano (cara y hombros), pensando.
+    - resto -> plano medio (de cintura para arriba) gesticulando."""
+    side = -1
+    for i, p in enumerate(plan):
+        sc = p["sc"]; vis = (sc.get("visual") or {}).get("type"); card = sc.get("card") or {}
+        if "HIP" in card.get("tag", "").upper(): shot = "close"
+        elif i > 0 and (vis in ("window", "terminal", "progress", "grid", "stat") or card) and "?" not in sc.get("say", ""):
+            shot = "wide"; side = -side
+        else: shot = "medium"
+        p["shot"], p["side"] = shot, side if shot == "wide" else 0
+    last_x = W / 2
+    for p in plan:
+        if p["shot"] == "wide":
+            p["from_x"], p["to_x"] = last_x, W / 2 + p["side"] * 330; last_x = p["to_x"]
+        else: last_x = W / 2
+
 OUTFIT_I = 0
 def outfit_index(spec, outp):
     """Ropa del avatar: 6 conjuntos que rotan vídeo a vídeo (o "outfit": 0-5 en el spec)."""
@@ -385,7 +406,10 @@ def setup_avatar(fmt, plan, total):
     segs = [(p["wav"], p["start"]) for p in plan if p["wav"]]
     mouth, lev = AV.mouth_track(segs, total, FPS)
     body = {}
-    if fmt == "presenter": body = {"medium": AV.Body(.56, plan, mouth, lev, FPS), "wide": AV.Body(.36, plan, mouth, lev, FPS)}
+    if fmt == "presenter":
+        plan_shots(plan)
+        body = {"medium": AV.Body(.56, plan, mouth, lev, FPS), "wide": AV.Body(.34, plan, mouth, lev, FPS),
+                "close": AV.Body(.8, plan, mouth, lev, FPS)}
     if fmt == "captions": body = {"medium": AV.Body(.5, plan, mouth, lev, FPS)}
     mask = None
     if fmt == "pip":
@@ -414,19 +438,28 @@ def compose(fmt, base, vis, p, t, gt, acc, ci, av):
             fr.alpha_composite(ring, (cx - R // 2 - 12, cy - R // 2 - 12))
         return fr
     if fmt == "presenter":
+        shot, side = p.get("shot", "medium"), p.get("side", 0)
         lay = draw_visual(Image.new("RGBA", (W, H), (0, 0, 0, 0)), vis, t, p["dur"], acc)
-        sc_ = .66; small = lay.resize((int(W * sc_), int(H * sc_)), Image.BILINEAR)
-        fr = base.copy(); fr.alpha_composite(small, ((W - small.width) // 2, int(H * .44 - H * .56 * sc_)))
+        sc_ = .62 if shot == "wide" else .66
+        small = lay.resize((int(W * sc_), int(H * sc_)), Image.BILINEAR)
+        vx = W / 2 - side * 170          # en plano general el visual se aparta al lado contrario de Pablo
+        fr = base.copy(); fr.alpha_composite(small, (int(vx - small.width / 2), int(H * .44 - H * .56 * sc_)))
+        b = av["body"][shot]
+        if shot == "wide":
+            # entra andando desde donde estaba hasta su sitio (0,8 s), con paso y pequeño rebote
+            fx, tx = p["from_x"], p["to_x"]
+            w = min(1.0, t / .8); x = fx + (tx - fx) * (1 - (1 - w) ** 2)
+            walking = w < 1.0 and abs(tx - fx) > 20
+            stride = (1 if int(t / .14) % 2 else -1) if walking else 0
+            im = b.frame(gt, stride); top = H - im.height - 20 - (abs(math.sin(t * 22)) * 10 if walking else 0)
+        else:
+            x = W * (.4 if shot == "medium" else .42); im = b.frame(gt); top = 1050 if shot == "medium" else 1150
         glow = Image.new("RGBA", (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
-        gd.ellipse((-60, H - 880, 880, H + 200), fill=acc + (70,))
+        gd.ellipse((x - 470, H - 880, x + 470, H + 200), fill=acc + (70,))
         fr.alpha_composite(glow.filter(ImageFilter.GaussianBlur(90)))
-        # plano medio (de cintura para arriba) y, de vez en cuando, plano general con el cuerpo entero
-        i = av["idx"].get(id(sc), 0); wide = i % 3 == 2
-        b = av["body"]["wide" if wide else "medium"]; im = b.frame(gt); k = b.k
-        cx = W * (.26 if wide else .4); top = H - im.height - 20 if wide else 1050
-        fr.alpha_composite(im, (int(cx - (AVX + 500) * k), int(top)))
+        fr.alpha_composite(im, (int(x - (AVX + 500) * b.k), int(top)))
         d = ImageDraw.Draw(fr)
-        if sc.get("card"): draw_card(d, sc["card"], t, acc, y0=H - 560)
+        if sc.get("card"): draw_card(d, sc["card"], t, acc, y0=H - 560, left=(shot == "wide" and side > 0))
         if ci >= 0: draw_sub(d, p["ch"][ci], (t - p["times"][ci]) / .15, acc)
         return fr
     # captions
