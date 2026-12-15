@@ -1,42 +1,88 @@
 {
-  "style": "story",
-  "variant": "A",
-  "format": "captions",
-  "seed": 9,
-  "accent": "red",
-  "cover": {
-    "kicker": "CIBERATAQUE",
-    "title": "Hackean *Redsys*: tus *tarjetas* en riesgo",
-    "big": "500.000",
-    "image": "credit card hacker code"
+ "style": "story",
+ "variant": "A",
+ "format": "captions",
+ "seed": 9,
+ "accent": "red",
+ "cover": {
+  "kicker": "CIBERATAQUE",
+  "title": "Hackean *Redsys*: tus *tarjetas* en riesgo",
+  "big": "500.000",
+  "image": "credit card hacker code"
+ },
+ "scenes": [
+  {
+   "say": "Si compraste online en el Cyber Monday, esto te interesa. Han atacado a *Redsys*.",
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "Redsys"
+   }
   },
-  "scenes": [
-    {
-      "say": "Si compraste online en el Cyber Monday, esto te interesa. Han atacado a *Redsys*.",
-      "visual": {"type": "hero", "icon": "warning", "label": "Redsys"}
-    },
-    {
-      "say": "Es la empresa que procesa los pagos con tarjeta de la mayoría de bancos españoles. Y lo ha *confirmado* dos semanas después.",
-      "visual": {"type": "window", "title": "Cronología", "rows": ["30 nov | Detectan y frenan el ataque", "14 dic | Lo hacen público"], "highlight": 1}
-    },
-    {
-      "say": "Según Redsys, se expusieron unas *500.000* tarjetas. Número completo, caducidad y código CVV.",
-      "visual": {"type": "stat", "value": "500.000", "label": "tarjetas expuestas"},
-      "card": {"tag": "DATOS EXPUESTOS", "value": "Nº + CVV", "sub": "y fecha de caducidad"}
-    },
-    {
-      "say": "Solo afecta a compras online tecleando la tarjeta a mano. Fuentes bancarias hablan de hasta *3 millones*.",
-      "visual": {"type": "terminal", "title": "alcance", "lines": ["> compras online a mano: SÍ", "> datáfono en tienda: NO", "> Bizum: NO", "> tarjeta guardada: NO"]},
-      "card": {"tag": "OTRAS FUENTES", "value": "2-3 M", "sub": "tarjetas, según la banca"}
-    },
-    {
-      "say": "Mi hipótesis: el problema no es solo el ataque, es el *silencio*. Revisa tus movimientos y activa las alertas del banco.",
-      "visual": {"type": "hero", "icon": "lock", "label": "Activa alertas"},
-      "card": {"tag": "MI HIPÓTESIS", "value": "2 semanas", "sub": "callados es demasiado"}
-    },
-    {
-      "say": "¿Crees que Redsys debería haber avisado antes a los clientes? Te leo en *comentarios*.",
-      "visual": {"type": "hero", "icon": "shield", "label": "Tu opinión"}
-    }
-  ]
+  {
+   "say": "Es la empresa que procesa los pagos con tarjeta de la mayoría de bancos españoles. Y lo ha *confirmado* dos semanas después.",
+   "visual": {
+    "type": "window",
+    "title": "Cronología",
+    "rows": [
+     "30 nov | Detectan y frenan el ataque",
+     "14 dic | Lo hacen público"
+    ],
+    "highlight": 1
+   }
+  },
+  {
+   "say": "Según Redsys, se expusieron unas *500.000* tarjetas. Número completo, caducidad y código CVV.",
+   "visual": {
+    "type": "stat",
+    "value": "500.000",
+    "label": "tarjetas expuestas"
+   },
+   "card": {
+    "tag": "DATOS EXPUESTOS",
+    "value": "Nº + CVV",
+    "sub": "y fecha de caducidad"
+   }
+  },
+  {
+   "say": "Solo afecta a compras online tecleando la tarjeta a mano. Fuentes bancarias hablan de hasta *3 millones*.",
+   "visual": {
+    "type": "terminal",
+    "title": "alcance",
+    "lines": [
+     "> compras online a mano: SÍ",
+     "> datáfono en tienda: NO",
+     "> Bizum: NO",
+     "> tarjeta guardada: NO"
+    ]
+   },
+   "card": {
+    "tag": "OTRAS FUENTES",
+    "value": "2-3 M",
+    "sub": "tarjetas, según la banca"
+   }
+  },
+  {
+   "say": "Mi hipótesis: el problema no es solo el ataque, es el *silencio*. Revisa tus movimientos y activa las alertas del banco.",
+   "visual": {
+    "type": "hero",
+    "icon": "lock",
+    "label": "Activa alertas"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "2 semanas",
+    "sub": "callados es demasiado"
+   }
+  },
+  {
+   "say": "¿Crees que Redsys debería haber avisado antes a los clientes? Te leo en *comentarios*.",
+   "visual": {
+    "type": "hero",
+    "icon": "shield",
+    "label": "Tu opinión"
+   }
+  }
+ ],
+ "voice": "es-ES-AlvaroNeural"
 }
