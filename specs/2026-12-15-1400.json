@@ -13,29 +13,68 @@
  "scenes": [
   {
    "say": "El Ayuntamiento de Barcelona ha renovado sus *telecomunicaciones*. Y le ha salido a menos de la mitad de lo previsto.",
-   "visual": {"type": "hero", "icon": "globe", "label": "Barcelona"}
+   "visual": {
+    "type": "hero",
+    "icon": "globe",
+    "label": "Barcelona"
+   }
   },
   {
    "say": "Tenía un presupuesto de unos 37 millones de euros, y lo ha adjudicado por 17,3 *millones*.",
-   "visual": {"type": "stat", "value": "17,3 M€", "label": "frente a 37,3 millones previstos"},
-   "card": {"tag": "REBAJA", "value": "-53%", "sub": "sobre el presupuesto"}
+   "visual": {
+    "type": "stat",
+    "value": "17,3 M€",
+    "label": "frente a 37,3 millones previstos"
+   },
+   "card": {
+    "tag": "REBAJA",
+    "value": "-53%",
+    "sub": "sobre el presupuesto"
+   }
   },
   {
    "say": "Vodafone se queda tres de los cinco lotes, casi el 87% del *dinero*. Telefónica, los otros dos. Orange y BT, nada.",
-   "visual": {"type": "window", "title": "Adjudicación", "rows": ["Vodafone | lotes 1, 2 y 4", "Telefónica | lotes 3 y 5", "Orange y BT | sin lote"], "highlight": 0}
+   "visual": {
+    "type": "window",
+    "title": "Adjudicación",
+    "rows": [
+     "Vodafone | lotes 1, 2 y 4",
+     "Telefónica | lotes 3 y 5",
+     "Orange y BT | sin lote"
+    ],
+    "highlight": 0
+   }
   },
   {
    "say": "Son cuatro años de móvil, fijo, datos e Internet para oficinas y *bibliotecas* municipales.",
-   "visual": {"type": "grid", "n": 12, "icon": "wifi", "label": "4 años sin prórroga"}
+   "visual": {
+    "type": "grid",
+    "n": 12,
+    "icon": "wifi",
+    "label": "4 años sin prórroga"
+   }
   },
   {
    "say": "Mi hipótesis: las operadoras pujan casi a coste para no perder un *cliente* tan grande, y luego lo rentabilizan con otros servicios.",
-   "visual": {"type": "hero", "icon": "phone", "label": "Precio gancho"},
-   "card": {"tag": "MI HIPÓTESIS", "value": "Precio gancho", "sub": "para no soltar al cliente"}
+   "visual": {
+    "type": "hero",
+    "icon": "phone",
+    "label": "Precio gancho"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Precio gancho",
+    "sub": "para no soltar al cliente"
+   }
   },
   {
    "say": "¿Crees que tu ayuntamiento también paga de más por sus telecomunicaciones? Te leo en *comentarios*.",
-   "visual": {"type": "hero", "icon": "antenna", "label": "Te leo"}
+   "visual": {
+    "type": "hero",
+    "icon": "antenna",
+    "label": "Te leo"
+   }
   }
- ]
+ ],
+ "voice": "es-ES-AlvaroNeural"
 }
