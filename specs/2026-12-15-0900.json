@@ -13,30 +13,75 @@
  "scenes": [
   {
    "say": "Tu GPS no funcionaría sin la teoría de la relatividad de *Einstein*. Y no es una forma de hablar.",
-   "visual": {"type": "hero", "icon": "satellite", "label": "GPS"}
+   "visual": {
+    "type": "hero",
+    "icon": "satellite",
+    "label": "GPS"
+   }
   },
   {
    "say": "Los satélites van a unos 20.000 kilómetros de altura, y allí arriba el tiempo pasa más *rápido*.",
-   "visual": {"type": "window", "title": "Satélite GPS", "rows": ["Altura | unos 20.000 km", "Velocidad | unos 14.000 km/h", "Vuelta a la Tierra | 12 horas"], "highlight": 0}
+   "visual": {
+    "type": "window",
+    "title": "Satélite GPS",
+    "rows": [
+     "Altura | unos 20.000 km",
+     "Velocidad | unos 14.000 km/h",
+     "Vuelta a la Tierra | 12 horas"
+    ],
+    "highlight": 0
+   }
   },
   {
    "say": "Sus relojes atómicos se adelantan unos 38 *microsegundos* cada día respecto a los de la Tierra.",
-   "visual": {"type": "stat", "value": "38 µs", "label": "de adelanto al día"},
-   "card": {"tag": "EL DESFASE", "value": "+38 µs", "sub": "cada día"}
+   "visual": {
+    "type": "stat",
+    "value": "38 µs",
+    "label": "de adelanto al día"
+   },
+   "card": {
+    "tag": "EL DESFASE",
+    "value": "+38 µs",
+    "sub": "cada día"
+   }
   },
   {
    "say": "Parece nada, pero sin corregirlo tu posición se iría unos 10 *kilómetros* cada día. Por eso sus relojes se ajustan antes del lanzamiento.",
-   "visual": {"type": "progress", "title": "Error de posición", "from": 0, "to": 10, "unit": " km", "label": "Sin corregir, en un día"},
-   "card": {"tag": "SIN CORREGIR", "value": "10 km", "sub": "de error al día"}
+   "visual": {
+    "type": "progress",
+    "title": "Error de posición",
+    "from": 0,
+    "to": 10,
+    "unit": " km",
+    "label": "Sin corregir, en un día"
+   },
+   "card": {
+    "tag": "SIN CORREGIR",
+    "value": "10 km",
+    "sub": "de error al día"
+   }
   },
   {
    "say": "Mi hipótesis: la física más abstracta acaba siendo la que usas cada día para no perderte con el *móvil*.",
-   "visual": {"type": "hero", "icon": "phone", "label": "Física en tu bolsillo"},
-   "card": {"tag": "MI HIPÓTESIS", "value": "Ciencia útil", "sub": "lo abstracto acaba en tu móvil"}
+   "visual": {
+    "type": "hero",
+    "icon": "phone",
+    "label": "Física en tu bolsillo"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Ciencia útil",
+    "sub": "lo abstracto acaba en tu móvil"
+   }
   },
   {
    "say": "¿Sabías que tu móvil depende de la *relatividad*? Te leo en comentarios.",
-   "visual": {"type": "hero", "icon": "globe", "label": "Te leo en comentarios"}
+   "visual": {
+    "type": "hero",
+    "icon": "globe",
+    "label": "Te leo en comentarios"
+   }
   }
- ]
+ ],
+ "voice": "es-ES-AlvaroNeural"
 }
