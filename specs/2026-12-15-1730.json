@@ -1,0 +1,90 @@
+{
+ "style": "story",
+ "variant": "A",
+ "format": "pip",
+ "seed": 6,
+ "accent": "orange",
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "El *Bluetooth* es un rey *vikingo*",
+  "big": "958",
+  "image": "viking runestone denmark"
+ },
+ "scenes": [
+  {
+   "say": "Tus auriculares *Bluetooth* llevan el nombre de un rey vikingo.",
+   "visual": {
+    "type": "hero",
+    "icon": "phone",
+    "label": "Bluetooth"
+   }
+  },
+  {
+   "say": "Era Harald Gormsson, al que llamaban Diente Azul. Según la leyenda, por un diente *muerto* de color oscuro.",
+   "visual": {
+    "type": "window",
+    "title": "Harald Gormsson",
+    "rows": [
+     "Apodo | Diente Azul",
+     "Reino | Dinamarca",
+     "Hazaña | unió Dinamarca y Noruega"
+    ],
+    "highlight": 0
+   }
+  },
+  {
+   "say": "Hacia el año 958 unió *Dinamarca* y Noruega bajo un mismo reino.",
+   "visual": {
+    "type": "stat",
+    "value": "958",
+    "label": "une Dinamarca y Noruega"
+   },
+   "card": {
+    "tag": "EL REY",
+    "value": "Diente Azul",
+    "sub": "siglo X"
+   }
+  },
+  {
+   "say": "En 1996, Jim Kardach, de Intel, lo propuso como nombre en clave provisional: unir móviles y ordenadores, como él unió reinos. El nombre final no llegó a tiempo y *Bluetooth* se quedó.",
+   "visual": {
+    "type": "terminal",
+    "title": "nombre_final",
+    "lines": [
+     "> opcion_1 = PAN",
+     "  demasiado usado",
+     "> opcion_2 = RadioWire",
+     "  registro sin terminar",
+     "> nombre = Bluetooth",
+     "  se queda"
+    ]
+   },
+   "card": {
+    "tag": "EL LOGO",
+    "value": "H + B",
+    "sub": "sus iniciales en runas"
+   }
+  },
+  {
+   "say": "Mi hipótesis: en tecnología, lo *provisional* es lo que más dura.",
+   "visual": {
+    "type": "hero",
+    "icon": "chip",
+    "label": "nombre en clave"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Lo provisional",
+    "sub": "es lo que más dura"
+   }
+  },
+  {
+   "say": "¿Tú sabías que llevabas un rey vikingo en el bolsillo? Te leo en *comentarios*.",
+   "visual": {
+    "type": "hero",
+    "icon": "antenna",
+    "label": "Te leo"
+   }
+  }
+ ]
+}
