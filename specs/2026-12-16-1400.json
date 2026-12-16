@@ -146,5 +146,6 @@
  "counter": {
   "total": 3,
   "label": "filtros"
- }
+ },
+ "voice": "es-ES-AlvaroNeural"
 }
