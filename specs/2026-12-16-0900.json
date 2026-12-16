@@ -1,0 +1,67 @@
+{
+ "style": "story",
+ "variant": "B",
+ "format": "presenter",
+ "seed": 15,
+ "accent": "violet",
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "El primer *disco duro* pesaba una *tonelada*",
+  "big": "3,75MB",
+  "image": "vintage computer room"
+ },
+ "scenes": [
+  {
+   "say": "El primer disco duro de la historia no cabía en tu mochila. Ocupaba lo mismo que un *armario*.",
+   "visual": {"type": "hero", "icon": "server", "label": "1956"}
+  },
+  {
+   "say": "Se llamaba IBM 350 y llegó a su primer cliente en junio de 1956, una empresa papelera de San Francisco.",
+   "visual": {"type": "window", "title": "IBM 350", "rows": ["Año | 1956", "Primer cliente | papelera en San Francisco", "Sistema | IBM 305 RAMAC"], "highlight": 0}
+  },
+  {
+   "say": "Por dentro llevaba *50 discos* apilados, cada uno de 24 pulgadas, unos 61 centímetros.",
+   "visual": {"type": "grid", "n": 16, "icon": "file", "label": "50 discos de 61 cm"}
+  },
+  {
+   "say": "Giraban a 1.200 vueltas por minuto, y un único brazo subía y bajaba buscando el disco correcto.",
+   "visual": {"type": "progress", "title": "Velocidad de giro", "from": 0, "to": 1200, "unit": " rpm", "label": "Buscando el disco..."}
+  },
+  {
+   "say": "Con su compresor de aire incluido, pesaba más de una *tonelada*.",
+   "visual": {"type": "stat", "value": "+1.000 kg", "label": "más de una tonelada"},
+   "card": {"tag": "TAMAÑO", "value": "1,5 x 1,8 m", "sub": "como un armario"}
+  },
+  {
+   "say": "¿Y cuánto guardaba todo eso? Unos 5 millones de caracteres. Es decir, *3,75 megas*.",
+   "visual": {"type": "stat", "value": "3,75 MB", "label": "5 millones de caracteres"},
+   "card": {"tag": "CAPACIDAD", "value": "3,75 MB", "sub": "menos que una foto de móvil"}
+  },
+  {
+   "say": "Hoy eso no da ni para una foto hecha con tu móvil.",
+   "visual": {"type": "hero", "icon": "phone", "label": "1 foto > 3,75 MB"}
+  },
+  {
+   "say": "Y aquí viene lo mejor: IBM lo *alquilaba* por 750 dólares al mes.",
+   "visual": {"type": "terminal", "title": "factura.txt", "lines": ["> producto = IBM 350", "> modalidad = alquiler", "> cuota = 750 $/mes", "  sin opción de compra"]},
+   "card": {"tag": "ALQUILER", "value": "750 $/mes", "sub": "en dólares de 1956"}
+  },
+  {
+   "say": "Su gran ventaja era el acceso directo: encontraba cualquier dato en menos de un *segundo*, sin rebobinar cintas.",
+   "visual": {"type": "window", "title": "Antes vs después", "rows": ["Cinta | leer todo en orden", "IBM 350 | ir directo al dato", "Tiempo | menos de 1 segundo"], "highlight": 1}
+  },
+  {
+   "say": "Hoy una tarjeta microSD de un terabyte cabe en la uña y guarda más de *260.000* veces lo que aquel armario.",
+   "visual": {"type": "stat", "value": "x260.000", "label": "microSD de 1 TB vs IBM 350"}
+  },
+  {
+   "say": "Mi hipótesis: dentro de 70 años, nuestros discos de hoy darán la misma *risa* que este armario.",
+   "visual": {"type": "hero", "icon": "chip", "label": "2096"},
+   "card": {"tag": "MI HIPÓTESIS", "value": "Nos reiremos", "sub": "de nuestros discos de hoy"}
+  },
+  {
+   "say": "¿Tú pagarías 750 dólares al mes por guardar una sola foto? Te leo en *comentarios*.",
+   "visual": {"type": "hero", "icon": "cloud", "label": "Te leo"}
+  }
+ ]
+}
