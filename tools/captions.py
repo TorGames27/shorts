@@ -279,7 +279,7 @@ def render(spec, outp):
     seed = int(spec.get("seed", 0)); rng = np.random.default_rng(seed)
     tmpd = tempfile.mkdtemp(); scenes = spec["scenes"]
     # 1) narration + timings
-    cov = spec.get("cover"); CD = 0.6 if cov else 0.0   # portada al principio (miniatura)
+    cov = spec.get("cover"); CD = 0.3 if cov else 0.0   # portada al principio (miniatura)
     plan, t0 = [], CD
     for i, sc in enumerate(scenes):
         words = scene_words(sc); ch = chunks_of(words)

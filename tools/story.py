@@ -30,6 +30,24 @@ Elige la variante según el día del mes (hora de Madrid) y pon "variant": "A", 
   en cada punto; 40-55 s.
 (Esto manda sobre la duración "30-50 s" que diga la tarea.) En el texto de YouTube/TikTok no menciones la variante.
 
+ESTRUCTURA DE RETENCIÓN (desde el 17 dic 2026; manda sobre la "estructura orientativa" de la tarea).
+Los vídeos no mueren por el algoritmo, mueren en el primer segundo y medio (visualización media en TikTok: ~5 s).
+1. GANCHO (escena 1, lo primero que se oye y se ve): máx. 10-12 palabras, sin contexto ni saludo ni "Hoy os cuento".
+   Empieza por lo más sorprendente o por un choque con lo que la gente cree ("Tu wifi nació buscando agujeros negros.").
+   Visual fuerte desde el fotograma 1: "stat" con la cifra o "hero" con label provocador. Nada de "hero" genérico.
+2. BUCLES ABIERTOS EN CADENA: cada 2-3 escenas abre una intriga que se resuelve más adelante y, al cerrarla, abre otra
+   ("Pero eso no fue lo más raro.", "Y aquí viene el problema.", "La solución salió de donde nadie miraba.").
+   Escríbelas como afirmaciones; como mucho UNA pregunta abierta a mitad (de qué/por qué/cómo, nunca de sí/no,
+   p. ej. "¿Y por qué nadie lo había hecho antes?"), separada al menos 3 escenas de la pregunta final.
+3. FINAL QUE ENLAZA CON EL PRINCIPIO: la última frase antes de la pregunta retoma las palabras del gancho, para que
+   al repetirse el vídeo suene a continuación (gancho "Tu wifi nació buscando agujeros negros." → cierre
+   "Así que la próxima vez que te conectes, acuérdate: todo empezó buscando agujeros negros.").
+   Después, la pregunta final y "Te leo en comentarios" en una escena muy corta (máx. 2 s).
+4. ALGO PARA ENVIAR: incluye un dato que den ganas de mandarle a alguien (útil, sorprendente o para picar a un amigo),
+   y en el texto de TikTok cierra con una llamada a compartir concreta: "Mándaselo a quien todavía apaga el router
+   para arreglarlo todo." (una frase, antes de los hashtags; varía el destinatario según el tema).
+El titular de la portada ("cover.title") y la frase del gancho deben decir lo mismo con palabras distintas.
+
 CONSEJOS DE GUION (la voz lee todo el guion seguido, como un texto):
 - Escribe como se habla: frases cortas pero completas, unidas con naturalidad ("Y en Bilbao, se mete bajo el mar.").
 - Preguntas: UNA sola, al final, completa y natural (6-12 palabras), p. ej. "¿Tú cambiarías de operadora por esto?".
@@ -480,7 +498,7 @@ def render(spec, outp):
     seed = int(spec.get("seed", 0)); scenes = spec["scenes"]
     acc = ACC.get(spec.get("accent"), list(ACC.values())[seed % 5])
     tmpd = tempfile.mkdtemp()
-    cov = spec.get("cover"); CD = 0.6 if cov else 0.0
+    cov = spec.get("cover"); CD = 0.3 if cov else 0.0
     plan = continuous_plan(scenes, tmpd, CD)   # one natural narration for the whole video
     t0, step = (plan[-1]["start"] + plan[-1]["dur"], 0) if plan else (CD, 0)
     for i, sc in enumerate(scenes if not plan else []):
