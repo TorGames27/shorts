@@ -43,7 +43,7 @@
   },
   {
    "say": "Y aquí viene lo mejor: IBM lo *alquilaba* por 750 dólares al mes.",
-   "visual": {"type": "terminal", "title": "factura.txt", "lines": ["> producto = IBM 350", "> modalidad = alquiler", "> cuota = 750 $/mes", "  sin opción de compra"]},
+   "visual": {"type": "terminal", "title": "factura.txt", "lines": ["> producto = IBM 350", "> modalidad = alquiler", "> cuota = 750 $/mes", "  pago mensual"]},
    "card": {"tag": "ALQUILER", "value": "750 $/mes", "sub": "en dólares de 1956"}
   },
   {
