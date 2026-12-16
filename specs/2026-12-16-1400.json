@@ -1,0 +1,150 @@
+{
+ "style": "story",
+ "variant": "B",
+ "format": "pip",
+ "seed": 4,
+ "accent": "cyan",
+ "cover": {
+  "kicker": "ESTAFAS",
+  "title": "*300 millones* de llamadas trampa bloqueadas",
+  "big": "300M",
+  "image": "phone call warning"
+ },
+ "scenes": [
+  {
+   "say": "Esa llamada de un número raro que no llegó a sonar en tu móvil tiene una explicación. Tu operadora la ha *cortado* antes.",
+   "visual": {
+    "type": "hero",
+    "icon": "phone",
+    "label": "Llamada bloqueada"
+   }
+  },
+  {
+   "say": "Desde marzo de 2025, las operadoras españolas están obligadas a bloquear llamadas y mensajes con números *falsos*.",
+   "visual": {
+    "type": "window",
+    "title": "Plan contra el fraude",
+    "rows": [
+     "Mar 2025 | Arranca el bloqueo",
+     "Ago 2026 | Primer gran balance"
+    ],
+    "highlight": 0
+   }
+  },
+  {
+   "say": "Y el balance que da el Ministerio para la Transformación Digital impresiona. Más de *300 millones* de llamadas fraudulentas frenadas.",
+   "visual": {
+    "type": "stat",
+    "value": "300.000.000",
+    "label": "llamadas fraudulentas bloqueadas"
+   },
+   "card": {
+    "tag": "HASTA AGOSTO 2026",
+    "value": "+300 M",
+    "sub": "llamadas, según el Ministerio"
+   }
+  },
+  {
+   "say": "A eso se suman *26,6 millones* de SMS que nunca llegaron a tu bandeja.",
+   "visual": {
+    "type": "grid",
+    "n": 16,
+    "icon": "mail",
+    "label": "26,6 millones de SMS"
+   }
+  },
+  {
+   "say": "El bloqueo ataca tres frentes. Primero, los números que no están *habilitados* para llamar.",
+   "visual": {
+    "type": "terminal",
+    "title": "filtro",
+    "lines": [
+     "> origen: numeración no válida",
+     "> acción: BLOQUEAR",
+     "> estado: llamada cortada"
+    ]
+   },
+   "step": true
+  },
+  {
+   "say": "Segundo, las llamadas desde el *extranjero* que se disfrazan de número español.",
+   "visual": {
+    "type": "hero",
+    "icon": "globe",
+    "label": "Falso +34"
+   },
+   "step": true
+  },
+  {
+   "say": "Y tercero, desde septiembre, los SMS con un nombre de remitente que no está en el *registro* de la CNMC.",
+   "visual": {
+    "type": "window",
+    "title": "Registro de alias CNMC",
+    "rows": [
+     "MiBanco | Registrado",
+     "MiBanc0-Aviso | Bloqueado"
+    ],
+    "highlight": 1
+   },
+   "step": true
+  },
+  {
+   "say": "Pero aquí viene el dato inquietante. Las consultas al 017 de INCIBE casi se han *duplicado*.",
+   "visual": {
+    "type": "window",
+    "title": "Consultas al 017 (ene-jun)",
+    "rows": [
+     "2025 | 49.599 consultas",
+     "2026 | 95.064 consultas"
+    ],
+    "highlight": 1
+   },
+   "card": {
+    "tag": "1er SEMESTRE 2026",
+    "value": "95.064",
+    "sub": "frente a 49.599 un año antes"
+   }
+  },
+  {
+   "say": "Y 4 de cada 10 tienen que ver con alguien que se hace pasar por otro. Tu banco, tu operadora o *Hacienda*.",
+   "visual": {
+    "type": "stat",
+    "value": "40%",
+    "label": "consultas por suplantación"
+   }
+  },
+  {
+   "say": "Es decir, el muro funciona, pero los estafadores ya están *saltándolo* por otros caminos.",
+   "visual": {
+    "type": "hero",
+    "icon": "shield",
+    "label": "Bloqueo activo"
+   }
+  },
+  {
+   "say": "Mi hipótesis: el siguiente frente será la voz clonada con IA desde números *legítimos*. Ahí el filtro de la operadora ya no basta, y la última barrera eres tú.",
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "Voz clonada"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Voz con IA",
+    "sub": "desde números reales"
+   }
+  },
+  {
+   "say": "¿Te ha llegado alguna llamada sospechosa este último mes? Te leo en *comentarios*.",
+   "visual": {
+    "type": "hero",
+    "icon": "phone",
+    "label": "Te leo"
+   }
+  }
+ ],
+ "counter": {
+  "total": 3,
+  "label": "filtros"
+ }
+}
