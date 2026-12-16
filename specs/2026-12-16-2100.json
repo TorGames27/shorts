@@ -12,7 +12,7 @@
  },
  "scenes": [
   {
-   "say": "Hay satélites que funcionan perfectamente y aun así se dan por *perdidos*. El motivo es muy simple: se quedan sin combustible.",
+   "say": "Hay satélites que funcionan perfectamente y se dan por *perdidos*. Solo porque se quedan sin combustible.",
    "visual": {
     "type": "hero",
     "icon": "satellite",
@@ -20,7 +20,7 @@
    }
   },
   {
-   "say": "Cada vez que un satélite cambia de posición o esquiva un choque, gasta *combustible*.",
+   "say": "Cada maniobra para cambiar de órbita o esquivar un choque gasta *combustible*.",
    "visual": {
     "type": "progress",
     "title": "Combustible",
@@ -31,7 +31,7 @@
    }
   },
   {
-   "say": "Y cuando el depósito se vacía, el operador puede perder el *control*, aunque los instrumentos sigan funcionando.",
+   "say": "Y sin combustible, el operador pierde el *control*, aunque todo lo demás funcione.",
    "visual": {
     "type": "terminal",
     "title": "telemetría",
@@ -44,7 +44,7 @@
    }
   },
   {
-   "say": "Ahora una empresa estadounidense, Katalyst Space, quiere montar una *gasolinera* en órbita.",
+   "say": "Ahora la empresa estadounidense Katalyst Space quiere montar una *gasolinera* en órbita.",
    "visual": {
     "type": "hero",
     "icon": "globe",
@@ -52,7 +52,7 @@
    }
   },
   {
-   "say": "Este 14 de diciembre presentó un módulo de recarga llamado *POD*.",
+   "say": "El 14 de diciembre presentó su módulo de recarga, el *POD*.",
    "visual": {
     "type": "window",
     "title": "Propellant Orbital Delivery",
@@ -64,7 +64,7 @@
    }
   },
   {
-   "say": "La idea es que sirva para satélites con distintos *propulsores* y conexiones, sin diseñar un sistema nuevo para cada cliente.",
+   "say": "Según la empresa, valdría para satélites con distintos *propulsores*, sin diseñar uno para cada cliente.",
    "visual": {
     "type": "grid",
     "n": 12,
@@ -78,7 +78,7 @@
    }
   },
   {
-   "say": "Unos brazos robóticos sujetan el satélite y lo colocan en posición para *recargar*.",
+   "say": "Unos brazos robóticos sujetan el satélite para *recargarlo*.",
    "visual": {
     "type": "hero",
     "icon": "antenna",
@@ -86,7 +86,7 @@
    }
   },
   {
-   "say": "Detrás está la Fuerza Espacial de Estados Unidos, que paga el *prototipo*. Eso sí, la cifra del contrato no se ha hecho pública.",
+   "say": "La Fuerza Espacial de Estados Unidos paga el *prototipo*, aunque no se sabe por cuánto.",
    "visual": {
     "type": "window",
     "title": "Contrato",
@@ -99,7 +99,7 @@
    }
   },
   {
-   "say": "Según la propia empresa, la primera misión real volaría como muy pronto en *2028*.",
+   "say": "La primera misión real volaría, como muy pronto, en *2028*.",
    "visual": {
     "type": "stat",
     "value": "2028",
@@ -112,7 +112,7 @@
    }
   },
   {
-   "say": "Y no es una idea nueva. En 2013, la NASA ya probó en la Estación Espacial que un robot podía pasar líquido a un satélite. Usó *etanol* por seguridad.",
+   "say": "La NASA ya probó algo parecido en 2013, con un robot que pasó *etanol* por una válvula de satélite en la Estación Espacial.",
    "visual": {
     "type": "stat",
     "value": "2013",
@@ -120,7 +120,7 @@
    }
   },
   {
-   "say": "Mi hipótesis: si recargar sale más barato que lanzar uno nuevo, los satélites dejarán de ser de *usar y tirar*. Y habrá menos chatarra espacial.",
+   "say": "Mi hipótesis: si recargar sale más barato que lanzar otro, los satélites dejarán de ser de *usar y tirar*.",
    "visual": {
     "type": "hero",
     "icon": "satellite",
