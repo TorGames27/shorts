@@ -12,15 +12,15 @@
  },
  "scenes": [
   {
-   "say": "Esa llamada de un número raro que no llegó a sonar en tu móvil tiene una explicación. Tu operadora la ha *cortado* antes.",
+   "say": "Esa llamada rara que nunca llegó a sonar en tu móvil tiene explicación. Tu operadora la ha *cortado*.",
    "visual": {
     "type": "hero",
     "icon": "phone",
-    "label": "Llamada bloqueada"
+    "label": "Bloqueada"
    }
   },
   {
-   "say": "Desde marzo de 2025, las operadoras españolas están obligadas a bloquear llamadas y mensajes con números *falsos*.",
+   "say": "Desde marzo de 2025, las operadoras están obligadas a bloquear números *falsos*.",
    "visual": {
     "type": "window",
     "title": "Plan contra el fraude",
@@ -32,7 +32,7 @@
    }
   },
   {
-   "say": "Y el balance que da el Ministerio para la Transformación Digital impresiona. Más de *300 millones* de llamadas fraudulentas frenadas.",
+   "say": "Y según el Ministerio de Transformación Digital, ya van más de *300 millones* de llamadas frenadas.",
    "visual": {
     "type": "stat",
     "value": "300.000.000",
@@ -45,16 +45,16 @@
    }
   },
   {
-   "say": "A eso se suman *26,6 millones* de SMS que nunca llegaron a tu bandeja.",
+   "say": "Y además *26,6 millones* de SMS.",
    "visual": {
     "type": "grid",
-    "n": 16,
+    "n": 12,
     "icon": "mail",
-    "label": "26,6 millones de SMS"
+    "label": "26,6 M de SMS"
    }
   },
   {
-   "say": "El bloqueo ataca tres frentes. Primero, los números que no están *habilitados* para llamar.",
+   "say": "Hay tres filtros. Primero, números que no están *habilitados*.",
    "visual": {
     "type": "terminal",
     "title": "filtro",
@@ -67,7 +67,7 @@
    "step": true
   },
   {
-   "say": "Segundo, las llamadas desde el *extranjero* que se disfrazan de número español.",
+   "say": "Segundo, llamadas del *extranjero* disfrazadas de número español.",
    "visual": {
     "type": "hero",
     "icon": "globe",
@@ -76,7 +76,7 @@
    "step": true
   },
   {
-   "say": "Y tercero, desde septiembre, los SMS con un nombre de remitente que no está en el *registro* de la CNMC.",
+   "say": "Y tercero, SMS con un remitente que no está en el *registro* de la CNMC.",
    "visual": {
     "type": "window",
     "title": "Registro de alias CNMC",
@@ -89,7 +89,7 @@
    "step": true
   },
   {
-   "say": "Pero aquí viene el dato inquietante. Las consultas al 017 de INCIBE casi se han *duplicado*.",
+   "say": "Pero ojo. Las consultas al 017 de INCIBE casi se han *duplicado*.",
    "visual": {
     "type": "window",
     "title": "Consultas al 017 (ene-jun)",
@@ -102,11 +102,11 @@
    "card": {
     "tag": "1er SEMESTRE 2026",
     "value": "95.064",
-    "sub": "frente a 49.599 un año antes"
+    "sub": "frente a 49.599 en 2025"
    }
   },
   {
-   "say": "Y 4 de cada 10 tienen que ver con alguien que se hace pasar por otro. Tu banco, tu operadora o *Hacienda*.",
+   "say": "Y el 40% son por *suplantación*: alguien que se hace pasar por tu banco o tu operadora.",
    "visual": {
     "type": "stat",
     "value": "40%",
@@ -114,7 +114,7 @@
    }
   },
   {
-   "say": "Es decir, el muro funciona, pero los estafadores ya están *saltándolo* por otros caminos.",
+   "say": "El muro funciona, pero los estafadores ya lo *saltan*.",
    "visual": {
     "type": "hero",
     "icon": "shield",
@@ -122,7 +122,7 @@
    }
   },
   {
-   "say": "Mi hipótesis: el siguiente frente será la voz clonada con IA desde números *legítimos*. Ahí el filtro de la operadora ya no basta, y la última barrera eres tú.",
+   "say": "Mi hipótesis: lo siguiente será la voz clonada con IA desde números *reales*. Ahí el filtro no basta, y la última barrera eres tú.",
    "visual": {
     "type": "hero",
     "icon": "warning",
@@ -135,7 +135,7 @@
    }
   },
   {
-   "say": "¿Te ha llegado alguna llamada sospechosa este último mes? Te leo en *comentarios*.",
+   "say": "¿Te ha llegado alguna llamada sospechosa este mes? Te leo en *comentarios*.",
    "visual": {
     "type": "hero",
     "icon": "phone",
