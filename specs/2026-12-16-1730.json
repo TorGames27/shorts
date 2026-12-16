@@ -1,0 +1,156 @@
+{
+ "style": "story",
+ "variant": "B",
+ "format": "captions",
+ "seed": 1,
+ "accent": "green",
+ "counter": {
+  "total": 4,
+  "label": "pasos"
+ },
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "Tu *wifi* nació buscando *agujeros negros*",
+  "big": "1974",
+  "image": "black hole radio telescope"
+ },
+ "scenes": [
+  {
+   "say": "El wifi de tu casa tiene un origen que nadie se imagina. Empezó buscando *agujeros negros*.",
+   "visual": {
+    "type": "hero",
+    "icon": "wifi",
+    "label": "origen secreto"
+   }
+  },
+  {
+   "say": "En 1974, Stephen Hawking predijo que los agujeros negros más pequeños podían *explotar*.",
+   "visual": {
+    "type": "stat",
+    "value": "1974",
+    "label": "la predicción de Hawking"
+   },
+   "card": {
+    "tag": "DATO",
+    "value": "1974",
+    "sub": "Hawking"
+   }
+  },
+  {
+   "say": "Y al explotar, dejarían escapar un pulso de radio muy débil.",
+   "visual": {
+    "type": "hero",
+    "icon": "antenna",
+    "label": "pulso de radio"
+   },
+   "step": true
+  },
+  {
+   "say": "Un radioastrónomo australiano, John O'Sullivan, se puso a buscar esa señal en el *cielo*.",
+   "visual": {
+    "type": "hero",
+    "icon": "satellite",
+    "label": "radioastronomía"
+   },
+   "step": true
+  },
+  {
+   "say": "El problema era el ruido. La señal llegaba borrosa y mezclada con todo lo demás.",
+   "visual": {
+    "type": "terminal",
+    "title": "radiotelescopio",
+    "lines": [
+     "> buscar_pulso --cielo",
+     "ruido: 98%",
+     "señal: borrosa",
+     "resultado: nada"
+    ]
+   }
+  },
+  {
+   "say": "Para limpiarla usaron una herramienta matemática, la transformada de *Fourier*.",
+   "visual": {
+    "type": "hero",
+    "icon": "chip",
+    "label": "transformada de Fourier"
+   }
+  },
+  {
+   "say": "Nunca encontraron el agujero negro. Pero se quedaron con las *matemáticas*.",
+   "visual": {
+    "type": "progress",
+    "title": "Señales analizadas",
+    "from": 0,
+    "to": 100,
+    "unit": "%",
+    "label": "0 agujeros negros"
+   }
+  },
+  {
+   "say": "Años después, en el CSIRO, la agencia científica de Australia, quisieron conectar ordenadores *sin cables*.",
+   "visual": {
+    "type": "window",
+    "title": "CSIRO, Australia",
+    "rows": [
+     "Año | 1992",
+     "Reto | ordenadores sin cables",
+     "Líder | John O'Sullivan"
+    ],
+    "highlight": 1
+   },
+   "step": true
+  },
+  {
+   "say": "Dentro de una casa, la señal rebota en paredes y muebles, y llega como un eco desordenado.",
+   "visual": {
+    "type": "grid",
+    "n": 16,
+    "icon": "router",
+    "label": "ecos en las paredes"
+   }
+  },
+  {
+   "say": "Era el mismo problema que en el cielo. Y la misma matemática lo resolvió.",
+   "visual": {
+    "type": "hero",
+    "icon": "laptop",
+    "label": "señal limpia"
+   },
+   "step": true
+  },
+  {
+   "say": "Lo patentaron, y en 2012 el CSIRO ya había cobrado más de *430 millones* de dólares australianos en licencias.",
+   "visual": {
+    "type": "stat",
+    "value": "+430 M",
+    "label": "dólares australianos en licencias"
+   },
+   "card": {
+    "tag": "PATENTE",
+    "value": "+430 M",
+    "sub": "en licencias hasta 2012"
+   }
+  },
+  {
+   "say": "Mi hipótesis: la ciencia que parece inútil hoy es la tecnología de *mañana*.",
+   "visual": {
+    "type": "hero",
+    "icon": "globe",
+    "label": "ciencia básica"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Ciencia básica",
+    "sub": "la tecnología de mañana"
+   }
+  },
+  {
+   "say": "¿Tú sabías que tu wifi le debe tanto a la astronomía? Te leo en *comentarios*.",
+   "visual": {
+    "type": "hero",
+    "icon": "wifi",
+    "label": "te leo"
+   }
+  }
+ ]
+}
