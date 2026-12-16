@@ -1,0 +1,66 @@
+{
+ "style": "story",
+ "variant": "B",
+ "format": "story",
+ "seed": 7,
+ "accent": "orange",
+ "cover": {
+  "kicker": "ESPACIO",
+  "title": "Una *gasolinera* para satélites en órbita",
+  "big": "2028",
+  "image": "satellite orbit earth"
+ },
+ "scenes": [
+  {
+   "say": "Hay satélites que funcionan perfectamente y aun así se dan por *perdidos*. El motivo es muy simple: se quedan sin combustible.",
+   "visual": {"type": "hero", "icon": "satellite", "label": "Depósito vacío"}
+  },
+  {
+   "say": "Cada vez que un satélite cambia de posición o esquiva un choque, gasta *combustible*.",
+   "visual": {"type": "progress", "title": "Combustible", "from": 100, "to": 4, "unit": "%", "label": "Maniobra tras maniobra..."}
+  },
+  {
+   "say": "Y cuando el depósito se vacía, el operador puede perder el *control*, aunque los instrumentos sigan funcionando.",
+   "visual": {"type": "terminal", "title": "telemetría", "lines": ["> estado: instrumentos OK", "> propulsor: 0%", "> maniobra: IMPOSIBLE", "> control: PERDIDO"]}
+  },
+  {
+   "say": "Ahora una empresa estadounidense, Katalyst Space, quiere montar una *gasolinera* en órbita.",
+   "visual": {"type": "hero", "icon": "globe", "label": "Katalyst Space"}
+  },
+  {
+   "say": "Este 14 de diciembre presentó un módulo de recarga llamado *POD*.",
+   "visual": {"type": "window", "title": "Propellant Orbital Delivery", "rows": ["POD | Módulo de recarga", "14 dic | Presentación"], "highlight": 0}
+  },
+  {
+   "say": "La idea es que sirva para satélites con distintos *propulsores* y conexiones, sin diseñar un sistema nuevo para cada cliente.",
+   "visual": {"type": "grid", "n": 12, "icon": "satellite", "label": "Un módulo, muchos satélites"},
+   "card": {"tag": "LA CLAVE", "value": "Universal", "sub": "según la empresa"}
+  },
+  {
+   "say": "Unos brazos robóticos sujetan el satélite y lo colocan en posición para *recargar*.",
+   "visual": {"type": "hero", "icon": "antenna", "label": "Acoplamiento"}
+  },
+  {
+   "say": "Detrás está la Fuerza Espacial de Estados Unidos, que paga el *prototipo*. Eso sí, la cifra del contrato no se ha hecho pública.",
+   "visual": {"type": "window", "title": "Contrato", "rows": ["Cliente | Fuerza Espacial de EE. UU.", "Importe | No revelado", "Prototipo | Finales de 2027"], "highlight": 0}
+  },
+  {
+   "say": "Según la propia empresa, la primera misión real volaría como muy pronto en *2028*.",
+   "visual": {"type": "stat", "value": "2028", "label": "primera recarga en órbita, como pronto"},
+   "card": {"tag": "CALENDARIO", "value": "2028", "sub": "según Katalyst"}
+  },
+  {
+   "say": "Y no es una idea nueva. En 2013, la NASA ya probó en la Estación Espacial que un robot podía pasar líquido a un satélite. Usó *etanol* por seguridad.",
+   "visual": {"type": "stat", "value": "2013", "label": "la NASA ya lo probó con etanol"}
+  },
+  {
+   "say": "Mi hipótesis: si recargar sale más barato que lanzar uno nuevo, los satélites dejarán de ser de *usar y tirar*. Y habrá menos chatarra espacial.",
+   "visual": {"type": "hero", "icon": "satellite", "label": "Recargar > reemplazar"},
+   "card": {"tag": "MI HIPÓTESIS", "value": "Menos basura", "sub": "satélites que duran más"}
+  },
+  {
+   "say": "¿Crees que veremos gasolineras espaciales antes de 2030? Te leo en *comentarios*.",
+   "visual": {"type": "hero", "icon": "globe", "label": "Te leo en comentarios"}
+  }
+ ]
+}
