@@ -1,0 +1,146 @@
+{
+ "style": "story",
+ "variant": "C",
+ "format": "story",
+ "seed": 14,
+ "accent": "cyan",
+ "counter": {
+  "total": 3
+ },
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "El primer *spam* es de *1978*",
+  "big": "1978",
+  "image": "vintage computer terminal email"
+ },
+ "scenes": [
+  {
+   "say": "El primer *spam* de la historia se mandó en 1978.",
+   "visual": {
+    "type": "stat",
+    "value": "1978",
+    "label": "el primer spam"
+   }
+  },
+  {
+   "say": "Antes incluso de la web. Te cuento 3 cosas que casi nadie sabe.",
+   "visual": {
+    "type": "window",
+    "title": "Expediente: el primer spam",
+    "rows": [
+     "1 | Quién y a cuántos",
+     "2 | La reacción",
+     "3 | El nombre"
+    ],
+    "highlight": 0
+   }
+  },
+  {
+   "say": "Primera: lo mandó un comercial por *ARPANET*, la red que luego sería internet.",
+   "visual": {
+    "type": "hero",
+    "icon": "mail",
+    "label": "3 de mayo de 1978"
+   },
+   "step": true
+  },
+  {
+   "say": "Anunciaba unos ordenadores nuevos. Y lo envió de golpe a casi 400 personas.",
+   "visual": {
+    "type": "stat",
+    "value": "393",
+    "label": "destinatarios a la vez"
+   },
+   "card": {
+    "tag": "LA RED ENTERA",
+    "value": "2.600",
+    "sub": "usuarios tenía ARPANET"
+   }
+  },
+  {
+   "say": "Pero eso no fue lo más raro.",
+   "visual": {
+    "type": "terminal",
+    "title": "ARPANET",
+    "lines": [
+     "> SEND MAIL",
+     "TO: 393 usuarios",
+     "OK",
+     "> ..."
+    ]
+   }
+  },
+  {
+   "say": "Segunda: la reacción fue *furiosa*. Un usuario dijo que el mensaje le tumbó el sistema.",
+   "visual": {
+    "type": "window",
+    "title": "Bandeja de entrada",
+    "rows": [
+     "Re: | Esto no se hace",
+     "Re: | Me has bloqueado el sistema",
+     "Admin | Que no se repita"
+    ],
+    "highlight": 2
+   },
+   "step": true
+  },
+  {
+   "say": "Le cayó una bronca. Aun así, él asegura que aquel correo dio dinero a su empresa.",
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "primer aviso"
+   }
+  },
+  {
+   "say": "Tercera: la palabra spam llegó en los 90, y sale de un sketch de *Monty Python*.",
+   "visual": {
+    "type": "hero",
+    "icon": "globe",
+    "label": "años 90"
+   },
+   "step": true
+  },
+  {
+   "say": "Allí repetían spam sin parar hasta tapar todo lo demás. Como tu bandeja de entrada.",
+   "visual": {
+    "type": "grid",
+    "n": 16,
+    "icon": "mail",
+    "label": "spam, spam, spam"
+   }
+  },
+  {
+   "say": "Mi hipótesis: el spam sobrevive porque mandar uno o un millón cuesta casi lo mismo. Y con IA, aún menos.",
+   "visual": {
+    "type": "progress",
+    "title": "Coste de enviar",
+    "from": 100,
+    "to": 2,
+    "unit": "%",
+    "label": "cada vez más barato"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "0 €",
+    "sub": "enviar un millón casi no cuesta"
+   }
+  },
+  {
+   "say": "Así que el correo basura de hoy tiene abuelo: el primer *spam*, de 1978.",
+   "visual": {
+    "type": "stat",
+    "value": "48 años",
+    "label": "de spam"
+   }
+  },
+  {
+   "say": "¿Tú cuántos correos de spam recibes al día? Te leo en comentarios.",
+   "visual": {
+    "type": "hero",
+    "icon": "mail",
+    "label": "Te leo"
+   }
+  }
+ ]
+}
