@@ -1,0 +1,62 @@
+{
+ "style": "story",
+ "variant": "C",
+ "format": "pip",
+ "seed": 11,
+ "accent": "red",
+ "counter": {"total": 3},
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "Llegaron a la *Luna* con *4 KB*",
+  "big": "4 KB",
+  "image": "moon landing spacecraft"
+ },
+ "scenes": [
+  {
+   "say": "El ordenador que llevó al hombre a la Luna tenía solo *4 KB* de memoria.",
+   "visual": {"type": "stat", "value": "4 KB", "label": "de RAM para ir a la Luna"}
+  },
+  {
+   "say": "Y eso ni siquiera es lo más raro. Van 3 cosas que casi nadie sabe de él.",
+   "visual": {"type": "hero", "icon": "chip", "label": "Apolo 11 · 1969"}
+  },
+  {
+   "say": "Una. Su memoria de trabajo eran 2.048 palabras. Hoy una sola foto de tu móvil ocupa unas *mil veces* más.",
+   "visual": {"type": "window", "title": "Ordenador del Apolo", "rows": ["RAM | 2.048 palabras (unos 4 KB)", "Programas | 36.864 palabras (unos 72 KB)", "Peso | unos 32 kg"], "highlight": 0},
+   "card": {"tag": "RAM", "value": "4 KB", "sub": "menos que una foto"},
+   "step": true
+  },
+  {
+   "say": "Dos. Los programas no se grababan en un chip. Se *tejían* a mano, con hilo de cobre.",
+   "visual": {"type": "hero", "icon": "cable", "label": "Memoria de cuerda"},
+   "step": true
+  },
+  {
+   "say": "Si el hilo cruzaba por dentro de un anillo magnético, era un *1*. Si lo esquivaba, era un 0.",
+   "visual": {"type": "terminal", "title": "memoria_de_cuerda", "lines": ["> hilo DENTRO del anillo", "  bit = 1", "> hilo POR FUERA", "  bit = 0"]}
+  },
+  {
+   "say": "Lo hacían mujeres en la fábrica de Raytheon, muchas venidas del textil y la relojería. Cada módulo llevaba unas *8 semanas*.",
+   "visual": {"type": "stat", "value": "8 sem.", "label": "para tejer un módulo"},
+   "card": {"tag": "POR MÓDULO", "value": "15.000 $", "sub": "en dólares de la época"}
+  },
+  {
+   "say": "Tres. Y aquí viene el problema: un fallo en el código no se arreglaba con una actualización. Había que volver a *tejerlo*.",
+   "visual": {"type": "hero", "icon": "warning", "label": "Sin parches"},
+   "step": true
+  },
+  {
+   "say": "Mi hipótesis: hoy nos sobra memoria y nos falta *cuidado*. Con tan poco, cada línea se pensaba dos veces.",
+   "visual": {"type": "hero", "icon": "laptop", "label": "Menos es más"},
+   "card": {"tag": "MI HIPÓTESIS", "value": "Falta cuidado", "sub": "no memoria"}
+  },
+  {
+   "say": "Así que la próxima vez que tu móvil diga memoria llena, acuérdate: a la Luna se llegó con *4 KB*.",
+   "visual": {"type": "stat", "value": "4 KB", "label": "y llegaron a la Luna"}
+  },
+  {
+   "say": "¿Tú programarías con hilo y aguja? Te leo en *comentarios*.",
+   "visual": {"type": "hero", "icon": "globe", "label": "Te leo"}
+  }
+ ]
+}
