@@ -1,0 +1,62 @@
+{
+ "style": "story",
+ "variant": "C",
+ "format": "captions",
+ "seed": 13,
+ "accent": "violet",
+ "counter": {"total": 3},
+ "cover": {
+  "kicker": "OPERADORAS",
+  "title": "*18 años* sin subir el *precio*",
+  "big": "18",
+  "image": "fiber optic cables"
+ },
+ "scenes": [
+  {
+   "say": "En 18 años en España, DIGI nunca ha subido sus *tarifas* principales.",
+   "visual": {"type": "stat", "value": "18 años", "label": "sin subir precios, según DIGI"}
+  },
+  {
+   "say": "Y ahora promete que en 2027 tampoco lo hará. Detrás de esa promesa hay 3 *claves*.",
+   "visual": {"type": "hero", "icon": "router", "label": "Precios congelados en 2027"}
+  },
+  {
+   "say": "Una. No subcontrata. Tiene más de *12.000* empleados propios que diseñan, despliegan y mantienen su red.",
+   "visual": {"type": "window", "title": "Plantilla de DIGI", "rows": ["Diseño de red | personal propio", "Despliegue | personal propio", "Mantenimiento | personal propio"], "highlight": 0},
+   "card": {"tag": "PLANTILLA", "value": "+12.000", "sub": "contratados directamente"},
+   "step": true
+  },
+  {
+   "say": "Dos. Red propia. Su fibra ya llega a más de *15,5 millones* de hogares.",
+   "visual": {"type": "stat", "value": "15,5 M", "label": "hogares con su fibra"},
+   "step": true
+  },
+  {
+   "say": "Pero la tercera es la más llamativa, y también la más difícil de comprobar.",
+   "visual": {"type": "hero", "icon": "warning", "label": "Ojo con este dato"}
+  },
+  {
+   "say": "Tres. Según la propia DIGI, dar el servicio le cuesta hasta la *mitad* que a sus rivales.",
+   "visual": {"type": "progress", "title": "Coste por servicio", "from": 100, "to": 50, "unit": "%", "label": "dato de la propia DIGI"},
+   "card": {"tag": "SEGÚN DIGI", "value": "-50%", "sub": "de coste frente a rivales"},
+   "step": true
+  },
+  {
+   "say": "No ha publicado el desglose. Pero los clientes responden: 1,65 millones de portabilidades hasta noviembre, un *8%* más.",
+   "visual": {"type": "window", "title": "Portabilidades móviles 2026", "rows": ["Enero-noviembre | 1,65 millones", "Frente a 2025 | +8%", "Líneas móviles | más de 8,3 millones"], "highlight": 1}
+  },
+  {
+   "say": "Mi hipótesis: ahora que cotiza en *bolsa*, los inversores van a pedir márgenes, y esa promesa tendrá su gran examen.",
+   "visual": {"type": "hero", "icon": "lock", "label": "Precio congelado"},
+   "card": {"tag": "MI HIPÓTESIS", "value": "La bolsa", "sub": "será su gran examen"}
+  },
+  {
+   "say": "Si la cumple, serán 19 años en España sin subir sus *tarifas*.",
+   "visual": {"type": "stat", "value": "19 años", "label": "si cumple en 2027"}
+  },
+  {
+   "say": "¿Tú te cambiarías de operadora por esto? Te leo en *comentarios*.",
+   "visual": {"type": "hero", "icon": "phone", "label": "Te leo"}
+  }
+ ]
+}
