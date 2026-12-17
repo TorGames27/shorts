@@ -1,0 +1,134 @@
+{
+ "style": "story",
+ "variant": "C",
+ "format": "presenter",
+ "seed": 5,
+ "accent": "green",
+ "counter": {
+  "total": 3,
+  "label": "claves"
+ },
+ "cover": {
+  "kicker": "SATÉLITES",
+  "title": "Europa contra los *11.000* de Starlink",
+  "big": "11.000",
+  "image": "satellite constellation orbit earth"
+ },
+ "scenes": [
+  {
+   "say": "Starlink tiene más de 11.000 satélites. Europa, unos *650*.",
+   "visual": {
+    "type": "stat",
+    "value": "11.000 vs 650",
+    "label": "satélites en órbita"
+   }
+  },
+  {
+   "say": "Y la europea Eutelsat acaba de contar cómo quiere recortar esa *brecha*.",
+   "visual": {
+    "type": "hero",
+    "icon": "satellite",
+    "label": "EUTELSAT"
+   }
+  },
+  {
+   "say": "Son 3 claves. Y la tercera es la que de verdad importa.",
+   "visual": {
+    "type": "hero",
+    "icon": "globe",
+    "label": "3 CLAVES"
+   }
+  },
+  {
+   "say": "Primera: duplicar su red OneWeb, de 650 a más de *1.300* satélites en 2030.",
+   "visual": {
+    "type": "progress",
+    "title": "Red OneWeb",
+    "from": 650,
+    "to": 1300,
+    "unit": "",
+    "label": "satélites en 2030"
+   },
+   "card": {
+    "tag": "CLAVE 1",
+    "value": "x2",
+    "sub": "satélites en 2030"
+   },
+   "step": true
+  },
+  {
+   "say": "Ya ha lanzado los 32 primeros de un plan de *669*.",
+   "visual": {
+    "type": "grid",
+    "n": 16,
+    "icon": "satellite",
+    "label": "32 de 669"
+   }
+  },
+  {
+   "say": "Segunda: IRIS 2, la constelación de la UE de 15.600 millones de *euros*.",
+   "visual": {
+    "type": "stat",
+    "value": "15.600 M€",
+    "label": "constelación IRIS 2"
+   },
+   "card": {
+    "tag": "CLAVE 2",
+    "value": "2029",
+    "sub": "primeros lanzamientos"
+   },
+   "step": true
+  },
+  {
+   "say": "Tercera, y la clave: *cifrado* de nivel militar, algo que OneWeb hoy no ofrece.",
+   "visual": {
+    "type": "hero",
+    "icon": "lock",
+    "label": "NIVEL MILITAR"
+   },
+   "step": true
+  },
+  {
+   "say": "Porque, según su consejero delegado, el rival no es tu internet. Es *Starshield*, la red militar de SpaceX.",
+   "visual": {
+    "type": "window",
+    "title": "Quién es quién",
+    "rows": [
+     "Starlink | internet para clientes",
+     "Starshield | red militar de SpaceX",
+     "IRIS 2 | Europa, con cifrado"
+    ],
+    "highlight": 1
+   }
+  },
+  {
+   "say": "Mi hipótesis: Europa no busca ganar en número, sino no depender de nadie en una *crisis*.",
+   "visual": {
+    "type": "hero",
+    "icon": "shield",
+    "label": "AUTONOMÍA"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Autonomía",
+    "sub": "más que cantidad"
+   }
+  },
+  {
+   "say": "Porque 11.000 contra 650 no se gana a satélites. Se gana en *confianza*.",
+   "visual": {
+    "type": "stat",
+    "value": "11.000 vs 650",
+    "label": "la batalla es otra"
+   }
+  },
+  {
+   "say": "¿Confiarías antes en una red europea que en Starlink? Te leo en comentarios.",
+   "visual": {
+    "type": "hero",
+    "icon": "globe",
+    "label": "TE LEO"
+   }
+  }
+ ]
+}
