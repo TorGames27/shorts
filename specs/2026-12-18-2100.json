@@ -1,0 +1,89 @@
+{
+ "style": "story",
+ "variant": "A",
+ "format": "pip",
+ "seed": 6,
+ "accent": "cyan",
+ "cover": {
+  "kicker": "BRUSELAS",
+  "title": "Multa *récord* a TikTok por ser *adictiva*",
+  "big": "1.910M",
+  "image": "smartphone endless scroll neon"
+ },
+ "scenes": [
+  {
+   "say": "Bruselas castiga a TikTok por ser demasiado *adictiva*.",
+   "visual": {
+    "type": "stat",
+    "value": "1.910 M€",
+    "label": "de multa a TikTok"
+   }
+  },
+  {
+   "say": "Son 1.910 millones de euros, la mayor multa de la Ley de Servicios *Digitales*. Más del triple que la de AliExpress.",
+   "visual": {
+    "type": "window",
+    "title": "Multas de la ley digital europea",
+    "rows": [
+     "TikTok | 1.910 M€",
+     "AliExpress | 550 M€",
+     "X | la primera sancionada"
+    ],
+    "highlight": 0
+   },
+   "card": {
+    "tag": "RÉCORD",
+    "value": "x3,5",
+    "sub": "frente a AliExpress"
+   }
+  },
+  {
+   "say": "La Comisión señala el *scroll* infinito, la reproducción automática y el feed hecho a tu medida. Y el 15% de los menores pasa más de 4 horas al día en la app.",
+   "visual": {
+    "type": "stat",
+    "value": "15%",
+    "label": "de los menores, más de 4 h al día"
+   },
+   "card": {
+    "tag": "EN LA UE",
+    "value": "189 M",
+    "sub": "usuarios de TikTok"
+   }
+  },
+  {
+   "say": "Ahora tendrá que quitar el scroll infinito y *cerrar* la app a los menores por la noche. TikTok recurrirá y dice que es una decisión política.",
+   "visual": {
+    "type": "window",
+    "title": "Lo que exige Bruselas",
+    "rows": [
+     "Scroll infinito | desactivarlo",
+     "Pausas de uso | que funcionen",
+     "Menores | sin app por la noche",
+     "Plan de cambios | hasta mayo de 2027"
+    ],
+    "highlight": 0
+   }
+  },
+  {
+   "say": "Mi hipótesis: los Reels y los Shorts serán los *siguientes*, porque enganchan igual. Y si has llegado hasta aquí sin parar, ya sabes por qué Bruselas la llama demasiado adictiva.",
+   "visual": {
+    "type": "hero",
+    "icon": "phone",
+    "label": "Reels y Shorts, los siguientes"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Reels y Shorts",
+    "sub": "en el punto de mira"
+   }
+  },
+  {
+   "say": "¿Tú quitarías el *scroll* infinito de TikTok? Te leo en comentarios.",
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "Te leo"
+   }
+  }
+ ]
+}
