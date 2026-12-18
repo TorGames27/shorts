@@ -1,0 +1,87 @@
+{
+ "style": "story",
+ "variant": "A",
+ "format": "presenter",
+ "seed": 9,
+ "accent": "violet",
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "Un *estudiante* tumbó *internet* en 1988",
+  "big": "10%",
+  "image": "computer worm network"
+ },
+ "scenes": [
+  {
+   "say": "Un experimento de un estudiante *tumbó* el 10% de internet.",
+   "visual": {
+    "type": "stat",
+    "value": "10%",
+    "label": "de internet, caído en 1988"
+   }
+  },
+  {
+   "say": "Noviembre de 1988. Robert Morris, estudiante en Cornell, suelta un programa que salta solo de ordenador en ordenador. Un *gusano*.",
+   "visual": {
+    "type": "terminal",
+    "title": "unix",
+    "lines": [
+     "2 nov 1988",
+     "> worm: buscando equipos...",
+     "> conectado: host 1",
+     "> conectado: host 2",
+     "> conectado: host 3"
+    ]
+   },
+   "card": {
+    "tag": "2 NOV 1988",
+    "value": "1 gusano",
+    "sub": "el primero en hacerse famoso"
+   }
+  },
+  {
+   "say": "Llega a 6.000 de los 60.000 equipos conectados. Pero el desastre lo causa un *error* en su código.",
+   "visual": {
+    "type": "stat",
+    "value": "6.000",
+    "label": "de 60.000 ordenadores infectados"
+   }
+  },
+  {
+   "say": "Se copiaba una de cada 7 veces aunque el equipo ya estuviera infectado. Y las máquinas acababan *colgadas*.",
+   "visual": {
+    "type": "progress",
+    "title": "CPU del servidor",
+    "from": 8,
+    "to": 100,
+    "unit": "%",
+    "label": "Copias del gusano..."
+   },
+   "card": {
+    "tag": "SE COPIABA",
+    "value": "1 de 7",
+    "sub": "aunque ya estuviera dentro"
+   }
+  },
+  {
+   "say": "Mi hipótesis: ese fallo creó la *ciberseguridad* moderna. Y todo empezó con un experimento que tumbó el 10% de internet.",
+   "visual": {
+    "type": "hero",
+    "icon": "shield",
+    "label": "Así nació la ciberseguridad"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "1988",
+    "sub": "el año cero de la ciberseguridad"
+   }
+  },
+  {
+   "say": "¿Tú crees que hoy podría volver a pasar? Te leo en comentarios.",
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "¿Podría repetirse?"
+   }
+  }
+ ]
+}
