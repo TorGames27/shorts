@@ -1,0 +1,82 @@
+{
+ "style": "story",
+ "variant": "A",
+ "format": "story",
+ "seed": 2,
+ "accent": "red",
+ "cover": {
+  "kicker": "RUSIA",
+  "title": "Tope de *50 GB* al internet *extranjero*",
+  "big": "50 GB",
+  "image": "digital border wall network"
+ },
+ "scenes": [
+  {
+   "say": "Rusia quiere ponerle un *peaje* al internet de fuera.",
+   "visual": {
+    "type": "stat",
+    "value": "50 GB",
+    "label": "al mes hacia el extranjero"
+   }
+  },
+  {
+   "say": "Su Ministerio Digital propone limitar a 50 GB al mes el tráfico móvil hacia servidores *extranjeros*. Y lo que pase de ahí, lo cobraría cada operadora.",
+   "visual": {
+    "type": "window",
+    "title": "Proyecto de ley",
+    "rows": [
+     "Límite | 50 GB al mes",
+     "Tráfico | hacia el extranjero",
+     "Exceso | lo fija cada operadora",
+     "Precios y fecha | sin definir"
+    ],
+    "highlight": 0
+   }
+  },
+  {
+   "say": "Pero el blanco real son las *VPN*. Mandan todo tu tráfico a un servidor de fuera, así que el cupo se gastaría solo.",
+   "visual": {
+    "type": "hero",
+    "icon": "lock",
+    "label": "TODO VA FUERA"
+   },
+   "card": {
+    "tag": "USAN VPN",
+    "value": "57 M",
+    "sub": "rusos (TechRadar)"
+   }
+  },
+  {
+   "say": "Para que te hagas una idea: con un plan anterior de 15 GB, una analista calculó que se acababa en 5 a 7 horas de vídeo en *HD*.",
+   "visual": {
+    "type": "progress",
+    "title": "Cupo de 15 GB",
+    "from": 0,
+    "to": 100,
+    "unit": "%",
+    "label": "5-7 horas de vídeo HD"
+   }
+  },
+  {
+   "say": "Mi hipótesis: no van a frenar las VPN, van a encarecerlas. Bloquear no les ha funcionado, así que ahora prueban con la *factura*. Un peaje al internet de fuera.",
+   "visual": {
+    "type": "hero",
+    "icon": "globe",
+    "label": "PEAJE DIGITAL"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Factura",
+    "sub": "el nuevo bloqueo"
+   }
+  },
+  {
+   "say": "¿Tú pagarías más por seguir usando tu *VPN*? Te leo en comentarios.",
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "¿PAGARÍAS?"
+   }
+  }
+ ]
+}
