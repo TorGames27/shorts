@@ -1,0 +1,83 @@
+{
+ "style": "story",
+ "variant": "A",
+ "format": "captions",
+ "seed": 8,
+ "accent": "orange",
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "El *ping* nació de un *sonar*",
+  "big": "1983",
+  "image": "submarine sonar ocean"
+ },
+ "scenes": [
+  {
+   "say": "Tu comando *ping* lleva el nombre del sonar de un submarino.",
+   "visual": {
+    "type": "hero",
+    "icon": "antenna",
+    "label": "PING = SONAR"
+   }
+  },
+  {
+   "say": "Lo escribió Mike Muuss, programador de un laboratorio del ejército de Estados Unidos. Y le bastó *una noche*.",
+   "visual": {
+    "type": "terminal",
+    "title": "bash",
+    "lines": [
+     "$ ping 8.8.8.8",
+     "64 bytes: time=12 ms",
+     "64 bytes: time=11 ms",
+     "64 bytes: time=12 ms"
+    ]
+   },
+   "card": {
+    "tag": "DICIEMBRE 1983",
+    "value": "1 noche",
+    "sub": "para programarlo"
+   }
+  },
+  {
+   "say": "Unas *mil* líneas de código. Pero lo más curioso no es eso, es el nombre.",
+   "visual": {
+    "type": "stat",
+    "value": "1.000",
+    "label": "líneas escritas en una noche"
+   }
+  },
+  {
+   "say": "Funciona como un *sonar*: lanza un paquete, espera el eco y mide cuánto tarda en volver. Lo de Packet InterNet Groper se lo inventaron después.",
+   "visual": {
+    "type": "window",
+    "title": "Cómo funciona ping",
+    "rows": [
+     "1 | Envía un paquete de eco",
+     "2 | El otro equipo lo devuelve",
+     "3 | Mide el tiempo en ms"
+    ],
+    "highlight": 2
+   }
+  },
+  {
+   "say": "Mi lectura: las herramientas que más duran nacen de una noche de curiosidad. Así que cuando hagas un ping, acuérdate: es el eco de un *submarino*.",
+   "visual": {
+    "type": "hero",
+    "icon": "laptop",
+    "label": "43 años después"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "1 noche",
+    "sub": "que dura 43 años"
+   }
+  },
+  {
+   "say": "¿Tú sabías de dónde venía el nombre del ping? Te leo en comentarios.",
+   "visual": {
+    "type": "stat",
+    "value": "PING",
+    "label": "Te leo en comentarios"
+   }
+  }
+ ]
+}
