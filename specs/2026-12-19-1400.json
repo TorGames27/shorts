@@ -1,0 +1,70 @@
+{
+ "style": "story",
+ "variant": "B",
+ "format": "presenter",
+ "seed": 12,
+ "accent": "orange",
+ "cover": {
+  "kicker": "CABLE SUBMARINO",
+  "title": "Sudamérica y Asia, unidas por *un cable*",
+  "big": "14.000",
+  "image": "submarine cable ocean"
+ },
+ "scenes": [
+  {
+   "say": "Acaba de salir del mar un cable de más de *14.000* kilómetros.",
+   "visual": {"type": "stat", "value": "14.000 km", "label": "de fibra bajo el Pacífico"}
+  },
+  {
+   "say": "Se llama *Humboldt*, y ha tocado tierra en una playa de Valparaíso, en Chile.",
+   "visual": {"type": "hero", "icon": "cable", "label": "Playa Las Brisas"}
+  },
+  {
+   "say": "Al otro lado del océano, pasando por la Polinesia Francesa, termina en *Australia*.",
+   "visual": {"type": "window", "title": "Ruta Humboldt", "rows": ["Valparaíso | Chile", "Polinesia Francesa | De paso", "Sídney | Australia"], "highlight": 2}
+  },
+  {
+   "say": "Detrás están *Google* y el Estado chileno, juntos en el mismo proyecto.",
+   "visual": {"type": "hero", "icon": "globe", "label": "Google + Chile"}
+  },
+  {
+   "say": "Y aquí viene lo importante. Hasta ahora, Sudamérica no tenía ningún cable *directo* hacia Asia.",
+   "visual": {"type": "stat", "value": "0", "label": "cables directos hasta hoy"},
+   "card": {"tag": "EL PRIMERO", "value": "1er cable", "sub": "Sudamérica - Asia y Oceanía"}
+  },
+  {
+   "say": "Los datos tenían que dar un *rodeo* por otros continentes, y cada kilómetro de más suma retraso.",
+   "visual": {"type": "terminal", "title": "traceroute", "lines": ["> traceroute santiago -> sidney", "1  Santiago", "2  Norteamérica", "3  ...", "latencia: alta"]}
+  },
+  {
+   "say": "¿Y por qué nadie lo había hecho antes? Porque es carísimo, y esta idea lleva sobre la mesa desde *2016*.",
+   "visual": {"type": "window", "title": "Proyecto Humboldt", "rows": ["2016 | Primera idea", "2026 | Llega a Chile", "2027 | Empieza a funcionar"], "highlight": 1}
+  },
+  {
+   "say": "Pero todavía no funciona. Falta llevarlo por tierra hasta *Santiago*.",
+   "visual": {"type": "hero", "icon": "cable", "label": "Falta el tramo en tierra"}
+  },
+  {
+   "say": "Las obras arrancan como tarde en febrero, y el servicio llegará antes de que acabe *2027*.",
+   "visual": {"type": "hero", "icon": "server", "label": "Encendido: 2027"},
+   "card": {"tag": "EN SERVICIO", "value": "dic 2027", "sub": "como muy tarde"}
+  },
+  {
+   "say": "Y un dato para tu grupo de amigos: casi todo el tráfico internacional de internet viaja por cables bajo el *mar*, no por satélites.",
+   "visual": {"type": "grid", "n": 12, "icon": "cable", "label": "Internet va bajo el mar"}
+  },
+  {
+   "say": "Mi hipótesis: Chile quiere ser la *puerta* de Sudamérica hacia Asia, y los centros de datos llegarán detrás del cable.",
+   "visual": {"type": "hero", "icon": "server", "label": "Chile, el nuevo nodo"},
+   "card": {"tag": "MI HIPÓTESIS", "value": "Puerta a Asia", "sub": "y centros de datos detrás"}
+  },
+  {
+   "say": "Así que todo empieza en una playa de Chile, con un cable de más de *14.000* kilómetros.",
+   "visual": {"type": "hero", "icon": "cable", "label": "14.000 km"}
+  },
+  {
+   "say": "¿Sabías que internet viajaba por el fondo del mar? Te leo en *comentarios*.",
+   "visual": {"type": "hero", "icon": "globe", "label": "Te leo"}
+  }
+ ]
+}
