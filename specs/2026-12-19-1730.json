@@ -1,0 +1,162 @@
+{
+ "style": "story",
+ "variant": "B",
+ "format": "pip",
+ "seed": 2,
+ "accent": "red",
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "Internet nació con un *mensaje roto*",
+  "big": "LO",
+  "image": "vintage computer terminal"
+ },
+ "scenes": [
+  {
+   "say": "La primera palabra de internet se quedó a medias: *LO*.",
+   "visual": {
+    "type": "stat",
+    "value": "LO",
+    "label": "las 2 primeras letras de internet"
+   }
+  },
+  {
+   "say": "29 de octubre de 1969, diez y media de la noche. Charley Kline, un estudiante de la *UCLA*, se sienta frente a su ordenador.",
+   "visual": {
+    "type": "window",
+    "title": "29 oct 1969 · 22:30",
+    "rows": [
+     "UCLA | Los Ángeles",
+     "SRI | Menlo Park"
+    ],
+    "highlight": 0
+   },
+   "card": {
+    "tag": "29 OCT 1969",
+    "value": "22:30",
+    "sub": "primer envío entre ordenadores"
+   }
+  },
+  {
+   "say": "Quiere conectarse a otro ordenador del SRI, en Menlo Park, a más de 600 *kilómetros*.",
+   "visual": {
+    "type": "hero",
+    "icon": "globe",
+    "label": "más de 600 km"
+   }
+  },
+  {
+   "say": "Los une ARPANET, la red de la que saldría internet. Y aquí viene el *problema*.",
+   "visual": {
+    "type": "hero",
+    "icon": "server",
+    "label": "ARPANET"
+   }
+  },
+  {
+   "say": "Tenía que escribir *LOGIN*. Al otro lado, Bill Duvall le confirmaba cada letra por teléfono.",
+   "visual": {
+    "type": "terminal",
+    "title": "UCLA > SRI",
+    "lines": [
+     "> L",
+     "  ¿Ha llegado la L? Sí.",
+     "> O",
+     "  ¿Ha llegado la O? Sí.",
+     "> G"
+    ]
+   }
+  },
+  {
+   "say": "Teclea la L, y llega. Teclea la O, y llega. Teclea la G, y el sistema se *cuelga*.",
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "SISTEMA CAÍDO"
+   },
+   "card": {
+    "tag": "LLEGARON",
+    "value": "2 de 5",
+    "sub": "letras de LOGIN"
+   }
+  },
+  {
+   "say": "Así que el primer mensaje de la historia de internet fue, sin querer, *LO*.",
+   "visual": {
+    "type": "window",
+    "title": "Registro de la UCLA",
+    "rows": [
+     "L | recibida",
+     "O | recibida",
+     "G | se cuelga el sistema"
+    ],
+    "highlight": 2
+   }
+  },
+  {
+   "say": "Pero el fallo no es lo más curioso. Según contó Duvall, su ordenador esperaba unos 10 caracteres por segundo, y le llegaban *miles*.",
+   "visual": {
+    "type": "stat",
+    "value": "5.000",
+    "label": "caracteres por segundo, frente a 10 esperados"
+   }
+  },
+  {
+   "say": "Fue como llenar un vaso con una *manguera* de bomberos.",
+   "visual": {
+    "type": "progress",
+    "title": "Memoria del ordenador del SRI",
+    "from": 10,
+    "to": 100,
+    "unit": "%",
+    "label": "Desbordada..."
+   }
+  },
+  {
+   "say": "Una hora después lo arreglaron, y el LOGIN completo *funcionó*.",
+   "visual": {
+    "type": "hero",
+    "icon": "lock",
+    "label": "LOGIN OK"
+   },
+   "card": {
+    "tag": "1 HORA DESPUÉS",
+    "value": "LOGIN",
+    "sub": "completo y sin fallos"
+   }
+  },
+  {
+   "say": "Mi hipótesis: internet nació fallando, y por eso aprendió a *reintentar*. Hoy, cuando algo no carga, la red hace justo eso: volver a intentarlo.",
+   "visual": {
+    "type": "terminal",
+    "title": "red",
+    "lines": [
+     "> enviando...",
+     "  error",
+     "> reintentando...",
+     "  conectado"
+    ]
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Fallar y reintentar",
+    "sub": "está en el ADN de la red"
+   }
+  },
+  {
+   "say": "Así que la próxima vez que se te cuelgue un mensaje, acuérdate: internet empezó con un *LO*.",
+   "visual": {
+    "type": "hero",
+    "icon": "mail",
+    "label": "LO"
+   }
+  },
+  {
+   "say": "¿Tú sabías que internet empezó con un error? Te leo en comentarios.",
+   "visual": {
+    "type": "hero",
+    "icon": "phone",
+    "label": "Te leo"
+   }
+  }
+ ]
+}
