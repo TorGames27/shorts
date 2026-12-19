@@ -1,0 +1,153 @@
+{
+ "style": "story",
+ "variant": "B",
+ "format": "story",
+ "seed": 3,
+ "accent": "green",
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "Tu ordenador *caduca* en *2038*",
+  "big": "2038",
+  "image": "digital clock countdown"
+ },
+ "scenes": [
+  {
+   "say": "Muchos ordenadores tienen *fecha de caducidad*: el 19 de enero de 2038.",
+   "visual": {
+    "type": "stat",
+    "value": "2038",
+    "label": "19 de enero, 04:14:07 en España"
+   }
+  },
+  {
+   "say": "No es una profecía ni un virus. Es un contador que se queda sin *sitio*.",
+   "visual": {
+    "type": "hero",
+    "icon": "chip",
+    "label": "32 bits"
+   }
+  },
+  {
+   "say": "Desde el 1 de enero de 1970, muchos sistemas miden el tiempo contando *segundos*, uno detrás de otro.",
+   "visual": {
+    "type": "terminal",
+    "title": "reloj del sistema",
+    "lines": [
+     "> date +%s",
+     "1797667200",
+     "segundos desde 1970",
+     "...y sumando"
+    ]
+   }
+  },
+  {
+   "say": "Y guardan ese número en 32 bits. Ahí solo caben poco más de 2.000 millones de *segundos*.",
+   "visual": {
+    "type": "stat",
+    "value": "2.147.483.647",
+    "label": "segundos como máximo"
+   }
+  },
+  {
+   "say": "Al segundo siguiente, el contador da la *vuelta*. Y aquí viene lo raro.",
+   "visual": {
+    "type": "progress",
+    "title": "Contador de 32 bits",
+    "from": 88,
+    "to": 100,
+    "unit": "%",
+    "label": "Desbordando..."
+   }
+  },
+  {
+   "say": "El sistema cree que ha viajado al 13 de diciembre de *1901*.",
+   "visual": {
+    "type": "stat",
+    "value": "1901",
+    "label": "13 de diciembre, de golpe"
+   },
+   "card": {
+    "tag": "SALTO ATRÁS",
+    "value": "136 años",
+    "sub": "en un solo segundo"
+   }
+  },
+  {
+   "say": "Pero eso no es lo más inquietante. Este fallo ya ha dado guerra *antes* de tiempo.",
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "32 años antes"
+   }
+  },
+  {
+   "say": "En 2006, un servidor web llamado AOLserver calculaba esperas de mil millones de segundos. La fecha caía después de 2038, y el programa se *colgaba*.",
+   "visual": {
+    "type": "terminal",
+    "title": "AOLserver · mayo 2006",
+    "lines": [
+     "> timeout = 1.000.000.000 s",
+     "> fin: año 2038+",
+     "ERROR: fecha en el pasado",
+     "servidor caído"
+    ]
+   },
+   "card": {
+    "tag": "MAYO 2006",
+    "value": "1.000 M s",
+    "sub": "de espera: más allá de 2038"
+   }
+  },
+  {
+   "say": "Tu móvil y tu portátil están tranquilos. Con 64 bits, el contador aguanta unos 292.000 millones de *años*.",
+   "visual": {
+    "type": "stat",
+    "value": "292.000 M",
+    "label": "años de margen con 64 bits"
+   }
+  },
+  {
+   "say": "El peligro está donde nadie mira: routers viejos, máquinas industriales y sistemas que llevan *décadas* encendidos.",
+   "visual": {
+    "type": "window",
+    "title": "Sistemas en riesgo",
+    "rows": [
+     "Routers antiguos | 32 bits sin parchear",
+     "Control industrial | encendido desde hace años",
+     "Bases de datos | fechas que no cuadran",
+     "Tareas programadas | dejan de ejecutarse"
+    ],
+    "highlight": 1
+   }
+  },
+  {
+   "say": "Mi hipótesis: no será otro efecto 2000 si se arregla a tiempo. Pero el *código viejo* siempre vive más de lo que creemos.",
+   "visual": {
+    "type": "hero",
+    "icon": "server",
+    "label": "hace 30 años"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Deuda técnica",
+    "sub": "el código viejo nunca muere"
+   }
+  },
+  {
+   "say": "Así que ya lo sabes: muchos ordenadores tienen *fecha de caducidad*, y es el 19 de enero de 2038.",
+   "visual": {
+    "type": "hero",
+    "icon": "laptop",
+    "label": "19/01/2038"
+   }
+  },
+  {
+   "say": "¿Tú crees que llegaremos a tiempo de *arreglarlo*? Te leo en comentarios.",
+   "visual": {
+    "type": "hero",
+    "icon": "globe",
+    "label": "¿y tú?"
+   }
+  }
+ ]
+}
