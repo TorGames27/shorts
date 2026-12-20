@@ -42,12 +42,12 @@
    "visual": {
     "type": "hero",
     "icon": "warning",
-    "label": "Tarjetas expuestas"
+    "label": "Tarjetas"
    },
    "card": {
     "tag": "REDSYS",
     "value": "500.000",
-    "sub": "afectados, según la OCU"
+    "sub": "según la OCU"
    }
   },
   {
@@ -76,7 +76,7 @@
    "visual": {
     "type": "hero",
     "icon": "lock",
-    "label": "Solo desde la app oficial"
+    "label": "App oficial"
    },
    "step": true
   },
@@ -99,7 +99,7 @@
    "visual": {
     "type": "hero",
     "icon": "phone",
-    "label": "Tu paquete: paga 1,99 €"
+    "label": "Paga 1,99 €"
    },
    "step": true
   },
@@ -108,12 +108,12 @@
    "visual": {
     "type": "hero",
     "icon": "mail",
-    "label": "Hola, Pablo..."
+    "label": "Hola, Pablo"
    },
    "card": {
     "tag": "MI HIPÓTESIS",
     "value": "Estafas a medida",
-    "sub": "con datos reales filtrados"
+    "sub": "con datos filtrados"
    }
   },
   {
