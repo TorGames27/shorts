@@ -1,0 +1,65 @@
+{
+ "style": "story",
+ "variant": "C",
+ "format": "story",
+ "seed": 7,
+ "accent": "violet",
+ "counter": {"total": 3, "label": "cosas"},
+ "cover": {
+  "kicker": "CIBERSEGURIDAD",
+  "title": "España: *4 hackeos* en una semana",
+  "big": "4",
+  "image": "dark server room alarm"
+ },
+ "scenes": [
+  {
+   "say": "4 ciberataques en España en solo *6 días*.",
+   "visual": {"type": "stat", "value": "4 en 6 días", "label": "ciberataques comunicados"}
+  },
+  {
+   "say": "Redsys, Renfe, GLS y Red.es lo han comunicado esta misma *semana*.",
+   "visual": {"type": "window", "title": "Incidentes comunicados", "rows": ["Redsys | Pagos con tarjeta", "Renfe | Cuentas de viajeros", "GLS | Envíos y proveedores", "Red.es | Sistemas internos"], "highlight": 0}
+  },
+  {
+   "say": "Y el más grave es el de Redsys: número de tarjeta, caducidad y código de *seguridad*.",
+   "visual": {"type": "hero", "icon": "warning", "label": "Tarjetas expuestas"},
+   "card": {"tag": "REDSYS", "value": "500.000", "sub": "afectados, según la OCU"}
+  },
+  {
+   "say": "Pero lo que más preocupa al CNI es la *velocidad*. Avisa de que los ataques ya duran minutos, no semanas.",
+   "visual": {"type": "terminal", "title": "escaneo", "lines": ["> buscando puertas abiertas...", "objetivo expuesto: SÍ", "acceso: en minutos", "no en semanas"]}
+  },
+  {
+   "say": "Si tienes cuenta en alguna, hay 3 cosas que debes hacer *ya*.",
+   "visual": {"type": "hero", "icon": "shield", "label": "3 cosas"}
+  },
+  {
+   "say": "Una. Cambia la *contraseña*, pero desde la web o la app oficial, nunca desde un enlace.",
+   "visual": {"type": "hero", "icon": "lock", "label": "Solo desde la app oficial"},
+   "step": true
+  },
+  {
+   "say": "Dos. Si usas esa misma clave en el correo o el banco, cámbiala también *allí*.",
+   "visual": {"type": "window", "title": "Misma contraseña", "rows": ["Renfe | ********", "Correo | ********", "Banco | ********"], "highlight": 2},
+   "step": true
+  },
+  {
+   "say": "Y tres. Revisa tu tarjeta y desconfía de cualquier aviso de *paquete* que te pida pagar.",
+   "visual": {"type": "hero", "icon": "phone", "label": "Tu paquete: paga 1,99 €"},
+   "step": true
+  },
+  {
+   "say": "Mi hipótesis: estas Navidades llegarán estafas mucho más *creíbles*, con tu nombre y tu último envío.",
+   "visual": {"type": "hero", "icon": "mail", "label": "Hola, Pablo..."},
+   "card": {"tag": "MI HIPÓTESIS", "value": "Estafas a medida", "sub": "con datos reales filtrados"}
+  },
+  {
+   "say": "Porque 4 ciberataques en 6 días no se quedan en la noticia. Acaban llegando a tu *móvil*.",
+   "visual": {"type": "stat", "value": "4 en 6 días", "label": "y el siguiente paso es tu móvil"}
+  },
+  {
+   "say": "¿Te ha llegado ya algún aviso de estas empresas? Te leo en *comentarios*.",
+   "visual": {"type": "grid", "n": 16, "icon": "mail", "label": "Te leo"}
+  }
+ ]
+}
