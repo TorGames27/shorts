@@ -13,29 +13,70 @@
  "scenes": [
   {
    "say": "Pulsas rechazar todo, y te siguen *rastreando* igual.",
-   "visual": {"type": "stat", "value": "42%", "label": "carga rastreadores igual"}
+   "visual": {
+    "type": "stat",
+    "value": "42%",
+    "label": "carga rastreadores igual"
+   }
   },
   {
    "say": "Lo ha medido OpenDingo, un servicio que analiza la privacidad de las webs. Visitó más de *40.000* desde la Unión Europea.",
-   "visual": {"type": "window", "title": "El estudio", "rows": ["Webs visitadas | 40.215", "Con aviso de cookies | 13.235", "Rechazo confirmado | 9.260"], "highlight": 2}
+   "visual": {
+    "type": "window",
+    "title": "El estudio",
+    "rows": [
+     "Webs visitadas | 40.215",
+     "Con aviso de cookies | 13.235",
+     "Rechazo confirmado | 9.260"
+    ],
+    "highlight": 2
+   }
   },
   {
    "say": "En 9.260 confirmó que el botón de rechazar funcionaba. Y aun así, el *42%* cargó rastreadores conocidos.",
-   "visual": {"type": "progress", "title": "Tras rechazar todo", "from": 0, "to": 42, "unit": "%", "label": "sigue cargando rastreadores"},
-   "card": {"tag": "TRAS EL NO", "value": "3.877", "sub": "webs siguen"}
+   "visual": {
+    "type": "progress",
+    "title": "Tras rechazar todo",
+    "from": 0,
+    "to": 42,
+    "unit": "%",
+    "label": "sigue cargando rastreadores"
+   },
+   "card": {
+    "tag": "TRAS EL NO",
+    "value": "3.877",
+    "sub": "webs siguen"
+   }
   },
   {
    "say": "Pero hay algo peor. Casi 6 de cada 10 webs con aviso ya los cargaban *antes* de que contestaras.",
-   "visual": {"type": "stat", "value": "59,5%", "label": "antes de tu respuesta"}
+   "visual": {
+    "type": "stat",
+    "value": "59,5%",
+    "label": "antes de tu respuesta"
+   }
   },
   {
    "say": "Eso no prueba por sí solo que sea ilegal. Mi hipótesis: hay más descuido que maldad. Pero el resultado es el mismo: pulsas rechazar todo, y *da igual*.",
-   "visual": {"type": "hero", "icon": "warning", "label": "¿DESCUIDO?"},
-   "card": {"tag": "MI HIPÓTESIS", "value": "Descuido", "sub": "más que maldad"}
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "¿DESCUIDO?"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Descuido",
+    "sub": "más que maldad"
+   }
   },
   {
    "say": "¿Tú te molestas en rechazar las *cookies*? Te leo en comentarios.",
-   "visual": {"type": "hero", "icon": "shield", "label": "¿RECHAZAS?"}
+   "visual": {
+    "type": "hero",
+    "icon": "shield",
+    "label": "¿RECHAZAS?"
+   }
   }
- ]
+ ],
+ "voice": "es-ES-AlvaroNeural"
 }
