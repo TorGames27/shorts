@@ -1,0 +1,87 @@
+{
+ "style": "story",
+ "variant": "A",
+ "format": "story",
+ "seed": 13,
+ "accent": "orange",
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "Una *paloma* más rápida que *internet*",
+  "big": "4 GB",
+  "image": "homing pigeon flying sky"
+ },
+ "scenes": [
+  {
+   "say": "Una *paloma* le ganó una carrera a internet.",
+   "visual": {
+    "type": "stat",
+    "value": "1 - 0",
+    "label": "paloma contra internet"
+   }
+  },
+  {
+   "say": "Sudáfrica, 2009. Una empresa, harta de su conexión lenta, le ata a la paloma Winston una *memoria* de 4 GB.",
+   "visual": {
+    "type": "hero",
+    "icon": "file",
+    "label": "4 GB atados a una paloma"
+   },
+   "card": {
+    "tag": "SUDÁFRICA, 2009",
+    "value": "Winston",
+    "sub": "paloma de 11 meses"
+   }
+  },
+  {
+   "say": "A la vez, mandan los mismos datos por *ADSL*. Winston vuela 1 hora y 8 minutos.",
+   "visual": {
+    "type": "terminal",
+    "title": "carrera",
+    "lines": [
+     "> datos: 4 GB",
+     "> ruta: Howick - Durban",
+     "> rival 1: ADSL",
+     "> rival 2: Winston",
+     "vuelo: 1 h 8 min"
+    ]
+   }
+  },
+  {
+   "say": "Contando la descarga de la memoria, tardó unas 2 horas. Internet, según la empresa, iba por el *4%*.",
+   "visual": {
+    "type": "progress",
+    "title": "Envío por ADSL",
+    "from": 0,
+    "to": 4,
+    "unit": "%",
+    "label": "Winston ya ha terminado"
+   },
+   "card": {
+    "tag": "PALOMA",
+    "value": "100%",
+    "sub": "en unas 2 horas"
+   }
+  },
+  {
+   "say": "Mi hipótesis: para mover muchos datos, a veces gana el *transporte* de toda la vida. Por eso una paloma le ganó a internet.",
+   "visual": {
+    "type": "hero",
+    "icon": "router",
+    "label": "No siempre gana el cable"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Disco > red",
+    "sub": "si hay muchos datos"
+   }
+  },
+  {
+   "say": "¿Tu conexión le ganaría hoy a una paloma? Te leo en comentarios.",
+   "visual": {
+    "type": "hero",
+    "icon": "wifi",
+    "label": "¿Tu wifi o la paloma?"
+   }
+  }
+ ]
+}
