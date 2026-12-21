@@ -1,20 +1,76 @@
 {
- "style": "story", "variant": "A", "format": "pip", "seed": 10, "accent": "cyan",
- "cover": {"kicker": "¿SABÍAS QUE...?", "title": "Una *pala* apagó *internet* en Armenia", "big": "90%", "image": "old shovel digging soil"},
+ "style": "story",
+ "variant": "A",
+ "format": "pip",
+ "seed": 10,
+ "accent": "cyan",
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "Una *pala* apagó *internet* en Armenia",
+  "big": "90%",
+  "image": "old shovel digging soil"
+ },
  "scenes": [
-  {"say": "Una *pala* dejó sin internet a casi toda Armenia.",
-   "visual": {"type": "stat", "value": "90%", "label": "de los usuarios, sin conexión"}},
-  {"say": "Fue en 2011. Según la policía, una mujer de 75 años buscaba *cobre* en Georgia, el país vecino.",
-   "visual": {"type": "hero", "icon": "cable", "label": "¿Cobre?"},
-   "card": {"tag": "28 MARZO 2011", "value": "75 años"}},
-  {"say": "Pero cortó *fibra óptica*. Y la avería duró casi 12 horas.",
-   "visual": {"type": "stat", "value": "12 h", "label": "según la dueña del cable"}},
-  {"say": "¿Cómo cae un país por un solo cable? Porque casi todo su tráfico pasaba por *ahí*.",
-   "visual": {"type": "window", "title": "Internet de Armenia en 2011", "rows": ["Cable por Georgia | 90% del tráfico", "Otras rutas | El resto"], "highlight": 0}},
-  {"say": "Ella lo negó todo. Mi lectura: sin una segunda ruta, cualquier red la apaga una *pala*.",
-   "visual": {"type": "hero", "icon": "warning", "label": "Sin plan B"},
-   "card": {"tag": "MI HIPÓTESIS", "value": "2 rutas"}},
-  {"say": "¿Tú tienes un plan B si se corta tu fibra? Te leo en comentarios.",
-   "visual": {"type": "stat", "value": "PLAN B", "label": "Te leo en comentarios"}}
- ]
+  {
+   "say": "Una *pala* dejó sin internet a casi toda Armenia.",
+   "visual": {
+    "type": "stat",
+    "value": "90%",
+    "label": "de los usuarios, sin conexión"
+   }
+  },
+  {
+   "say": "Fue en 2011. Según la policía, una mujer de 75 años buscaba *cobre* en Georgia, el país vecino.",
+   "visual": {
+    "type": "hero",
+    "icon": "cable",
+    "label": "¿Cobre?"
+   },
+   "card": {
+    "tag": "28 MARZO 2011",
+    "value": "75 años"
+   }
+  },
+  {
+   "say": "Pero cortó *fibra óptica*. Y la avería duró casi 12 horas.",
+   "visual": {
+    "type": "stat",
+    "value": "12 h",
+    "label": "según la dueña del cable"
+   }
+  },
+  {
+   "say": "¿Cómo cae un país por un solo cable? Porque casi todo su tráfico pasaba por *ahí*.",
+   "visual": {
+    "type": "window",
+    "title": "Internet de Armenia en 2011",
+    "rows": [
+     "Cable por Georgia | 90% del tráfico",
+     "Otras rutas | El resto"
+    ],
+    "highlight": 0
+   }
+  },
+  {
+   "say": "Ella lo negó todo. Mi lectura: sin una segunda ruta, cualquier red la apaga una *pala*.",
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "Sin plan B"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "2 rutas"
+   }
+  },
+  {
+   "say": "¿Tú tienes un plan B si se corta tu fibra? Te leo en comentarios.",
+   "visual": {
+    "type": "stat",
+    "value": "PLAN B",
+    "label": "Te leo en comentarios"
+   }
+  }
+ ],
+ "voice": "es-ES-AlvaroNeural"
 }
