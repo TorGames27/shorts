@@ -83,5 +83,6 @@
     "label": "¿Tu wifi o la paloma?"
    }
   }
- ]
+ ],
+ "voice": "es-ES-AlvaroNeural"
 }
