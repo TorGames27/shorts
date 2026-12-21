@@ -20,14 +20,14 @@
    }
   },
   {
-   "say": "Es por sus *conductos*, los tubos bajo tierra que otras operadoras alquilan para llevarte la fibra.",
+   "say": "Es por sus *conductos*, los tubos que otras operadoras alquilan para llevarte la fibra.",
    "visual": {
     "type": "hero",
     "icon": "cable"
    }
   },
   {
-   "say": "La subida sería gradual, en 5 años. Y hoy, Digi, Orange, Vodafone y otros 12 se han *plantado*.",
+   "say": "Sería en 5 años. Y hoy, Digi, Orange, Vodafone y otros 12 se han *plantado*.",
    "visual": {
     "type": "window",
     "title": "Contra la subida",
@@ -41,7 +41,7 @@
    }
   },
   {
-   "say": "Pero nadie se pone de acuerdo en la factura. Telefónica calcula 16 céntimos más al mes por línea. Sus rivales, 1,5 *euros*.",
+   "say": "Telefónica calcula 16 céntimos más al mes por línea. Sus rivales, 1,5 *euros*.",
    "visual": {
     "type": "window",
     "title": "Coste extra al mes",
@@ -53,22 +53,22 @@
    }
   },
   {
-   "say": "Mi hipótesis: la CNMC, que aún no ha decidido, aceptará una subida *menor*. Porque cobrar un 116% más a tus rivales lo acaba pagando el cliente.",
+   "say": "Mi hipótesis: la CNMC, que aún no ha decidido, aceptará una subida *menor*. Porque ese 116% lo acabaría pagando el cliente.",
    "visual": {
     "type": "hero",
     "icon": "warning"
    },
    "card": {
     "tag": "MI HIPÓTESIS",
-    "value": "Subida menor",
-    "sub": "que la que pide Telefónica"
+    "value": "Menor",
+    "sub": "que el 116%"
    }
   },
   {
    "say": "¿Tú pagarías más por la misma *fibra*? Te leo en comentarios.",
    "visual": {
     "type": "hero",
-    "icon": "router"
+    "icon": "laptop"
    }
   }
  ],
