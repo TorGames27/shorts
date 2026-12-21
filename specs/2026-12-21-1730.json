@@ -20,20 +20,19 @@
    }
   },
   {
-   "say": "Sudáfrica, 2009. Una empresa, harta de su conexión lenta, le ata a la paloma Winston una *memoria* de 4 GB.",
+   "say": "Sudáfrica, 2009. Una empresa, harta de su conexión, le ata a una paloma una *memoria* de 4 GB.",
    "visual": {
     "type": "hero",
     "icon": "file",
-    "label": "4 GB atados a una paloma"
+    "label": "4 GB"
    },
    "card": {
-    "tag": "SUDÁFRICA, 2009",
-    "value": "Winston",
-    "sub": "paloma de 11 meses"
+    "tag": "LA PALOMA",
+    "value": "Winston"
    }
   },
   {
-   "say": "A la vez, mandan los mismos datos por *ADSL*. Winston vuela 1 hora y 8 minutos.",
+   "say": "Y a la vez manda los mismos datos por *ADSL*.",
    "visual": {
     "type": "terminal",
     "title": "carrera",
@@ -42,12 +41,12 @@
      "> ruta: Howick - Durban",
      "> rival 1: ADSL",
      "> rival 2: Winston",
-     "vuelo: 1 h 8 min"
+     "> salida..."
     ]
    }
   },
   {
-   "say": "Contando la descarga de la memoria, tardó unas 2 horas. Internet, según la empresa, iba por el *4%*.",
+   "say": "La paloma lo entregó todo en unas 2 horas. Internet, según la empresa, iba por el *4%*.",
    "visual": {
     "type": "progress",
     "title": "Envío por ADSL",
@@ -57,22 +56,20 @@
     "label": "Winston ya ha terminado"
    },
    "card": {
-    "tag": "PALOMA",
-    "value": "100%",
-    "sub": "en unas 2 horas"
+    "tag": "LA PALOMA",
+    "value": "100%"
    }
   },
   {
-   "say": "Mi hipótesis: para mover muchos datos, a veces gana el *transporte* de toda la vida. Por eso una paloma le ganó a internet.",
+   "say": "Mi hipótesis: con muchos datos, a veces gana el *transporte*. Aquella paloma le ganó a internet.",
    "visual": {
     "type": "hero",
-    "icon": "router",
-    "label": "No siempre gana el cable"
+    "icon": "server",
+    "label": "4 GB"
    },
    "card": {
     "tag": "MI HIPÓTESIS",
-    "value": "Disco > red",
-    "sub": "si hay muchos datos"
+    "value": "Disco > red"
    }
   },
   {
@@ -80,7 +77,7 @@
    "visual": {
     "type": "hero",
     "icon": "wifi",
-    "label": "¿Tu wifi o la paloma?"
+    "label": "¿O paloma?"
    }
   }
  ],
