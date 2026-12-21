@@ -1,0 +1,40 @@
+{
+ "style": "story",
+ "variant": "A",
+ "format": "presenter",
+ "seed": 8,
+ "accent": "red",
+ "cover": {
+  "kicker": "FIBRA",
+  "title": "Telefónica quiere *doblar* el precio a sus *rivales*",
+  "big": "+116%",
+  "image": "fiber optic cables underground"
+ },
+ "scenes": [
+  {
+   "say": "Telefónica quiere cobrar un 116% más a sus *rivales*.",
+   "visual": {"type": "stat", "value": "+116%", "label": ""}
+  },
+  {
+   "say": "Es por sus *conductos*, los tubos bajo tierra que otras operadoras alquilan para llevarte la fibra.",
+   "visual": {"type": "hero", "icon": "cable"}
+  },
+  {
+   "say": "La subida sería gradual, en 5 años. Y hoy, Digi, Orange, Vodafone y otros 12 se han *plantado*.",
+   "visual": {"type": "window", "title": "Contra la subida", "rows": ["Digi | en contra", "Orange | en contra", "Vodafone | en contra", "Otros 12 | en contra"], "highlight": 0}
+  },
+  {
+   "say": "Pero nadie se pone de acuerdo en la factura. Telefónica calcula 16 céntimos más al mes por línea. Sus rivales, 1,5 *euros*.",
+   "visual": {"type": "window", "title": "Coste extra al mes", "rows": ["Telefónica | 0,16 €", "Sus rivales | 1,50 €"], "highlight": 1}
+  },
+  {
+   "say": "Mi hipótesis: la CNMC, que aún no ha decidido, aceptará una subida *menor*. Porque cobrar un 116% más a tus rivales lo acaba pagando el cliente.",
+   "visual": {"type": "hero", "icon": "warning"},
+   "card": {"tag": "MI HIPÓTESIS", "value": "Subida menor", "sub": "que la que pide Telefónica"}
+  },
+  {
+   "say": "¿Tú pagarías más por la misma *fibra*? Te leo en comentarios.",
+   "visual": {"type": "hero", "icon": "router"}
+  }
+ ]
+}
