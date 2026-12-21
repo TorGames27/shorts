@@ -1,0 +1,20 @@
+{
+ "style": "story", "variant": "A", "format": "pip", "seed": 10, "accent": "cyan",
+ "cover": {"kicker": "¿SABÍAS QUE...?", "title": "Una *pala* apagó *internet* en Armenia", "big": "90%", "image": "old shovel digging soil"},
+ "scenes": [
+  {"say": "Una *pala* dejó sin internet a casi toda Armenia.",
+   "visual": {"type": "stat", "value": "90%", "label": "de los usuarios, sin conexión"}},
+  {"say": "Fue en marzo de 2011. Según la policía, una mujer de 75 años buscaba *cobre* en Georgia, el país de al lado.",
+   "visual": {"type": "hero", "icon": "cable", "label": "Buscaba chatarra"},
+   "card": {"tag": "28 MARZO 2011", "value": "75 años", "sub": "y una pala"}},
+  {"say": "Pero lo que cortó era *fibra óptica*. La red estuvo caída casi 12 horas, según la dueña del cable.",
+   "visual": {"type": "stat", "value": "12 h", "label": "sin internet, según la operadora"}},
+  {"say": "¿Y cómo cae un país entero por un solo cable? Porque casi todo su tráfico pasaba por *ahí*, junto a las vías del tren.",
+   "visual": {"type": "window", "title": "Internet de Armenia en 2011", "rows": ["Cable por Georgia | 90% del tráfico", "Otras rutas | El resto"], "highlight": 0}},
+  {"say": "Ella lo negó todo, y dijo que no sabía ni qué era internet. Mi lectura: sin una segunda ruta, da igual lo moderna que sea tu red. La puede apagar una *pala*.",
+   "visual": {"type": "hero", "icon": "warning", "label": "Un único punto de fallo"},
+   "card": {"tag": "MI HIPÓTESIS", "value": "2 rutas", "sub": "mejor que una muy rápida"}},
+  {"say": "¿Tú tienes un plan B si se corta tu fibra? Te leo en comentarios.",
+   "visual": {"type": "stat", "value": "PLAN B", "label": "Te leo en comentarios"}}
+ ]
+}
