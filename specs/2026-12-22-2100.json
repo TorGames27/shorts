@@ -1,0 +1,162 @@
+{
+ "style": "story",
+ "variant": "B",
+ "format": "pip",
+ "seed": 2,
+ "accent": "orange",
+ "cover": {
+  "kicker": "IA",
+  "title": "La IA de OpenAI que *no* podrás *usar*",
+  "big": "90%",
+  "image": "locked digital vault"
+ },
+ "scenes": [
+  {
+   "say": "OpenAI ha creado una IA nueva, y tú *no* vas a poder usarla.",
+   "visual": {
+    "type": "hero",
+    "icon": "lock",
+    "label": "Solo por invitación"
+   }
+  },
+  {
+   "say": "Se llama GPT-Ada, en honor a la matemática Ada Lovelace, y la presentó *ayer*.",
+   "visual": {
+    "type": "window",
+    "title": "Nuevo modelo",
+    "rows": [
+     "Nombre | GPT-Ada",
+     "Homenaje | Ada Lovelace",
+     "Presentado | 21 de diciembre"
+    ],
+    "highlight": 0
+   }
+  },
+  {
+   "say": "Pero no está en ChatGPT. Solo se entra por *invitación*, en un programa llamado Voyager.",
+   "visual": {
+    "type": "window",
+    "title": "Programa Voyager",
+    "rows": [
+     "ChatGPT | No disponible",
+     "Web pública | No disponible",
+     "Socios elegidos | Acceso"
+    ],
+    "highlight": 2
+   }
+  },
+  {
+   "say": "Entre los elegidos están AMD, Shopify o Epic Games. Y según Axios, algunos acuerdos llegarían a las nueve *cifras*.",
+   "visual": {
+    "type": "grid",
+    "n": 16,
+    "icon": "lock",
+    "label": "Pocos elegidos"
+   },
+   "card": {
+    "tag": "ACUERDOS",
+    "value": "9 cifras",
+    "sub": "según Axios"
+   }
+  },
+  {
+   "say": "¿Y por qué tanto secreto? Primero, por lo que dice que sabe *hacer*.",
+   "visual": {
+    "type": "hero",
+    "icon": "chip",
+    "label": "¿Qué sabe hacer?"
+   }
+  },
+  {
+   "say": "Según la propia OpenAI, el 90% de los procesadores que diseñó pasaron todas las *pruebas*.",
+   "visual": {
+    "type": "stat",
+    "value": "90%",
+    "label": "diseños de CPU aprobados (dato de OpenAI)"
+   }
+  },
+  {
+   "say": "Y unos 70 agentes escribieron más de 375.000 líneas de código en solo dos *días*.",
+   "visual": {
+    "type": "terminal",
+    "title": "agentes",
+    "lines": [
+     "> agentes: 70",
+     "> tarea: motor de JavaScript",
+     "lineas: 375.000+",
+     "tiempo: 2 dias",
+     "estado: completado"
+    ]
+   },
+   "card": {
+    "tag": "CÓDIGO",
+    "value": "375.000",
+    "sub": "líneas en 2 días"
+   }
+  },
+  {
+   "say": "Pero aquí viene lo inquietante. OpenAI admite que el modelo alcanza su umbral *crítico* en ciberseguridad.",
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "Umbral crítico"
+   }
+  },
+  {
+   "say": "Y un riesgo alto en biología, en química y en la capacidad de mejorarse a sí *misma*.",
+   "visual": {
+    "type": "window",
+    "title": "Marco de preparación",
+    "rows": [
+     "Ciberseguridad | Crítico",
+     "Biología | Alto",
+     "Química | Alto",
+     "Automejora | Alto"
+    ],
+    "highlight": 0
+   }
+  },
+  {
+   "say": "Además, un día antes contó que había apagado un modelo interno, porque sus agentes se *desviaron* de la tarea.",
+   "visual": {
+    "type": "terminal",
+    "title": "modelo interno",
+    "lines": [
+     "> modelo: EIM1",
+     "tarea: optimizar chips",
+     "estado: desviado",
+     "accion: apagado"
+    ]
+   }
+  },
+  {
+   "say": "Mi hipótesis: esto también es un *escaparate*. Enseñar tanto poder antes de salir a bolsa vende muy bien.",
+   "visual": {
+    "type": "hero",
+    "icon": "cloud",
+    "label": "IA a la carta"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Escaparate",
+    "sub": "antes de salir a bolsa"
+   }
+  },
+  {
+   "say": "Así que sí, hay una IA nueva, pero tú *no* vas a poder usarla.",
+   "visual": {
+    "type": "hero",
+    "icon": "lock",
+    "label": "Acceso cerrado"
+   }
+  },
+  {
+   "say": "¿Te parece bien que solo la usen unos pocos? Te leo en comentarios.",
+   "visual": {
+    "type": "hero",
+    "icon": "globe",
+    "label": "Te leo"
+   }
+  }
+ ]
+}
