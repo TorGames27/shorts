@@ -48,10 +48,14 @@
   {
    "say": "Entre los elegidos están AMD, Shopify o Epic Games. Y según Axios, algunos acuerdos llegarían a las nueve *cifras*.",
    "visual": {
-    "type": "grid",
-    "n": 16,
-    "icon": "lock",
-    "label": "Pocos elegidos"
+    "type": "window",
+    "title": "Socios de Voyager",
+    "rows": [
+     "AMD | Chips",
+     "Shopify | Comercio online",
+     "Epic Games | Videojuegos"
+    ],
+    "highlight": 0
    },
    "card": {
     "tag": "ACUERDOS",
