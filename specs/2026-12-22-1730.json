@@ -1,0 +1,161 @@
+{
+ "style": "story",
+ "variant": "B",
+ "format": "presenter",
+ "seed": 6,
+ "accent": "violet",
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "Solo *6* dominios .com en *1985*",
+  "big": "6",
+  "image": "vintage computer terminal"
+ },
+ "scenes": [
+  {
+   "say": "En 1985 solo existían *6* dominios .com en todo el planeta.",
+   "visual": {
+    "type": "stat",
+    "value": "6",
+    "label": "dominios .com en 1985"
+   }
+  },
+  {
+   "say": "Hoy hay casi *170 millones*. Pero el primero esconde una historia muy rara.",
+   "visual": {
+    "type": "hero",
+    "icon": "globe",
+    "label": "169,8 millones hoy"
+   },
+   "card": {
+    "tag": "HOY",
+    "value": "169,8 M",
+    "sub": "dominios .com, según Verisign"
+   }
+  },
+  {
+   "say": "El 15 de marzo de 1985 se registró el *primero*: el de Symbolics.",
+   "visual": {
+    "type": "terminal",
+    "title": "whois",
+    "lines": [
+     "> whois symbolics.com",
+     "Creado: 15-03-1985",
+     "N.º de registro: 1",
+     "Estado: activo"
+    ]
+   }
+  },
+  {
+   "say": "Una empresa de Massachusetts que fabricaba ordenadores para programar en *Lisp*.",
+   "visual": {
+    "type": "hero",
+    "icon": "laptop",
+    "label": "Máquinas Lisp"
+   }
+  },
+  {
+   "say": "Pero lo más curioso no es quién lo pidió, sino *cómo*.",
+   "visual": {
+    "type": "hero",
+    "icon": "mail",
+    "label": "Solicitud en papel"
+   }
+  },
+  {
+   "say": "No había web ni carrito de compra. La solicitud iba por *correo* o por fax, y alguien la revisaba a mano.",
+   "visual": {
+    "type": "window",
+    "title": "Solicitud de dominio",
+    "rows": [
+     "Envío | correo postal o fax",
+     "Revisión | a mano",
+     "Precio | 0 dólares"
+    ],
+    "highlight": 2
+   }
+  },
+  {
+   "say": "Y lo mejor: era *gratis*. No se empezó a cobrar hasta 1995.",
+   "visual": {
+    "type": "stat",
+    "value": "0 $",
+    "label": "costaba un .com en 1985"
+   },
+   "card": {
+    "tag": "DESDE 1995",
+    "value": "100 $",
+    "sub": "por 2 años"
+   }
+  },
+  {
+   "say": "Ah, y la web ni existía. Llegó *6 años* después, en 1991.",
+   "visual": {
+    "type": "progress",
+    "title": "Línea de tiempo",
+    "from": 1985,
+    "to": 1991,
+    "unit": "",
+    "label": "esperando a la web..."
+   }
+  },
+  {
+   "say": "Ese año solo se sumaron 5 más, casi todos de *informática* y uno de defensa.",
+   "visual": {
+    "type": "window",
+    "title": "Dominios .com de 1985",
+    "rows": [
+     "symbolics.com | 15 de marzo",
+     "bbn.com | 24 de abril",
+     "think.com | 24 de mayo",
+     "mcc.com | 11 de julio",
+     "dec.com | 30 de septiembre",
+     "northrop.com | 7 de noviembre"
+    ],
+    "highlight": 0
+   }
+  },
+  {
+   "say": "Y aquí viene lo último. En 2009, tras casi 25 años con el mismo dueño, se vendió por una cifra *secreta*.",
+   "visual": {
+    "type": "hero",
+    "icon": "lock",
+    "label": "Precio sin desvelar"
+   },
+   "card": {
+    "tag": "2009",
+    "value": "Vendido",
+    "sub": "a un inversor de dominios"
+   }
+  },
+  {
+   "say": "Mi hipótesis: en internet, los mejores nombres no se los llevó quien más pagó, sino quien llegó *antes*.",
+   "visual": {
+    "type": "hero",
+    "icon": "server",
+    "label": "Primero en llegar"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Llegar antes",
+    "sub": "opinión de Pablo"
+   }
+  },
+  {
+   "say": "Así que cuando escribas un .com, acuérdate: en 1985 solo había *6*.",
+   "visual": {
+    "type": "grid",
+    "n": 6,
+    "icon": "globe",
+    "label": "6 dominios en 1985"
+   }
+  },
+  {
+   "say": "¿Tú te habrías pillado un .com siendo gratis? Te leo en comentarios.",
+   "visual": {
+    "type": "hero",
+    "icon": "cloud",
+    "label": "¿Cuál habrías pedido?"
+   }
+  }
+ ]
+}
