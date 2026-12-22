@@ -157,5 +157,6 @@
     "label": "¿Cuál habrías pedido?"
    }
   }
- ]
+ ],
+ "voice": "es-ES-AlvaroNeural"
 }
