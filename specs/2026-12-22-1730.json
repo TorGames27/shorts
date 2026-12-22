@@ -20,7 +20,7 @@
    }
   },
   {
-   "say": "Hoy hay casi *170 millones*. Pero el primero esconde una historia muy rara.",
+   "say": "Hoy hay casi *170 millones*. Y el primero tiene una historia muy rara.",
    "visual": {
     "type": "hero",
     "icon": "globe",
@@ -46,7 +46,7 @@
    }
   },
   {
-   "say": "Una empresa de Massachusetts que fabricaba ordenadores para programar en *Lisp*.",
+   "say": "Una empresa que fabricaba ordenadores para programar en *Lisp*.",
    "visual": {
     "type": "hero",
     "icon": "laptop",
@@ -54,7 +54,7 @@
    }
   },
   {
-   "say": "Pero lo más curioso no es quién lo pidió, sino *cómo*.",
+   "say": "Pero lo curioso es *cómo* lo pidió.",
    "visual": {
     "type": "hero",
     "icon": "mail",
@@ -62,7 +62,7 @@
    }
   },
   {
-   "say": "No había web ni carrito de compra. La solicitud iba por *correo* o por fax, y alguien la revisaba a mano.",
+   "say": "No había web. La solicitud iba por *correo* o fax, y se revisaba a mano.",
    "visual": {
     "type": "window",
     "title": "Solicitud de dominio",
@@ -75,7 +75,7 @@
    }
   },
   {
-   "say": "Y lo mejor: era *gratis*. No se empezó a cobrar hasta 1995.",
+   "say": "Y era *gratis*. No se cobró hasta 1995.",
    "visual": {
     "type": "stat",
     "value": "0 $",
@@ -88,18 +88,15 @@
    }
   },
   {
-   "say": "Ah, y la web ni existía. Llegó *6 años* después, en 1991.",
+   "say": "Y la web ni existía. Llegó *6 años* después.",
    "visual": {
-    "type": "progress",
-    "title": "Línea de tiempo",
-    "from": 1985,
-    "to": 1991,
-    "unit": "",
-    "label": "esperando a la web..."
+    "type": "hero",
+    "icon": "globe",
+    "label": "Web: año 1991"
    }
   },
   {
-   "say": "Ese año solo se sumaron 5 más, casi todos de *informática* y uno de defensa.",
+   "say": "Ese año solo se sumaron *5* más.",
    "visual": {
     "type": "window",
     "title": "Dominios .com de 1985",
@@ -115,11 +112,11 @@
    }
   },
   {
-   "say": "Y aquí viene lo último. En 2009, tras casi 25 años con el mismo dueño, se vendió por una cifra *secreta*.",
+   "say": "En 2009, tras casi 25 años con el mismo dueño, se vendió por una cifra *secreta*.",
    "visual": {
     "type": "hero",
     "icon": "lock",
-    "label": "Precio sin desvelar"
+    "label": "Precio secreto"
    },
    "card": {
     "tag": "2009",
@@ -128,7 +125,7 @@
    }
   },
   {
-   "say": "Mi hipótesis: en internet, los mejores nombres no se los llevó quien más pagó, sino quien llegó *antes*.",
+   "say": "Mi hipótesis: en internet, los mejores nombres no fueron para quien más pagó, sino para quien llegó *antes*.",
    "visual": {
     "type": "hero",
     "icon": "server",
