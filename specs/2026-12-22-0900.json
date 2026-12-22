@@ -20,7 +20,7 @@
    }
   },
   {
-   "say": "Japón, años 90. Denso, un fabricante de piezas de coche, tenía un *problema* en sus almacenes.",
+   "say": "Japón, años 90. Denso, un fabricante de piezas de coche, tenía un *problema*.",
    "visual": {
     "type": "window",
     "title": "Almacén Denso",
@@ -33,7 +33,7 @@
    }
   },
   {
-   "say": "Cada caja llevaba varios códigos de barras, y escanearlos uno a uno hacía *lenta* la fábrica.",
+   "say": "Cada caja llevaba varios códigos de barras, y escanearlos hacía *lenta* la fábrica.",
    "visual": {
     "type": "terminal",
     "title": "lector",
@@ -48,7 +48,7 @@
    }
   },
   {
-   "say": "Un código de barras guarda unos 20 caracteres. El ingeniero Masahiro *Hara* quería muchísimo más.",
+   "say": "Un código de barras guarda unos 20 caracteres. Masahiro *Hara* quería mucho más.",
    "visual": {
     "type": "stat",
     "value": "20",
@@ -61,7 +61,7 @@
    }
   },
   {
-   "say": "La pista se la dio el *Go*, ese juego de piedras blancas y negras sobre una cuadrícula.",
+   "say": "La pista se la dio el *Go*: piedras blancas y negras sobre una cuadrícula.",
    "visual": {
     "type": "grid",
     "n": 16,
@@ -70,7 +70,7 @@
    }
   },
   {
-   "say": "Pero quedaba un problema. El lector tenía que encontrar el código al instante, entre letras y dibujos.",
+   "say": "Pero el lector tenía que encontrar el código al *instante*, entre letras y dibujos.",
    "visual": {
     "type": "hero",
     "icon": "warning",
@@ -78,7 +78,7 @@
    }
   },
   {
-   "say": "La solución fueron los tres *cuadrados* de las esquinas. Y su medida no es casual.",
+   "say": "La solución, los tres *cuadrados* de las esquinas. Y su medida no es casual.",
    "visual": {
     "type": "terminal",
     "title": "patrón de esquina",
@@ -93,7 +93,7 @@
    }
   },
   {
-   "say": "El equipo analizó periódicos y folletos hasta dar con la proporción que *menos* aparece impresa.",
+   "say": "Buscaron en periódicos la proporción que *menos* aparece impresa.",
    "visual": {
     "type": "progress",
     "title": "Analizando periódicos",
@@ -109,7 +109,7 @@
    }
   },
   {
-   "say": "Y un dato para picar a un amigo. Con la corrección máxima, un QR se lee aunque esté dañado hasta un *30%*.",
+   "say": "Y otro dato: con la corrección máxima, un QR se lee aunque esté dañado un *30%*.",
    "visual": {
     "type": "stat",
     "value": "30%",
@@ -117,7 +117,7 @@
    }
   },
   {
-   "say": "Lo más sorprendente vino después. Denso dejó la patente *libre* para que cualquiera pudiera usarla.",
+   "say": "Encima, Denso dejó la patente *libre* para cualquiera.",
    "visual": {
     "type": "hero",
     "icon": "shield",
@@ -125,7 +125,7 @@
    }
   },
   {
-   "say": "Mi hipótesis: el QR triunfó por ser *gratis*, no solo por ser bueno. Regalarlo valió más que cobrarlo.",
+   "say": "Mi hipótesis: el QR triunfó por ser *gratis*, no solo por ser bueno.",
    "visual": {
     "type": "hero",
     "icon": "globe",
@@ -138,7 +138,7 @@
    }
   },
   {
-   "say": "Así que la próxima vez que escanees una carta en un bar, acuérdate: todo salió de un tablero de *Go*.",
+   "say": "Así que cuando escanees una carta, acuérdate: todo salió de un tablero de *Go*.",
    "visual": {
     "type": "hero",
     "icon": "phone",
