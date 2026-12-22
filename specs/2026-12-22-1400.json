@@ -1,0 +1,156 @@
+{
+ "style": "story",
+ "variant": "B",
+ "format": "story",
+ "seed": 9,
+ "accent": "cyan",
+ "counter": {
+  "total": 3,
+  "label": "cambios"
+ },
+ "cover": {
+  "kicker": "CHIPS IA",
+  "title": "EE. UU. *blinda* sus chips: *331 a 0*",
+  "big": "331-0",
+  "image": "microchip circuit board closeup"
+ },
+ "scenes": [
+  {
+   "say": "331 votos a favor y *ninguno* en contra, todo por unos chips.",
+   "visual": {
+    "type": "stat",
+    "value": "331-0",
+    "label": "Cámara de Representantes de EE. UU."
+   }
+  },
+  {
+   "say": "Pasó ayer en el Congreso de Estados *Unidos*, y el Senado ya lo había aprobado por unanimidad.",
+   "visual": {
+    "type": "window",
+    "title": "Congreso de EE. UU.",
+    "rows": [
+     "Senado | Unanimidad (20 dic)",
+     "Cámara | 331 a 0 (21 dic)",
+     "Casa Blanca | Falta la firma"
+    ],
+    "highlight": 1
+   }
+  },
+  {
+   "say": "Son tres leyes para frenar que los chips de IA más avanzados lleguen a *China*. Y el detonante fue un escándalo.",
+   "visual": {
+    "type": "hero",
+    "icon": "chip",
+    "label": "3 leyes"
+   }
+  },
+  {
+   "say": "Una empresa de Singapur compró chips de Nvidia por miles de millones de dólares, y parte habría acabado en China de *contrabando*.",
+   "visual": {
+    "type": "terminal",
+    "title": "envio.log",
+    "lines": [
+     "> pedido: chips de IA",
+     "origen: EE. UU.",
+     "destino: Singapur",
+     "destino real: China?",
+     "estado: en investigación"
+    ]
+   }
+  },
+  {
+   "say": "El jefe de Nvidia tuvo que dar *explicaciones* ante el Congreso. Él asegura que no creía que esos chips se estuvieran desviando.",
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "Audiencias en diciembre"
+   }
+  },
+  {
+   "say": "¿Y qué cambia ahora? Primero, ciertos chips tendrán que poder *rastrearse*, y la empresa deberá avisar si no puede comprobar dónde acaban.",
+   "visual": {
+    "type": "progress",
+    "title": "Localizando chip",
+    "from": 0,
+    "to": 100,
+    "unit": "%",
+    "label": "Rastreo obligatorio"
+   },
+   "step": true
+  },
+  {
+   "say": "Segundo, el Gobierno tendrá que avisar al Congreso al menos *15 días* antes de dar una licencia para vender a China.",
+   "visual": {
+    "type": "stat",
+    "value": "15 días",
+    "label": "de aviso antes de cada licencia"
+   },
+   "card": {
+    "tag": "LICENCIAS",
+    "value": "15 días",
+    "sub": "de aviso al Congreso"
+   },
+   "step": true
+  },
+  {
+   "say": "Y tercero, se prohíbe vender y reparar máquinas de fabricar chips a empresas de esos países, y se pedirá a los *aliados* que hagan lo mismo.",
+   "visual": {
+    "type": "grid",
+    "n": 12,
+    "icon": "globe",
+    "label": "aliados, a sumarse"
+   },
+   "step": true
+  },
+  {
+   "say": "Y eso nos toca de cerca. Según analistas de JPMorgan, la holandesa ASML podría perder un *10%* de sus ingresos.",
+   "visual": {
+    "type": "hero",
+    "icon": "chip",
+    "label": "Hecho en Europa"
+   },
+   "card": {
+    "tag": "ASML (PAÍSES BAJOS)",
+    "value": "-10%",
+    "sub": "de ingresos, según JPMorgan"
+   }
+  },
+  {
+   "say": "China ya ha respondido: acusa a Estados Unidos de usar la seguridad nacional como *arma* comercial. Ahora solo falta la firma de Trump.",
+   "visual": {
+    "type": "hero",
+    "icon": "shield",
+    "label": "Respuesta de Pekín"
+   }
+  },
+  {
+   "say": "Mi hipótesis: Trump acabará *firmando*, porque con un apoyo así, un veto tendría muy poco recorrido.",
+   "visual": {
+    "type": "hero",
+    "icon": "lock",
+    "label": "¿Firma o veto?"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Firmará",
+    "sub": "un veto tendría poco recorrido"
+   }
+  },
+  {
+   "say": "Así que ya lo sabes: 331 votos a favor y *ninguno* en contra, todo por unos chips.",
+   "visual": {
+    "type": "stat",
+    "value": "331-0",
+    "label": "ni un solo voto en contra"
+   }
+  },
+  {
+   "say": "¿Debería Europa sumarse a este *bloqueo*? Te leo en comentarios.",
+   "visual": {
+    "type": "hero",
+    "icon": "globe",
+    "label": "Te leo"
+   }
+  }
+ ]
+}
