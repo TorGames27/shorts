@@ -16,7 +16,7 @@
  },
  "scenes": [
   {
-   "say": "331 votos a favor y *ninguno* en contra, todo por unos chips.",
+   "say": "331 votos a favor y *ninguno* en contra, por unos chips.",
    "visual": {
     "type": "stat",
     "value": "331-0",
@@ -24,7 +24,7 @@
    }
   },
   {
-   "say": "Pasó ayer en el Congreso de Estados *Unidos*, y el Senado ya lo había aprobado por unanimidad.",
+   "say": "Lo aprobó ayer el Congreso de Estados *Unidos*, tras la unanimidad del Senado.",
    "visual": {
     "type": "window",
     "title": "Congreso de EE. UU.",
@@ -37,7 +37,7 @@
    }
   },
   {
-   "say": "Son tres leyes para frenar que los chips de IA más avanzados lleguen a *China*. Y el detonante fue un escándalo.",
+   "say": "Son tres leyes para que los chips de IA más potentes no lleguen a *China*. El detonante, un escándalo.",
    "visual": {
     "type": "hero",
     "icon": "chip",
@@ -45,7 +45,7 @@
    }
   },
   {
-   "say": "Una empresa de Singapur compró chips de Nvidia por miles de millones de dólares, y parte habría acabado en China de *contrabando*.",
+   "say": "Una empresa de Singapur compró chips de Nvidia por miles de millones, y parte habría acabado en China de *contrabando*.",
    "visual": {
     "type": "terminal",
     "title": "envio.log",
@@ -59,15 +59,15 @@
    }
   },
   {
-   "say": "El jefe de Nvidia tuvo que dar *explicaciones* ante el Congreso. Él asegura que no creía que esos chips se estuvieran desviando.",
+   "say": "Nvidia asegura ante el Congreso que no creía que se estuvieran *desviando*.",
    "visual": {
     "type": "hero",
     "icon": "warning",
-    "label": "Audiencias en diciembre"
+    "label": "Nvidia, ante el Congreso"
    }
   },
   {
-   "say": "¿Y qué cambia ahora? Primero, ciertos chips tendrán que poder *rastrearse*, y la empresa deberá avisar si no puede comprobar dónde acaban.",
+   "say": "¿Y qué cambia? Primero, ciertos chips deberán poder *rastrearse*.",
    "visual": {
     "type": "progress",
     "title": "Localizando chip",
@@ -79,21 +79,16 @@
    "step": true
   },
   {
-   "say": "Segundo, el Gobierno tendrá que avisar al Congreso al menos *15 días* antes de dar una licencia para vender a China.",
+   "say": "Segundo, el Congreso tendrá *15 días* de aviso antes de cada licencia para vender a China.",
    "visual": {
     "type": "stat",
     "value": "15 días",
     "label": "de aviso antes de cada licencia"
    },
-   "card": {
-    "tag": "LICENCIAS",
-    "value": "15 días",
-    "sub": "de aviso al Congreso"
-   },
    "step": true
   },
   {
-   "say": "Y tercero, se prohíbe vender y reparar máquinas de fabricar chips a empresas de esos países, y se pedirá a los *aliados* que hagan lo mismo.",
+   "say": "Tercero, se vetan las máquinas de fabricar chips para esos países, y se pedirá lo mismo a los *aliados*.",
    "visual": {
     "type": "grid",
     "n": 12,
@@ -103,7 +98,7 @@
    "step": true
   },
   {
-   "say": "Y eso nos toca de cerca. Según analistas de JPMorgan, la holandesa ASML podría perder un *10%* de sus ingresos.",
+   "say": "Y eso toca a Europa: según JPMorgan, la holandesa ASML podría perder un *10%* de sus ingresos.",
    "visual": {
     "type": "hero",
     "icon": "chip",
@@ -116,7 +111,7 @@
    }
   },
   {
-   "say": "China ya ha respondido: acusa a Estados Unidos de usar la seguridad nacional como *arma* comercial. Ahora solo falta la firma de Trump.",
+   "say": "China acusa a Estados Unidos de usar la seguridad nacional como *arma*. Falta la firma de Trump.",
    "visual": {
     "type": "hero",
     "icon": "shield",
@@ -124,7 +119,7 @@
    }
   },
   {
-   "say": "Mi hipótesis: Trump acabará *firmando*, porque con un apoyo así, un veto tendría muy poco recorrido.",
+   "say": "Mi hipótesis: Trump *firmará*, porque con este apoyo un veto tendría poco recorrido.",
    "visual": {
     "type": "hero",
     "icon": "lock",
@@ -137,7 +132,7 @@
    }
   },
   {
-   "say": "Así que ya lo sabes: 331 votos a favor y *ninguno* en contra, todo por unos chips.",
+   "say": "Así que ya lo sabes: 331 a favor y *ninguno* en contra, por unos chips.",
    "visual": {
     "type": "stat",
     "value": "331-0",
