@@ -1,0 +1,129 @@
+{
+ "style": "story",
+ "variant": "C",
+ "format": "captions",
+ "seed": 7,
+ "accent": "violet",
+ "counter": {
+  "total": 3,
+  "label": "claves"
+ },
+ "cover": {
+  "kicker": "OPERADORAS",
+  "title": "Digi *vende* su fibra y la sigue *usando*",
+  "big": "750M€",
+  "image": "fiber optic cables light"
+ },
+ "scenes": [
+  {
+   "say": "Digi acaba de vender su *fibra*, y la va a seguir usando.",
+   "visual": {
+    "type": "stat",
+    "value": "750 M€",
+    "label": "por 6 millones de accesos de fibra"
+   }
+  },
+  {
+   "say": "La compradora es *Onivia*, una red mayorista neutra. Y hay 3 claves para entenderlo.",
+   "visual": {
+    "type": "hero",
+    "icon": "cable",
+    "label": "Digi → Onivia"
+   }
+  },
+  {
+   "say": "Primera, el tamaño: 6 millones de accesos de fibra hasta el hogar por 750 millones de *euros*.",
+   "visual": {
+    "type": "grid",
+    "n": 16,
+    "icon": "router",
+    "label": "6 millones de accesos"
+   },
+   "card": {
+    "tag": "LA OPERACIÓN",
+    "value": "750 M€",
+    "sub": "6 millones de accesos FTTH"
+   },
+   "step": true
+  },
+  {
+   "say": "Están en 12 provincias, como Madrid, Murcia o toda la Comunidad *Valenciana*. Pero lo curioso no es lo que vende.",
+   "visual": {
+    "type": "window",
+    "title": "Red traspasada",
+    "rows": [
+     "Madrid | incluida",
+     "Murcia | incluida",
+     "C. Valenciana | completa",
+     "Castilla-La Mancha | completa"
+    ],
+    "highlight": 2
+   }
+  },
+  {
+   "say": "Segunda clave: Digi se queda el uso de la red con un contrato mayorista a largo plazo, y la seguirá *manteniendo*.",
+   "visual": {
+    "type": "window",
+    "title": "Quién hace qué",
+    "rows": [
+     "Dueña de la red | Onivia",
+     "Quién la usa | Digi",
+     "Mantenimiento | Digi"
+    ],
+    "highlight": 1
+   },
+   "step": true
+  },
+  {
+   "say": "Tercera, la que te toca: según lo publicado, no hay cortes, ni cambio de router, ni subida de precio por esta *venta*.",
+   "visual": {
+    "type": "hero",
+    "icon": "router",
+    "label": "Tu router, igual"
+   },
+   "card": {
+    "tag": "PARA EL CLIENTE",
+    "value": "Sin cambios",
+    "sub": "ni cortes, ni router, ni precio"
+   },
+   "step": true
+  },
+  {
+   "say": "Y aquí viene el dato grande: Onivia ya cubre *22 millones* de hogares en España, también con fibra que compró a Vodafone.",
+   "visual": {
+    "type": "stat",
+    "value": "22 M",
+    "label": "hogares cubiertos por Onivia"
+   }
+  },
+  {
+   "say": "Mi hipótesis: las operadoras ya no quieren ser dueñas del cable. Prefieren el dinero para *competir* en precio.",
+   "visual": {
+    "type": "hero",
+    "icon": "cable",
+    "label": "Cable fuera, dinero dentro"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Menos cable",
+    "sub": "más dinero para competir en precio"
+   }
+  },
+  {
+   "say": "Así que ya lo sabes: Digi ha vendido su *fibra*, y la va a seguir usando.",
+   "visual": {
+    "type": "stat",
+    "value": "750 M€",
+    "label": "y la red sigue siendo de uso Digi"
+   }
+  },
+  {
+   "say": "¿Te importa de quién es el cable que llega a tu *casa*? Te leo en comentarios.",
+   "visual": {
+    "type": "hero",
+    "icon": "globe",
+    "label": "Te leo"
+   }
+  }
+ ]
+}
