@@ -4,7 +4,10 @@
  "format": "pip",
  "seed": 0,
  "accent": "cyan",
- "counter": {"total": 3, "label": "claves"},
+ "counter": {
+  "total": 3,
+  "label": "claves"
+ },
  "cover": {
   "kicker": "¿SABÍAS QUE...?",
   "title": "*16 horas* para cruzar el *Atlántico*",
@@ -14,53 +17,126 @@
  "scenes": [
   {
    "say": "El primer mensaje por cable entre Europa y América tardó *16 horas*.",
-   "visual": {"type": "stat", "value": "16 h", "label": "para cruzar el Atlántico"}
+   "visual": {
+    "type": "stat",
+    "value": "16 h",
+    "label": "para cruzar el Atlántico"
+   }
   },
   {
    "say": "Fue en 1858. Y hay 3 cosas de ese cable que casi nadie *sabe*.",
-   "visual": {"type": "hero", "icon": "cable", "label": "3.200 km bajo el mar"},
-   "card": {"tag": "AGOSTO 1858", "value": "3.200 km", "sub": "de Irlanda a Terranova"}
+   "visual": {
+    "type": "hero",
+    "icon": "cable",
+    "label": "3.200 km bajo el mar"
+   },
+   "card": {
+    "tag": "AGOSTO 1858",
+    "value": "3.200 km",
+    "sub": "de Irlanda a Terranova"
+   }
   },
   {
    "say": "La primera: el mensaje era de la reina Victoria, y solo tenía *98 palabras*.",
-   "visual": {"type": "window", "title": "Telegrama · 16 ago 1858", "rows": ["De | Reina Victoria", "Para | Presidente Buchanan", "Longitud | 98 palabras", "Tiempo | casi 16 horas"], "highlight": 3},
+   "visual": {
+    "type": "window",
+    "title": "Telegrama · 16 ago 1858",
+    "rows": [
+     "De | Reina Victoria",
+     "Para | Presidente Buchanan",
+     "Longitud | 98 palabras",
+     "Tiempo | casi 16 horas"
+    ],
+    "highlight": 3
+   },
    "step": true
   },
   {
    "say": "Aun así era un salto enorme. En barco, cruzar el océano llevaba unos *10 días*.",
-   "visual": {"type": "stat", "value": "10 días", "label": "en barco de vapor"}
+   "visual": {
+    "type": "stat",
+    "value": "10 días",
+    "label": "en barco de vapor"
+   }
   },
   {
    "say": "La segunda: hicieron falta *3 intentos*. En el primero, el cable se partió en pleno océano.",
-   "visual": {"type": "terminal", "title": "cable_atlantico", "lines": ["> intento 1 (ago 1857)", "ERROR: cable roto", "> intento 2 (jun 1858)", "ERROR: cable perdido", "> intento 3 (jul 1858)", "OK: conectado"]},
+   "visual": {
+    "type": "terminal",
+    "title": "cable_atlantico",
+    "lines": [
+     "> intento 1 (ago 1857)",
+     "ERROR: cable roto",
+     "> intento 2 (jun 1858)",
+     "ERROR: cable perdido",
+     "> intento 3 (jul 1858)",
+     "OK: conectado"
+    ]
+   },
    "step": true
   },
   {
    "say": "Pero lo más raro llegó después de conectarlo.",
-   "visual": {"type": "hero", "icon": "warning", "label": "Y aquí viene el problema"}
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "Y aquí viene el problema"
+   }
   },
   {
    "say": "La tercera: duró solo unas *semanas*. Para reforzar la señal, un ingeniero le metió hasta 2.000 voltios.",
-   "visual": {"type": "progress", "title": "Tensión en el cable", "from": 0, "to": 2000, "unit": " V", "label": "Forzando la señal..."},
+   "visual": {
+    "type": "progress",
+    "title": "Tensión en el cable",
+    "from": 0,
+    "to": 2000,
+    "unit": " V",
+    "label": "Forzando la señal..."
+   },
    "step": true
   },
   {
    "say": "La comisión que investigó el fallo le echó la *culpa* a ese voltaje. Antes de apagarse, había enviado 732 mensajes.",
-   "visual": {"type": "hero", "icon": "cable", "label": "Cable muerto"},
-   "card": {"tag": "EN TOTAL", "value": "732", "sub": "mensajes antes de fallar"}
+   "visual": {
+    "type": "hero",
+    "icon": "cable",
+    "label": "Cable muerto"
+   },
+   "card": {
+    "tag": "EN TOTAL",
+    "value": "732",
+    "sub": "mensajes antes de fallar"
+   }
   },
   {
    "say": "Mi hipótesis: los grandes saltos casi nunca salen a la primera. Lo importante es que alguien se atreva a tender el *primer* cable.",
-   "visual": {"type": "hero", "icon": "globe", "label": "El primer paso"},
-   "card": {"tag": "MI HIPÓTESIS", "value": "Atreverse", "sub": "opinión de Pablo"}
+   "visual": {
+    "type": "hero",
+    "icon": "globe",
+    "label": "El primer paso"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Atreverse",
+    "sub": "opinión de Pablo"
+   }
   },
   {
    "say": "Así que cuando tu mensaje cruce el océano en un instante, acuérdate: el primero tardó *16 horas*.",
-   "visual": {"type": "stat", "value": "16 h", "label": "el primer mensaje, en 1858"}
+   "visual": {
+    "type": "stat",
+    "value": "16 h",
+    "label": "el primer mensaje, en 1858"
+   }
   },
   {
    "say": "¿Tú habrías esperado 16 horas por un mensaje? Te leo en comentarios.",
-   "visual": {"type": "hero", "icon": "mail", "label": "Te leo en comentarios"}
+   "visual": {
+    "type": "hero",
+    "icon": "mail",
+    "label": "Te leo en comentarios"
+   }
   }
- ]
+ ],
+ "voice": "es-ES-AlvaroNeural"
 }
