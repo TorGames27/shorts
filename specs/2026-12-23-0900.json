@@ -1,0 +1,116 @@
+{
+ "style": "story",
+ "variant": "C",
+ "format": "story",
+ "seed": 11,
+ "accent": "red",
+ "counter": {
+  "total": 3
+ },
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "El primer *móvil* llamó al *rival*",
+  "big": "1973",
+  "image": "vintage brick cell phone"
+ },
+ "scenes": [
+  {
+   "say": "La primera llamada con un *móvil* fue para picar a la competencia.",
+   "visual": {
+    "type": "stat",
+    "value": "1973",
+    "label": "3 de abril, Nueva York"
+   }
+  },
+  {
+   "say": "La hizo Martin Cooper, de Motorola, en plena calle, en la Sexta *Avenida*.",
+   "visual": {
+    "type": "hero",
+    "icon": "phone",
+    "label": "Motorola, 1973"
+   }
+  },
+  {
+   "say": "Pero lo mejor viene ahora. Tres cosas que casi nadie sabe de esa *llamada*.",
+   "visual": {
+    "type": "hero",
+    "icon": "antenna",
+    "label": "3 datos"
+   }
+  },
+  {
+   "say": "Uno. Llamó a Joel Engel, su gran *rival* en Bell Labs, para decirle que le había ganado.",
+   "visual": {
+    "type": "window",
+    "title": "Llamada saliente",
+    "rows": [
+     "Joel Engel | Bell Labs, el rival",
+     "Desde | un móvil, en plena calle"
+    ],
+    "highlight": 0
+   },
+   "card": {
+    "tag": "A QUIÉN",
+    "value": "Al rival",
+    "sub": "desde la acera"
+   },
+   "step": true
+  },
+  {
+   "say": "Dos. La batería daba para 35 minutos de charla y tardaba 10 horas en *cargar*.",
+   "visual": {
+    "type": "progress",
+    "title": "Batería",
+    "from": 0,
+    "to": 100,
+    "unit": "%",
+    "label": "10 horas cargando..."
+   },
+   "card": {
+    "tag": "AUTONOMÍA",
+    "value": "35 min",
+    "sub": "de conversación"
+   },
+   "step": true
+  },
+  {
+   "say": "Tres. Cuando por fin salió a la venta, en 1983, costaba unos 4.000 *dólares*.",
+   "visual": {
+    "type": "stat",
+    "value": "4.000 $",
+    "label": "precio en 1983"
+   },
+   "step": true
+  },
+  {
+   "say": "Mi hipótesis: la *batería* sigue siendo el límite. Hemos pasado de minutos a un día, pero no a una semana.",
+   "visual": {
+    "type": "grid",
+    "n": 9,
+    "icon": "phone",
+    "label": "50 años de móviles"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Batería",
+    "sub": "el freno de siempre"
+   }
+  },
+  {
+   "say": "Así que recuerda: el móvil nació para picar a la *competencia*.",
+   "visual": {
+    "type": "hero",
+    "icon": "phone",
+    "label": "Sexta Avenida, 1973"
+   }
+  },
+  {
+   "say": "¿Tú habrías llamado también a tu rival? Te leo en *comentarios*.",
+   "visual": {
+    "type": "hero",
+    "icon": "mail",
+    "label": "Te leo"
+   }
+  }
+ ]
+}
