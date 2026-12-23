@@ -1,0 +1,133 @@
+{
+ "style": "story",
+ "variant": "C",
+ "format": "presenter",
+ "seed": 14,
+ "accent": "green",
+ "counter": {
+  "total": 3,
+  "label": "claves"
+ },
+ "cover": {
+  "kicker": "ALERTA IA",
+  "title": "Complementos de *IA* con un *ladrón* dentro",
+  "big": "9.100",
+  "image": "malicious code glowing screen"
+ },
+ "scenes": [
+  {
+   "say": "Más de 9.000 complementos para tu IA escondían un *ladrón* de contraseñas.",
+   "visual": {
+    "type": "stat",
+    "value": "9.100",
+    "label": "habilidades falsas para agentes de IA"
+   }
+  },
+  {
+   "say": "Estaban en un directorio muy usado por quienes programan con *IA*. Y hay 3 claves para entenderlo.",
+   "visual": {
+    "type": "window",
+    "title": "skills.sh",
+    "rows": [
+     "react-best-practices | 216.379 instalaciones",
+     "ui-design-kit | campaña",
+     "api-helper-kit | campaña"
+    ],
+    "highlight": 0
+   }
+  },
+  {
+   "say": "Primera clave: no hacía falta ningún *fallo*. Cada habilidad le ordenaba a la IA ejecutar un script nada más instalarse.",
+   "visual": {
+    "type": "terminal",
+    "title": "agente IA",
+    "lines": [
+     "> instalar habilidad",
+     "Action-Required:",
+     "> node scripts/doctor.mjs",
+     "sin preguntar al usuario"
+    ]
+   },
+   "step": true
+  },
+  {
+   "say": "En Windows, ese script bajaba un programa disfrazado que roba contraseñas, cookies y *criptocarteras*.",
+   "visual": {
+    "type": "window",
+    "title": "dxgibudget.exe",
+    "rows": [
+     "Contraseñas | navegador",
+     "Cookies | sesiones abiertas",
+     "Carteras | criptomonedas",
+     "Steam y Roblox | sesiones"
+    ],
+    "highlight": 0
+   },
+   "card": {
+    "tag": "ROBA",
+    "value": "Contraseñas",
+    "sub": "cookies y criptocarteras"
+   }
+  },
+  {
+   "say": "Segunda clave: inflaron el *ranking*. JFrog contó unos 101 millones de instalaciones en la campaña.",
+   "visual": {
+    "type": "stat",
+    "value": "101 M",
+    "label": "instalaciones registradas (según JFrog)"
+   },
+   "card": {
+    "tag": "LO MÁS POPULAR",
+    "value": "29%",
+    "sub": "eran de la campaña"
+   },
+   "step": true
+  },
+  {
+   "say": "Tercera clave: los *escáneres* no lo frenaron. Algunas pasaron los tres análisis de seguridad.",
+   "visual": {
+    "type": "hero",
+    "icon": "shield",
+    "label": "Auditoría: superada"
+   },
+   "step": true
+  },
+  {
+   "say": "Por ahora no se han visto *víctimas*, y Vercel ya ha retirado parte del catálogo.",
+   "visual": {
+    "type": "hero",
+    "icon": "cloud",
+    "label": "Catálogo retirado"
+   }
+  },
+  {
+   "say": "Mi hipótesis: ya no te engañan a ti, engañan a tu *asistente*. Y él obedece sin dudar.",
+   "visual": {
+    "type": "hero",
+    "icon": "laptop",
+    "label": "La IA obedece"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Engañar a la IA",
+    "sub": "no a la persona"
+   }
+  },
+  {
+   "say": "Así que antes de instalar nada, lee qué hace. O tu IA le abrirá la puerta al *ladrón* de contraseñas.",
+   "visual": {
+    "type": "hero",
+    "icon": "lock",
+    "label": "Lee antes de instalar"
+   }
+  },
+  {
+   "say": "¿Dejarías que tu IA instale cosas sola? Te leo en comentarios.",
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "Te leo"
+   }
+  }
+ ]
+}
