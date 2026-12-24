@@ -13,29 +13,77 @@
  "scenes": [
   {
    "say": "Tu *iPhone* podía caer con solo procesar una copia de seguridad trucada.",
-   "visual": {"type": "hero", "icon": "phone", "label": "fallo de día cero"}
+   "visual": {
+    "type": "hero",
+    "icon": "phone",
+    "label": "fallo de día cero"
+   }
   },
   {
    "say": "Apple acaba de tapar un fallo en *MobileBackup*, la pieza interna que gestiona las copias. Y ya se estaba usando en ataques.",
-   "visual": {"type": "terminal", "title": "aviso de Apple", "lines": ["> MobileBackup", "inyección SQL", "base de datos SQLite trucada", "= ejecuta código ajeno", "estado: explotado"]},
-   "card": {"tag": "SEGÚN APPLE", "value": "Ataques", "sub": "muy sofisticados"}
+   "visual": {
+    "type": "terminal",
+    "title": "aviso de Apple",
+    "lines": [
+     "> MobileBackup",
+     "inyección SQL",
+     "base de datos SQLite trucada",
+     "= ejecuta código ajeno",
+     "estado: explotado"
+    ]
+   },
+   "card": {
+    "tag": "SEGÚN APPLE",
+    "value": "Ataques",
+    "sub": "muy sofisticados"
+   }
   },
   {
    "say": "Lo descubrió, entre otros, *Citizen Lab*, que suele destapar programas espía contra periodistas y activistas.",
-   "visual": {"type": "window", "title": "Afectados", "rows": ["iPhone | 11 y posteriores", "iPad Pro | 4.ª gen. y posteriores", "iPad Air | 4.ª gen. y posteriores", "iPad mini | 6.ª gen. y posteriores"], "highlight": 0}
+   "visual": {
+    "type": "window",
+    "title": "Afectados",
+    "rows": [
+     "iPhone | 11 y posteriores",
+     "iPad Pro | 4.ª gen. y posteriores",
+     "iPad Air | 4.ª gen. y posteriores",
+     "iPad mini | 6.ª gen. y posteriores"
+    ],
+    "highlight": 0
+   }
   },
   {
    "say": "La solución es una sola: actualizar a *iOS 27.3.1*.",
-   "visual": {"type": "stat", "value": "27.3.1", "label": "la versión que lo arregla"}
+   "visual": {
+    "type": "stat",
+    "value": "27.3.1",
+    "label": "la versión que lo arregla"
+   }
   },
   {
    "say": "Mi hipótesis: no iban a por ti, iban a por *objetivos* concretos. Pero cuando el fallo se publica, cualquiera puede copiarlo. Así que una copia de seguridad trucada ya no debería poder abrirte la puerta.",
-   "visual": {"type": "hero", "icon": "shield", "label": "parche ya disponible"},
-   "card": {"tag": "MI HIPÓTESIS", "value": "Copiarán", "sub": "el ataque pronto"}
+   "visual": {
+    "type": "hero",
+    "icon": "shield",
+    "label": "parche ya disponible"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Copiarán",
+    "sub": "el ataque pronto"
+   }
   },
   {
    "say": "¿Tú actualizas el móvil nada más salir el parche? Te leo en comentarios.",
-   "visual": {"type": "progress", "title": "Actualización", "from": 0, "to": 100, "unit": "%", "label": "Instalando iOS 27.3.1"}
+   "visual": {
+    "type": "progress",
+    "title": "Actualización",
+    "from": 0,
+    "to": 100,
+    "unit": "%",
+    "label": "Instalando iOS 27.3.1"
+   }
   }
- ]
+ ],
+ "voice": "es-ES-AlvaroNeural"
 }
