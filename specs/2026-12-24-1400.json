@@ -1,0 +1,42 @@
+{
+ "style": "story",
+ "variant": "A",
+ "format": "pip",
+ "seed": 12,
+ "accent": "red",
+ "cover": {
+  "kicker": "CIBERATAQUE",
+  "title": "Endesa sufre su *segundo* robo de *datos*",
+  "big": "2",
+  "image": "broken digital padlock"
+ },
+ "scenes": [
+  {
+   "say": "Endesa cierra el año con su *segundo* robo de datos de 2026.",
+   "visual": {"type": "stat", "value": "2", "label": "robos de datos en un año"}
+  },
+  {
+   "say": "El 9 de diciembre detectó un acceso a un proveedor que gestiona sus contratos por correo y SMS. Han salido nombre, teléfono, correo y *DNI*.",
+   "visual": {"type": "window", "title": "Datos expuestos", "rows": ["Nombre | y apellidos", "Teléfono | móvil", "Correo | electrónico", "DNI | documento de identidad"], "highlight": 3},
+   "card": {"tag": "DETECTADO", "value": "9 dic", "sub": "en un proveedor"}
+  },
+  {
+   "say": "Y tardó más de *dos semanas* en avisar a los clientes. Según la propia Endesa, los datos bancarios están a salvo.",
+   "visual": {"type": "hero", "icon": "mail", "label": "Aviso: +2 semanas"},
+   "card": {"tag": "SEGÚN ENDESA", "value": "Sin IBAN", "sub": "no hay datos bancarios"}
+  },
+  {
+   "say": "Lo peligroso viene ahora. Con tu nombre y tu DNI, una estafa por teléfono suena muy *creíble*. Si te llaman de Endesa pidiendo un código, cuelga.",
+   "visual": {"type": "hero", "icon": "phone", "label": "Llamada falsa"}
+  },
+  {
+   "say": "Mi hipótesis: el punto débil ya no es la empresa, sino sus *proveedores*. Por eso Endesa ya suma su segundo robo de datos del año.",
+   "visual": {"type": "grid", "n": 12, "icon": "server", "label": "proveedores externos"},
+   "card": {"tag": "MI HIPÓTESIS", "value": "Proveedores", "sub": "el eslabón más débil"}
+  },
+  {
+   "say": "¿Seguirías con una compañía con dos *fugas* en un año? Te leo en comentarios.",
+   "visual": {"type": "hero", "icon": "lock", "label": "2 fugas en 2026"}
+  }
+ ]
+}
