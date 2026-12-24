@@ -16,7 +16,7 @@
    "visual": {
     "type": "hero",
     "icon": "phone",
-    "label": "fallo de día cero"
+    "label": "día cero"
    }
   },
   {
@@ -57,7 +57,7 @@
    "visual": {
     "type": "hero",
     "icon": "lock",
-    "label": "iOS 27.3.1 lo arregla"
+    "label": "iOS 27.3.1"
    }
   },
   {
@@ -65,7 +65,7 @@
    "visual": {
     "type": "hero",
     "icon": "shield",
-    "label": "parche ya disponible"
+    "label": "parche listo"
    },
    "card": {
     "tag": "MI HIPÓTESIS",
