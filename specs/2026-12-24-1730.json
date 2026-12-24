@@ -20,7 +20,7 @@
    }
   },
   {
-   "say": "Se llamaba Mars Climate Orbiter. El 23 de septiembre de 1999 iba a entrar en órbita, y se quedó en *silencio*.",
+   "say": "En 1999, la Mars Climate Orbiter iba a entrar en órbita y se quedó en *silencio*.",
    "visual": {
     "type": "hero",
     "icon": "satellite",
@@ -33,7 +33,7 @@
    }
   },
   {
-   "say": "Tenía que pasar a unos 226 kilómetros de Marte. Bajó hasta unos *57*, y la atmósfera acabó con ella.",
+   "say": "Bajó a unos *57* kilómetros de Marte, no a 226. Y se destrozó.",
    "visual": {
     "type": "progress",
     "title": "Altura sobre Marte",
@@ -49,7 +49,7 @@
    }
   },
   {
-   "say": "El fallo estaba en el software. Lockheed Martin, que construyó la nave, daba la fuerza de los motores en *libras*. Y la NASA la leía en newtons, que son 4,45 veces más.",
+   "say": "Lockheed Martin daba la fuerza de los motores en *libras*. La NASA la leía en newtons.",
    "visual": {
     "type": "window",
     "title": "Datos de los propulsores",
@@ -62,7 +62,7 @@
    }
   },
   {
-   "say": "Mi hipótesis: el error no fue la cuenta, fue que *nadie* la revisó. Lo reconoció la propia NASA. Y hoy, entre sistemas que se hablan, pasa igual. Todo por un simple cambio de unidades.",
+   "say": "Mi hipótesis: el error no fue la cuenta, fue que *nadie* la revisó. Todo por un simple cambio de unidades.",
    "visual": {
     "type": "hero",
     "icon": "warning",
