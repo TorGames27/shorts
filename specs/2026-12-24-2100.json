@@ -55,9 +55,9 @@
   {
    "say": "La solución es una sola: actualizar a *iOS 27.3.1*.",
    "visual": {
-    "type": "stat",
-    "value": "27.3.1",
-    "label": "la versión que lo arregla"
+    "type": "hero",
+    "icon": "lock",
+    "label": "iOS 27.3.1 lo arregla"
    }
   },
   {
