@@ -1,0 +1,86 @@
+{
+ "style": "story",
+ "variant": "A",
+ "format": "captions",
+ "seed": 15,
+ "accent": "green",
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "*125 millones* perdidos por no *convertir*",
+  "big": "125 M$",
+  "image": "red planet orbit"
+ },
+ "scenes": [
+  {
+   "say": "La NASA perdió una nave en Marte por un *cambio de unidades*.",
+   "visual": {
+    "type": "stat",
+    "value": "125 M$",
+    "label": "perdidos por unas unidades"
+   }
+  },
+  {
+   "say": "Se llamaba Mars Climate Orbiter. El 23 de septiembre de 1999 iba a entrar en órbita, y se quedó en *silencio*.",
+   "visual": {
+    "type": "hero",
+    "icon": "satellite",
+    "label": "Señal perdida"
+   },
+   "card": {
+    "tag": "23 SEP 1999",
+    "value": "125 M$",
+    "sub": "lo que costó la nave"
+   }
+  },
+  {
+   "say": "Tenía que pasar a unos 226 kilómetros de Marte. Bajó hasta unos *57*, y la atmósfera acabó con ella.",
+   "visual": {
+    "type": "progress",
+    "title": "Altura sobre Marte",
+    "from": 226,
+    "to": 57,
+    "unit": " km",
+    "label": "Descendiendo..."
+   },
+   "card": {
+    "tag": "ALTURA",
+    "value": "57 km",
+    "sub": "en vez de 226 km"
+   }
+  },
+  {
+   "say": "El fallo estaba en el software. Lockheed Martin, que construyó la nave, daba la fuerza de los motores en *libras*. Y la NASA la leía en newtons, que son 4,45 veces más.",
+   "visual": {
+    "type": "window",
+    "title": "Datos de los propulsores",
+    "rows": [
+     "Lockheed Martin | libras-fuerza",
+     "NASA (navegación) | newtons",
+     "Diferencia | x 4,45"
+    ],
+    "highlight": 2
+   }
+  },
+  {
+   "say": "Mi hipótesis: el error no fue la cuenta, fue que *nadie* la revisó. Lo reconoció la propia NASA. Y hoy, entre sistemas que se hablan, pasa igual. Todo por un simple cambio de unidades.",
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "Nadie lo revisó"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Revisar",
+    "sub": "las unidades entre sistemas"
+   }
+  },
+  {
+   "say": "¿A ti te ha pasado algo así en el *trabajo*? Te leo en comentarios.",
+   "visual": {
+    "type": "hero",
+    "icon": "globe",
+    "label": "Te leo"
+   }
+  }
+ ]
+}
