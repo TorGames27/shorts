@@ -20,7 +20,7 @@
    }
   },
   {
-   "say": "Lo programó David Bradley en 1981, para el primer PC de IBM. Era un *atajo* para reiniciar sin apagar, solo para los programadores.",
+   "say": "Lo programó David Bradley en 1981, para el primer PC de IBM. Un *atajo* para reiniciar, solo para programadores.",
    "visual": {
     "type": "hero",
     "icon": "laptop",
@@ -29,11 +29,11 @@
    "card": {
     "tag": "IBM, 1981",
     "value": "5 min",
-    "sub": "de trabajo, según su creador"
+    "sub": "según su creador"
    }
   },
   {
-   "say": "Pero la primera versión tenía un problema: se pulsaba sin querer. Así que eligieron tres teclas imposibles de pulsar con *una mano*.",
+   "say": "La primera versión se pulsaba sin querer. Así que eligieron tres teclas imposibles con *una mano*.",
    "visual": {
     "type": "window",
     "title": "Reinicio rápido",
@@ -45,7 +45,7 @@
    }
   },
   {
-   "say": "Iba a ser algo interno, pero acabó en todos los ordenadores. Y en 2013 Bill Gates admitió que fue un *error*: él quería un solo botón.",
+   "say": "Era algo interno, pero llegó a todos los PC. Y en 2013, Bill Gates admitió que fue un *error*.",
    "visual": {
     "type": "hero",
     "icon": "warning",
@@ -54,11 +54,11 @@
    "card": {
     "tag": "BILL GATES, 2013",
     "value": "Un error",
-    "sub": "habría preferido un solo botón"
+    "sub": "quería un solo botón"
    }
   },
   {
-   "say": "Mi hipótesis: en informática, no hay nada más *permanente* que un apaño temporal. Este lleva 45 años con nosotros. Y todo salió de cinco minutos de trabajo.",
+   "say": "Mi hipótesis: no hay nada más *permanente* que un apaño temporal. 45 años después, seguimos usando aquellos cinco minutos.",
    "visual": {
     "type": "stat",
     "value": "45 años",
@@ -67,7 +67,7 @@
    "card": {
     "tag": "MI HIPÓTESIS",
     "value": "+45 años",
-    "sub": "dura un apaño temporal"
+    "sub": "de un apaño temporal"
    }
   },
   {
