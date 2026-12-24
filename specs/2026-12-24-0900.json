@@ -1,0 +1,82 @@
+{
+ "style": "story",
+ "variant": "A",
+ "format": "presenter",
+ "seed": 5,
+ "accent": "orange",
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "*Control+Alt+Supr* fue un apaño de *5 minutos*",
+  "big": "5 min",
+  "image": "vintage computer keyboard"
+ },
+ "scenes": [
+  {
+   "say": "Control, Alt, Suprimir fue un apaño de *cinco minutos*.",
+   "visual": {
+    "type": "stat",
+    "value": "5 min",
+    "label": "Control + Alt + Suprimir"
+   }
+  },
+  {
+   "say": "Lo programó David Bradley en 1981, para el primer PC de IBM. Era un *atajo* para reiniciar sin apagar, solo para los programadores.",
+   "visual": {
+    "type": "hero",
+    "icon": "laptop",
+    "label": "IBM PC · 1981"
+   },
+   "card": {
+    "tag": "IBM, 1981",
+    "value": "5 min",
+    "sub": "de trabajo, según su creador"
+   }
+  },
+  {
+   "say": "Pero la primera versión tenía un problema: se pulsaba sin querer. Así que eligieron tres teclas imposibles de pulsar con *una mano*.",
+   "visual": {
+    "type": "window",
+    "title": "Reinicio rápido",
+    "rows": [
+     "Ctrl + Alt + Esc | Se pulsaba sin querer",
+     "Ctrl + Alt + Supr | Imposible con una mano"
+    ],
+    "highlight": 1
+   }
+  },
+  {
+   "say": "Iba a ser algo interno, pero acabó en todos los ordenadores. Y en 2013 Bill Gates admitió que fue un *error*: él quería un solo botón.",
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "\"Fue un error\""
+   },
+   "card": {
+    "tag": "BILL GATES, 2013",
+    "value": "Un error",
+    "sub": "habría preferido un solo botón"
+   }
+  },
+  {
+   "say": "Mi hipótesis: en informática, no hay nada más *permanente* que un apaño temporal. Este lleva 45 años con nosotros. Y todo salió de cinco minutos de trabajo.",
+   "visual": {
+    "type": "stat",
+    "value": "45 años",
+    "label": "y seguimos pulsándolo"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "+45 años",
+    "sub": "dura un apaño temporal"
+   }
+  },
+  {
+   "say": "¿Tú sigues pulsando Control, Alt, Suprimir cuando algo se *cuelga*? Te leo en comentarios.",
+   "visual": {
+    "type": "hero",
+    "icon": "laptop",
+    "label": "Ctrl + Alt + Supr"
+   }
+  }
+ ]
+}
