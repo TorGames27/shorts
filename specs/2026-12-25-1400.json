@@ -20,7 +20,7 @@
    }
   },
   {
-   "say": "Es una ley de Estados Unidos para frenar la venta de *chips* de IA a China.",
+   "say": "Es una ley de Estados Unidos para frenar los *chips* de IA que van a China.",
    "visual": {
     "type": "hero",
     "icon": "chip",
@@ -28,7 +28,7 @@
    }
   },
   {
-   "say": "Divide los chips en dos grupos. Los más potentes, como los Blackwell de Nvidia, quedarían *vetados* para empresas en China.",
+   "say": "Los más potentes, como los Blackwell de Nvidia, quedarían *vetados* para empresas en China.",
    "visual": {
     "type": "window",
     "title": "Dos grupos de chips",
@@ -40,7 +40,7 @@
    }
   },
   {
-   "say": "Los algo más antiguos, como el H200, sí se podrían vender, pero avisando antes al Congreso con *15 días*.",
+   "say": "Los más antiguos, como el H200, se podrían vender avisando al Congreso con *15 días*.",
    "visual": {
     "type": "window",
     "title": "Dos grupos de chips",
@@ -57,7 +57,7 @@
    }
   },
   {
-   "say": "Pero lo más curioso no es eso. La ley también va contra un atajo: empresas chinas que *alquilan* chips americanos en la nube.",
+   "say": "Y también cierra un atajo: empresas chinas que *alquilan* esos chips en la nube.",
    "visual": {
     "type": "hero",
     "icon": "cloud",
@@ -65,7 +65,7 @@
    }
   },
   {
-   "say": "Y obliga a seguir la pista de cada chip avanzado de centro de datos que salga del país, para frenar el *contrabando*.",
+   "say": "Además, obliga a rastrear cada chip avanzado que salga del país, contra el *contrabando*.",
    "visual": {
     "type": "terminal",
     "title": "rastreo",
@@ -78,7 +78,7 @@
    }
   },
   {
-   "say": "Y aquí viene el problema. El Senado la aprobó sin objeciones y la Cámara, por 331 a 0. Pero falta la *firma* de Trump.",
+   "say": "Y aquí viene el problema. Falta la *firma* de Trump.",
    "visual": {
     "type": "progress",
     "title": "Tramitación de la ley",
@@ -89,7 +89,7 @@
    }
   },
   {
-   "say": "Tiene hasta el *1 de enero* para decidir. Y cuando le preguntaron si la firmaría, respondió: ya veremos.",
+   "say": "Tiene hasta el *1 de enero*, y cuando le preguntaron, respondió: ya veremos.",
    "visual": {
     "type": "stat",
     "value": "1 ENE",
@@ -102,7 +102,7 @@
    }
   },
   {
-   "say": "Su reparo, según la prensa americana: que podría hundir las acciones de las empresas de chips. Y China ya estudia responder limitando las *tierras raras*.",
+   "say": "Según la prensa, teme que hunda las acciones de los chips. Y China ya estudia limitar las *tierras raras*.",
    "visual": {
     "type": "hero",
     "icon": "warning",
@@ -110,7 +110,7 @@
    }
   },
   {
-   "say": "Todo esto importa porque quien tiene los chips más potentes es quien entrena la *IA* más potente.",
+   "say": "Importa porque quien tiene los mejores chips entrena la *IA* más potente.",
    "visual": {
     "type": "grid",
     "n": 16,
@@ -119,7 +119,7 @@
    }
   },
   {
-   "say": "Mi hipótesis: firme o no, los chips de IA ya se tratan como el *petróleo*. Esos 331 votos y ninguno en contra lo dejan claro, aunque la ley acabe sin salir.",
+   "say": "Mi hipótesis: firme o no, los chips de IA ya se tratan como el *petróleo*. Por eso hubo 331 votos y ninguno en contra.",
    "visual": {
     "type": "hero",
     "icon": "globe",
