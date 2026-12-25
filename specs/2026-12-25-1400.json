@@ -1,0 +1,66 @@
+{
+ "style": "story",
+ "variant": "B",
+ "format": "captions",
+ "seed": 3,
+ "accent": "orange",
+ "cover": {
+  "kicker": "CHIPS DE IA",
+  "title": "Una ley *unánime* que puede quedarse en *nada*",
+  "big": "331-0",
+  "image": "glowing microchip circuit board"
+ },
+ "scenes": [
+  {
+   "say": "331 votos a favor y *ninguno* en contra. Y aun así, esta ley puede no salir.",
+   "visual": {"type": "stat", "value": "331-0", "label": "votos en la Cámara de Representantes"}
+  },
+  {
+   "say": "Es una ley de Estados Unidos para frenar la venta de *chips* de IA a China.",
+   "visual": {"type": "hero", "icon": "chip", "label": "Export Controls Modernization Act"}
+  },
+  {
+   "say": "Divide los chips en dos grupos. Los más potentes, como los Blackwell de Nvidia, quedarían *vetados* para empresas en China.",
+   "visual": {"type": "window", "title": "Dos grupos de chips", "rows": ["Restringidos | Nvidia Blackwell: sin licencias", "Cubiertos | Nvidia H200: con aviso previo"], "highlight": 0}
+  },
+  {
+   "say": "Los algo más antiguos, como el H200, sí se podrían vender, pero avisando antes al Congreso con *15 días*.",
+   "visual": {"type": "window", "title": "Dos grupos de chips", "rows": ["Restringidos | Nvidia Blackwell: sin licencias", "Cubiertos | Nvidia H200: con aviso previo"], "highlight": 1},
+   "card": {"tag": "AVISO PREVIO", "value": "15 días", "sub": "para vender chips H200"}
+  },
+  {
+   "say": "Pero lo más curioso no es eso. La ley también va contra un atajo: empresas chinas que *alquilan* chips americanos en la nube.",
+   "visual": {"type": "hero", "icon": "cloud", "label": "Chips de alquiler"}
+  },
+  {
+   "say": "Y obliga a seguir la pista de cada chip avanzado de centro de datos que salga del país, para frenar el *contrabando*.",
+   "visual": {"type": "terminal", "title": "rastreo", "lines": ["> track --chip blackwell", "origen: EE. UU.", "destino: ???", "estado: REVISAR"]}
+  },
+  {
+   "say": "Y aquí viene el problema. El Senado la aprobó sin objeciones y la Cámara, por 331 a 0. Pero falta la *firma* de Trump.",
+   "visual": {"type": "progress", "title": "Tramitación de la ley", "from": 0, "to": 66, "unit": "%", "label": "Falta la firma"}
+  },
+  {
+   "say": "Tiene hasta el *1 de enero* para decidir. Y cuando le preguntaron si la firmaría, respondió: ya veremos.",
+   "visual": {"type": "stat", "value": "1 ENE", "label": "fecha límite para firmar o vetar"},
+   "card": {"tag": "PLAZO", "value": "1 enero", "sub": "para firmar o vetar"}
+  },
+  {
+   "say": "Su reparo, según la prensa americana: que podría hundir las acciones de las empresas de chips. Y China ya estudia responder limitando las *tierras raras*.",
+   "visual": {"type": "hero", "icon": "warning", "label": "Tierras raras"}
+  },
+  {
+   "say": "Todo esto importa porque quien tiene los chips más potentes es quien entrena la *IA* más potente.",
+   "visual": {"type": "grid", "n": 16, "icon": "chip", "label": "Centros de datos de IA"}
+  },
+  {
+   "say": "Mi hipótesis: firme o no, los chips de IA ya se tratan como el *petróleo*. Esos 331 votos y ninguno en contra lo dejan claro, aunque la ley acabe sin salir.",
+   "visual": {"type": "hero", "icon": "globe", "label": "Chips = recurso estratégico"},
+   "card": {"tag": "MI HIPÓTESIS", "value": "Chips = petróleo", "sub": "la lectura de Pablo"}
+  },
+  {
+   "say": "¿Tú crees que esta ley llegará a aprobarse? Te leo en comentarios.",
+   "visual": {"type": "hero", "icon": "chip", "label": "Te leo en comentarios"}
+  }
+ ]
+}
