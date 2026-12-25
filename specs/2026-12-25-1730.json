@@ -20,7 +20,7 @@
    }
   },
   {
-   "say": "Mayo de 2003. Elecciones federales en Schaerbeek, un municipio de Bruselas que votaba con urnas *electrónicas*.",
+   "say": "Mayo de 2003. Schaerbeek, en Bruselas, vota con urnas *electrónicas*.",
    "visual": {
     "type": "hero",
     "icon": "globe",
@@ -28,7 +28,7 @@
    }
   },
   {
-   "say": "Al sumar los votos, un partido pequeño llamado MARIA recibió *4.096* votos de preferencia de más.",
+   "say": "Un partido pequeño, MARIA, recibe *4.096* votos de preferencia de más.",
    "visual": {
     "type": "window",
     "title": "Recuento",
@@ -46,7 +46,7 @@
    }
   },
   {
-   "say": "Y aquí está lo raro. Tenía más votos de preferencia que votos su propia lista, algo *imposible* en ese sistema.",
+   "say": "Tenía más votos de preferencia que su propia lista. Algo *imposible*.",
    "visual": {
     "type": "terminal",
     "title": "recuento",
@@ -59,15 +59,7 @@
    }
   },
   {
-   "say": "Por eso se detectó. Pero quedaba lo más difícil: entender de dónde salían esos votos.",
-   "visual": {
-    "type": "hero",
-    "icon": "warning",
-    "label": "¿de dónde?"
-   }
-  },
-  {
-   "say": "La pista estaba en la propia cifra. 4.096 es exactamente 2 elevado a *12*.",
+   "say": "La pista estaba en la cifra: 4.096 es 2 elevado a *12*.",
    "visual": {
     "type": "stat",
     "value": "2^12",
@@ -75,7 +67,7 @@
    }
   },
   {
-   "say": "En binario eso es un solo *bit*, el número 13, que pasó de 0 a 1 en la memoria del ordenador.",
+   "say": "En binario, eso es un solo *bit* que pasó de 0 a 1 en la memoria.",
    "visual": {
     "type": "terminal",
     "title": "memoria",
@@ -93,7 +85,7 @@
    }
   },
   {
-   "say": "Nadie tocó nada. Y el sospechoso principal vino de mucho más lejos: los *rayos cósmicos*.",
+   "say": "Nadie tocó nada. El sospechoso vino de muy lejos: los *rayos cósmicos*.",
    "visual": {
     "type": "hero",
     "icon": "satellite",
@@ -101,7 +93,7 @@
    }
   },
   {
-   "say": "Al chocar con la atmósfera sueltan partículas que atraviesan los chips. Si una golpea una celda de memoria, puede darle la vuelta a un *bit*.",
+   "say": "Sus partículas atraviesan los chips y pueden darle la vuelta a un *bit*.",
    "visual": {
     "type": "hero",
     "icon": "chip",
@@ -109,7 +101,7 @@
    }
   },
   {
-   "say": "Por eso servidores, aviones y satélites usan memoria *ECC*, que detecta y corrige un bit cambiado. Aquellas urnas no la tenían.",
+   "say": "Por eso servidores y satélites usan memoria *ECC*, que corrige ese fallo. Aquellas urnas no la tenían.",
    "visual": {
     "type": "window",
     "title": "Protección contra bits sueltos",
@@ -122,7 +114,7 @@
    }
   },
   {
-   "say": "Mi hipótesis: cuanto más dependemos de máquinas, más importa poder *comprobarlas* con algo tan simple como el papel.",
+   "say": "Mi hipótesis: cuanto más votamos con máquinas, más importa poder *comprobarlas* en papel.",
    "visual": {
     "type": "hero",
     "icon": "shield",
@@ -135,7 +127,7 @@
    }
   },
   {
-   "say": "Así que acuérdate: hubo unas elecciones que alteró una partícula del *espacio*.",
+   "say": "Así que acuérdate: unas elecciones las alteró una partícula del *espacio*.",
    "visual": {
     "type": "stat",
     "value": "1 bit",
