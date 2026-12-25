@@ -1,0 +1,70 @@
+{
+ "style": "story",
+ "variant": "B",
+ "format": "presenter",
+ "seed": 11,
+ "accent": "green",
+ "cover": {
+  "kicker": "SATÉLITE",
+  "title": "Tu *móvil* se conectará al *espacio*",
+  "big": "2027",
+  "image": "satellite orbiting earth night"
+ },
+ "scenes": [
+  {
+   "say": "Tu móvil va a hablar con un *satélite*. Sin antena y sin cambiar de teléfono.",
+   "visual": {"type": "hero", "icon": "satellite", "label": "Directo a tu móvil"}
+  },
+  {
+   "say": "Vodafone ya tiene *todos* los permisos para dar cobertura por satélite en España.",
+   "visual": {"type": "window", "title": "Cobertura por satélite", "rows": ["Vodafone España | Permisos: OK", "Socio | AST SpaceMobile", "Llegada | Prevista en 2027"], "highlight": 0}
+  },
+  {
+   "say": "Lo ha comunicado su socio, AST SpaceMobile, al *regulador* de Estados Unidos.",
+   "visual": {"type": "terminal", "title": "FCC", "lines": ["> notificación recibida", "operador: Vodafone España", "servicio: directo al móvil", "estado: listo para operar"]}
+  },
+  {
+   "say": "Y lo curioso es la señal: usa una banda de Vodafone que quedó libre tras el *apagado* del 3G.",
+   "visual": {"type": "stat", "value": "700 MHz", "label": "la banda que dejó libre el 3G"}
+  },
+  {
+   "say": "Es una tira *muy fina*: 3 megahercios para subir y 3 para bajar.",
+   "visual": {"type": "progress", "title": "Espectro para el satélite", "from": 0, "to": 6, "unit": " MHz", "label": "3 de subida + 3 de bajada"},
+   "card": {"tag": "ESPECTRO", "value": "3+3 MHz", "sub": "subida y bajada"}
+  },
+  {
+   "say": "Si molesta a otra red, el haz sobre esa zona se *apaga* al momento.",
+   "visual": {"type": "hero", "icon": "warning", "label": "Interferencia = haz apagado"}
+  },
+  {
+   "say": "Y lo que nadie espera: piezas de esos satélites se fabrican en *Gavà*, Barcelona.",
+   "visual": {"type": "hero", "icon": "chip", "label": "Hecho en Gavà"}
+  },
+  {
+   "say": "Y en Málaga ya funciona su estación terrestre, la primera de Europa, según Vodafone.",
+   "visual": {"type": "hero", "icon": "globe", "label": "Málaga"},
+   "card": {"tag": "MÁLAGA", "value": "0,9 m", "sub": "antena de la estación"}
+  },
+  {
+   "say": "¿Y cuándo podrás usarlo? Vodafone apunta a *2027*.",
+   "visual": {"type": "stat", "value": "2027", "label": "llegada comercial prevista"}
+  },
+  {
+   "say": "Mientras, MasOrange se prepara para probar *Starlink* en el móvil. La carrera por el cielo ha empezado.",
+   "visual": {"type": "grid", "n": 16, "icon": "satellite", "label": "La carrera por el cielo"}
+  },
+  {
+   "say": "Mi hipótesis: primero servirá para *emergencias* y mensajes, no para ver vídeos en el monte.",
+   "visual": {"type": "hero", "icon": "phone", "label": "SOS sin cobertura"},
+   "card": {"tag": "MI HIPÓTESIS", "value": "SOS primero", "sub": "mi lectura, no un anuncio"}
+  },
+  {
+   "say": "Así que donde hoy no hay cobertura, tu móvil hablará con un *satélite*.",
+   "visual": {"type": "hero", "icon": "satellite", "label": "Sin cobertura, al cielo"}
+  },
+  {
+   "say": "¿Pagarías más por tener cobertura por satélite? Te leo en comentarios.",
+   "visual": {"type": "hero", "icon": "wifi", "label": "Te leo en comentarios"}
+  }
+ ]
+}
