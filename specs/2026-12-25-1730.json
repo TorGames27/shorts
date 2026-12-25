@@ -1,0 +1,70 @@
+{
+ "style": "story",
+ "variant": "B",
+ "format": "story",
+ "seed": 4,
+ "accent": "red",
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "Un *rayo cósmico* votó en Bélgica",
+  "big": "4.096",
+  "image": "cosmic rays earth atmosphere"
+ },
+ "scenes": [
+  {
+   "say": "Unas elecciones en Bélgica las alteró una partícula del *espacio*.",
+   "visual": {"type": "stat", "value": "4.096", "label": "votos que nadie emitió"}
+  },
+  {
+   "say": "Mayo de 2003. Elecciones federales en Schaerbeek, un municipio de Bruselas que votaba con urnas *electrónicas*.",
+   "visual": {"type": "hero", "icon": "globe", "label": "Schaerbeek, 2003"}
+  },
+  {
+   "say": "Al sumar los votos, un partido pequeño llamado MARIA recibió *4.096* votos de preferencia de más.",
+   "visual": {"type": "window", "title": "Recuento", "rows": ["Partido | MARIA", "Votos extra | +4.096", "Municipio | Schaerbeek"], "highlight": 1},
+   "card": {"tag": "VOTOS DE MÁS", "value": "+4.096", "sub": "en un solo partido"}
+  },
+  {
+   "say": "Y aquí está lo raro. Tenía más votos de preferencia que votos su propia lista, algo *imposible* en ese sistema.",
+   "visual": {"type": "terminal", "title": "recuento", "lines": ["> sumar votos MARIA", "preferencia > lista", "ERROR: imposible", "revisar memoria"]}
+  },
+  {
+   "say": "Por eso se detectó. Pero quedaba lo más difícil: entender de dónde salían esos votos.",
+   "visual": {"type": "hero", "icon": "warning", "label": "¿de dónde?"}
+  },
+  {
+   "say": "La pista estaba en la propia cifra. 4.096 es exactamente 2 elevado a *12*.",
+   "visual": {"type": "stat", "value": "2^12", "label": "= 4.096"}
+  },
+  {
+   "say": "En binario eso es un solo *bit*, el número 13, que pasó de 0 a 1 en la memoria del ordenador.",
+   "visual": {"type": "terminal", "title": "memoria", "lines": ["antes: 0 0000 0000 0000", "bit 13: 0 -> 1", "despues: 1 0000 0000 0000", "+4.096 votos"]},
+   "card": {"tag": "EXPLICACIÓN OFICIAL", "value": "1 bit", "sub": "que se activó solo"}
+  },
+  {
+   "say": "Nadie tocó nada. Y el sospechoso principal vino de mucho más lejos: los *rayos cósmicos*.",
+   "visual": {"type": "hero", "icon": "satellite", "label": "rayos cósmicos"}
+  },
+  {
+   "say": "Al chocar con la atmósfera sueltan partículas que atraviesan los chips. Si una golpea una celda de memoria, puede darle la vuelta a un *bit*.",
+   "visual": {"type": "hero", "icon": "chip", "label": "0 -> 1"}
+  },
+  {
+   "say": "Por eso servidores, aviones y satélites usan memoria *ECC*, que detecta y corrige un bit cambiado. Aquellas urnas no la tenían.",
+   "visual": {"type": "window", "title": "Protección contra bits sueltos", "rows": ["Servidores | memoria ECC", "Satélites | chips reforzados", "Urnas de 2003 | sin protección"], "highlight": 2}
+  },
+  {
+   "say": "Mi hipótesis: cuanto más dependemos de máquinas, más importa poder *comprobarlas* con algo tan simple como el papel.",
+   "visual": {"type": "hero", "icon": "shield", "label": "verificar"},
+   "card": {"tag": "MI HIPÓTESIS", "value": "Verificar", "sub": "siempre con una copia en papel"}
+  },
+  {
+   "say": "Así que acuérdate: hubo unas elecciones que alteró una partícula del *espacio*.",
+   "visual": {"type": "stat", "value": "1 bit", "label": "venido del espacio"}
+  },
+  {
+   "say": "¿Tú confiarías en una urna solo electrónica? Te leo en comentarios.",
+   "visual": {"type": "hero", "icon": "lock", "label": "¿confías?"}
+  }
+ ]
+}
