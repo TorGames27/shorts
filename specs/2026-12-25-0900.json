@@ -20,7 +20,7 @@
    }
   },
   {
-   "say": "Pasó en 1971. Ray Tomlinson, ingeniero de BBN, trabajaba en ARPANET, el abuelo de *internet*.",
+   "say": "Es 1971. Ray Tomlinson, ingeniero de BBN, trabaja en ARPANET, el abuelo de *internet*.",
    "visual": {
     "type": "hero",
     "icon": "globe",
@@ -33,7 +33,7 @@
    }
   },
   {
-   "say": "Su reto era mandar un mensaje de un ordenador a otro. Y los dos estaban en la misma sala, a unos *tres metros*.",
+   "say": "Quiere mandar un mensaje entre dos ordenadores. Y están en la misma sala, a unos *tres metros*.",
    "visual": {
     "type": "hero",
     "icon": "laptop",
@@ -41,7 +41,7 @@
    }
   },
   {
-   "say": "Pero había un problema. Tenía que separar el nombre de la persona del nombre de la *máquina*.",
+   "say": "Pero hay un problema. Tiene que separar a la persona de la *máquina*.",
    "visual": {
     "type": "window",
     "title": "Dirección de correo",
@@ -54,7 +54,7 @@
    }
   },
   {
-   "say": "Así que miró el teclado buscando un símbolo que no apareciera en ningún *nombre*.",
+   "say": "Busca en el teclado un símbolo que no salga en ningún *nombre*.",
    "visual": {
     "type": "terminal",
     "title": "teclado",
@@ -67,7 +67,7 @@
    }
   },
   {
-   "say": "Y eligió la arroba. En inglés se lee at, que significa en. Usuario en máquina. Según él, era la única *preposición* del teclado.",
+   "say": "Y elige la arroba. En inglés se lee at, que significa en. Según él, la única *preposición* del teclado.",
    "visual": {
     "type": "hero",
     "icon": "mail",
@@ -80,20 +80,20 @@
    }
   },
   {
-   "say": "¿Y qué decía aquel primer correo? Ni él lo recordaba. Solían ser pruebas sin sentido, como la fila de arriba del *teclado*.",
+   "say": "¿Y qué decía el primer correo? Ni él lo recordaba. Seguramente letras al azar del *teclado*.",
    "visual": {
     "type": "terminal",
     "title": "primer correo",
     "lines": [
      "> SNDMSG",
      "Para: usuario@máquina",
-     "Texto: QWERTYUIOP",
+     "Texto: QWERTYUIOP?",
      "Enviado."
     ]
    }
   },
   {
-   "say": "Pero lo más curioso es que la arroba ya existía siglos antes. Y en *España*.",
+   "say": "Pero lo curioso es que la arroba ya existía siglos antes. En *España*.",
    "visual": {
     "type": "hero",
     "icon": "file",
@@ -101,7 +101,7 @@
    }
   },
   {
-   "say": "Era una medida de *peso* para mercancías. En Castilla, una arroba eran 25 libras.",
+   "say": "Era una medida de *peso*. En Castilla, una arroba eran 25 libras.",
    "visual": {
     "type": "stat",
     "value": "25 libras",
@@ -114,7 +114,7 @@
    }
   },
   {
-   "say": "Y su nombre viene del árabe. Significa la *cuarta parte*.",
+   "say": "Y su nombre viene del árabe: la *cuarta parte*.",
    "visual": {
     "type": "stat",
     "value": "1/4",
@@ -122,7 +122,7 @@
    }
   },
   {
-   "say": "Mi hipótesis: los mejores inventos aprovechan lo que ya tienes a mano. Tomlinson no creó un símbolo. Rescató uno *olvidado*.",
+   "say": "Mi hipótesis: los mejores inventos aprovechan lo que tienes a mano. Tomlinson rescató un símbolo *olvidado*.",
    "visual": {
     "type": "hero",
     "icon": "mail",
@@ -135,7 +135,7 @@
    }
   },
   {
-   "say": "Así que cada correo que envías lleva un símbolo que se eligió porque *nadie* lo usaba.",
+   "say": "Así que cada correo que envías lleva un símbolo elegido porque *nadie* lo usaba.",
    "visual": {
     "type": "stat",
     "value": "@",
