@@ -13,59 +13,143 @@
  "scenes": [
   {
    "say": "La arroba de tu correo se eligió porque *nadie* la usaba.",
-   "visual": {"type": "stat", "value": "@", "label": "elegida en 1971"}
+   "visual": {
+    "type": "stat",
+    "value": "@",
+    "label": "elegida en 1971"
+   }
   },
   {
    "say": "Pasó en 1971. Ray Tomlinson, ingeniero de BBN, trabajaba en ARPANET, el abuelo de *internet*.",
-   "visual": {"type": "hero", "icon": "globe", "label": "ARPANET · 1971"},
-   "card": {"tag": "BBN, 1971", "value": "ARPANET", "sub": "el abuelo de internet"}
+   "visual": {
+    "type": "hero",
+    "icon": "globe",
+    "label": "ARPANET · 1971"
+   },
+   "card": {
+    "tag": "BBN, 1971",
+    "value": "ARPANET",
+    "sub": "el abuelo de internet"
+   }
   },
   {
    "say": "Su reto era mandar un mensaje de un ordenador a otro. Y los dos estaban en la misma sala, a unos *tres metros*.",
-   "visual": {"type": "hero", "icon": "laptop", "label": "a unos 3 metros"}
+   "visual": {
+    "type": "hero",
+    "icon": "laptop",
+    "label": "a unos 3 metros"
+   }
   },
   {
    "say": "Pero había un problema. Tenía que separar el nombre de la persona del nombre de la *máquina*.",
-   "visual": {"type": "window", "title": "Dirección de correo", "rows": ["Usuario | quién lo recibe", "Máquina | dónde vive", "Separador | ???"], "highlight": 2}
+   "visual": {
+    "type": "window",
+    "title": "Dirección de correo",
+    "rows": [
+     "Usuario | quién lo recibe",
+     "Máquina | dónde vive",
+     "Separador | ???"
+    ],
+    "highlight": 2
+   }
   },
   {
    "say": "Así que miró el teclado buscando un símbolo que no apareciera en ningún *nombre*.",
-   "visual": {"type": "terminal", "title": "teclado", "lines": ["> buscar símbolo libre", "  ,  ya se usa", "  .  ya se usa", "  @  libre"]}
+   "visual": {
+    "type": "terminal",
+    "title": "teclado",
+    "lines": [
+     "> buscar símbolo libre",
+     "  ,  ya se usa",
+     "  .  ya se usa",
+     "  @  libre"
+    ]
+   }
   },
   {
    "say": "Y eligió la arroba. En inglés se lee at, que significa en. Usuario en máquina. Según él, era la única *preposición* del teclado.",
-   "visual": {"type": "hero", "icon": "mail", "label": "usuario@máquina"},
-   "card": {"tag": "RAY TOMLINSON", "value": "user@host", "sub": "usuario en máquina"}
+   "visual": {
+    "type": "hero",
+    "icon": "mail",
+    "label": "usuario@máquina"
+   },
+   "card": {
+    "tag": "RAY TOMLINSON",
+    "value": "user@host",
+    "sub": "usuario en máquina"
+   }
   },
   {
    "say": "¿Y qué decía aquel primer correo? Ni él lo recordaba. Solían ser pruebas sin sentido, como la fila de arriba del *teclado*.",
-   "visual": {"type": "terminal", "title": "primer correo", "lines": ["> SNDMSG", "Para: usuario@máquina", "Texto: QWERTYUIOP", "Enviado."]}
+   "visual": {
+    "type": "terminal",
+    "title": "primer correo",
+    "lines": [
+     "> SNDMSG",
+     "Para: usuario@máquina",
+     "Texto: QWERTYUIOP",
+     "Enviado."
+    ]
+   }
   },
   {
    "say": "Pero lo más curioso es que la arroba ya existía siglos antes. Y en *España*.",
-   "visual": {"type": "hero", "icon": "file", "label": "siglos antes de internet"}
+   "visual": {
+    "type": "hero",
+    "icon": "file",
+    "label": "siglos antes de internet"
+   }
   },
   {
    "say": "Era una medida de *peso* para mercancías. En Castilla, una arroba eran 25 libras.",
-   "visual": {"type": "stat", "value": "25 libras", "label": "una arroba en Castilla"},
-   "card": {"tag": "MEDIDA DE PESO", "value": "@", "sub": "vino, aceite, trigo"}
+   "visual": {
+    "type": "stat",
+    "value": "25 libras",
+    "label": "una arroba en Castilla"
+   },
+   "card": {
+    "tag": "MEDIDA DE PESO",
+    "value": "@",
+    "sub": "vino, aceite, trigo"
+   }
   },
   {
    "say": "Y su nombre viene del árabe. Significa la *cuarta parte*.",
-   "visual": {"type": "stat", "value": "1/4", "label": "ar-rub, en árabe"}
+   "visual": {
+    "type": "stat",
+    "value": "1/4",
+    "label": "ar-rub, en árabe"
+   }
   },
   {
    "say": "Mi hipótesis: los mejores inventos aprovechan lo que ya tienes a mano. Tomlinson no creó un símbolo. Rescató uno *olvidado*.",
-   "visual": {"type": "hero", "icon": "mail", "label": "un símbolo rescatado"},
-   "card": {"tag": "MI HIPÓTESIS", "value": "Reciclar", "sub": "un símbolo olvidado"}
+   "visual": {
+    "type": "hero",
+    "icon": "mail",
+    "label": "un símbolo rescatado"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Reciclar",
+    "sub": "un símbolo olvidado"
+   }
   },
   {
    "say": "Así que cada correo que envías lleva un símbolo que se eligió porque *nadie* lo usaba.",
-   "visual": {"type": "stat", "value": "@", "label": "en cada correo desde 1971"}
+   "visual": {
+    "type": "stat",
+    "value": "@",
+    "label": "en cada correo desde 1971"
+   }
   },
   {
    "say": "¿Tú sabías que la arroba servía para pesar? Te leo en *comentarios*.",
-   "visual": {"type": "hero", "icon": "mail", "label": "Te leo"}
+   "visual": {
+    "type": "hero",
+    "icon": "mail",
+    "label": "Te leo"
+   }
   }
- ]
+ ],
+ "voice": "es-ES-AlvaroNeural"
 }
