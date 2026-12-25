@@ -24,7 +24,7 @@
    "visual": {
     "type": "hero",
     "icon": "globe",
-    "label": "ARPANET · 1971"
+    "label": "ARPANET"
    },
    "card": {
     "tag": "BBN, 1971",
@@ -37,7 +37,7 @@
    "visual": {
     "type": "hero",
     "icon": "laptop",
-    "label": "a unos 3 metros"
+    "label": "a 3 metros"
    }
   },
   {
@@ -71,7 +71,7 @@
    "visual": {
     "type": "hero",
     "icon": "mail",
-    "label": "usuario@máquina"
+    "label": "user@host"
    },
    "card": {
     "tag": "RAY TOMLINSON",
@@ -97,7 +97,7 @@
    "visual": {
     "type": "hero",
     "icon": "file",
-    "label": "siglos antes de internet"
+    "label": "Siglos antes"
    }
   },
   {
@@ -126,7 +126,7 @@
    "visual": {
     "type": "hero",
     "icon": "mail",
-    "label": "un símbolo rescatado"
+    "label": "Rescatado"
    },
    "card": {
     "tag": "MI HIPÓTESIS",
