@@ -1,0 +1,62 @@
+{
+ "style": "story",
+ "variant": "C",
+ "format": "pip",
+ "seed": 6,
+ "accent": "red",
+ "counter": {"total": 3, "label": "claves"},
+ "cover": {
+  "kicker": "TU FACTURA",
+  "title": "Enero llega con tu *factura* más *cara*",
+  "big": "+3%",
+  "image": "winter bills calculator"
+ },
+ "scenes": [
+  {
+   "say": "Las tres grandes operadoras te suben la *factura* en enero.",
+   "visual": {"type": "stat", "value": "+3%", "label": "de subida media"}
+  },
+  {
+   "say": "Movistar, Orange y Vodafone ya lo han confirmado. Y hay 3 *claves* que te conviene saber antes de que llegue.",
+   "visual": {"type": "hero", "icon": "warning", "label": "3 claves"}
+  },
+  {
+   "say": "Primera: las *fechas*. Vodafone sube el 1 de enero, Orange el 11 y Movistar el 13.",
+   "visual": {"type": "window", "title": "Calendario de subidas", "rows": ["Vodafone | 1 de enero", "Orange | 11 de enero", "Movistar | 13 de enero"], "highlight": 0},
+   "step": true
+  },
+  {
+   "say": "Segunda: *cuánto*. Vodafone, 1,77 euros al mes de media. Movistar, 3,90 en sus paquetes de fibra y móvil.",
+   "visual": {"type": "window", "title": "Subida media al mes", "rows": ["Vodafone | +1,77 €", "Movistar | +3,90 €", "Orange | de 1 a 7 €"], "highlight": 1},
+   "card": {"tag": "MOVISTAR", "value": "+46,80 €", "sub": "al año, de media"},
+   "step": true
+  },
+  {
+   "say": "Y en Orange va de 1 a 7 euros. Los paquetes con *fútbol* se llevan la subida más alta.",
+   "visual": {"type": "progress", "title": "Orange", "from": 1, "to": 7, "unit": " €", "label": "más al mes"},
+   "card": {"tag": "ORANGE", "value": "hasta 84 €", "sub": "más al año"}
+  },
+  {
+   "say": "Pero la clave más útil es la tercera. Si te cambian el precio, puedes irte *sin penalización*, antes de que se aplique.",
+   "visual": {"type": "terminal", "title": "contrato", "lines": ["> precio", "modificado", "> baja", "sin penalización", "> ojo", "móvil financiado"]},
+   "step": true
+  },
+  {
+   "say": "Eso sí, ojo si tienes un *móvil* financiado. Y no todos suben: Digi mantiene precios, y Lowi también.",
+   "visual": {"type": "hero", "icon": "phone", "label": "No todos suben"}
+  },
+  {
+   "say": "Mi hipótesis: cada enero, más gente saltará a las marcas *baratas*. Y las grandes acabarán compitiendo contra sus propias filiales.",
+   "visual": {"type": "grid", "n": 9, "icon": "router", "label": "Rumbo a lo barato"},
+   "card": {"tag": "MI HIPÓTESIS", "value": "Más fugas", "sub": "hacia las marcas baratas"}
+  },
+  {
+   "say": "Así que revisa bien tu próxima *factura*, porque en enero sube.",
+   "visual": {"type": "hero", "icon": "mail", "label": "Revisa tu factura"}
+  },
+  {
+   "say": "¿Te cambiarías de operadora por esta subida? Te leo en comentarios.",
+   "visual": {"type": "hero", "icon": "antenna", "label": "Te leo"}
+  }
+ ]
+}
