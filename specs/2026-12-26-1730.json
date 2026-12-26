@@ -1,0 +1,138 @@
+{
+ "style": "story",
+ "variant": "C",
+ "format": "presenter",
+ "seed": 13,
+ "accent": "orange",
+ "counter": {
+  "total": 3,
+  "label": "claves"
+ },
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "Una *cafetera* inventó la *webcam*",
+  "big": "1991",
+  "image": "coffee pot laboratory"
+ },
+ "scenes": [
+  {
+   "say": "La primera webcam de la historia vigilaba una *cafetera*.",
+   "visual": {
+    "type": "stat",
+    "value": "1991",
+    "label": "la primera webcam"
+   }
+  },
+  {
+   "say": "Pasó en la Universidad de Cambridge. Y tiene 3 detalles que casi nadie *conoce*.",
+   "visual": {
+    "type": "hero",
+    "icon": "laptop",
+    "label": "Laboratorio de Cambridge"
+   },
+   "card": {
+    "tag": "CAMBRIDGE",
+    "value": "1991",
+    "sub": "laboratorio de informática"
+   }
+  },
+  {
+   "say": "El primero: la montaron por pura *pereza*. Estaban hartos de ir a por café y encontrarse la jarra vacía.",
+   "visual": {
+    "type": "window",
+    "title": "Sala Trojan · cafetera",
+    "rows": [
+     "Estado | Vacía",
+     "Paseo | para nada",
+     "Solución | apuntarle con una cámara"
+    ],
+    "highlight": 0
+   },
+   "step": true
+  },
+  {
+   "say": "Así que apuntaron una cámara a la jarra y la vieron desde su propio *ordenador*.",
+   "visual": {
+    "type": "terminal",
+    "title": "xcoffee",
+    "lines": [
+     "> conectar camara",
+     "> capturar jarra",
+     "OK: imagen en pantalla",
+     "Jarra: medio llena"
+    ]
+   }
+  },
+  {
+   "say": "El segundo: la imagen era *diminuta*. 128 por 128 píxeles, y en blanco y negro.",
+   "visual": {
+    "type": "stat",
+    "value": "128 px",
+    "label": "128 x 128, en blanco y negro"
+   },
+   "step": true
+  },
+  {
+   "say": "Pero lo más loco llegó cuando la conectaron a internet.",
+   "visual": {
+    "type": "hero",
+    "icon": "globe",
+    "label": "Y entonces llegó la web"
+   }
+  },
+  {
+   "say": "El tercero: en 1993 la subieron a la web, y gente de todo el *mundo* se puso a mirar una cafetera.",
+   "visual": {
+    "type": "progress",
+    "title": "Visitas a la cafetera",
+    "from": 0,
+    "to": 2000000,
+    "unit": "",
+    "label": "Más de 2 millones hacia 1998"
+   },
+   "step": true
+  },
+  {
+   "say": "En 2001 la apagaron, y la jarra se subastó en eBay. La compró la web de la revista alemana Der Spiegel por 3.350 *libras*.",
+   "visual": {
+    "type": "hero",
+    "icon": "cloud",
+    "label": "Vendida en eBay"
+   },
+   "card": {
+    "tag": "AGOSTO 2001",
+    "value": "3.350 £",
+    "sub": "subastada en eBay"
+   }
+  },
+  {
+   "say": "Mi hipótesis: muchos inventos enormes nacen de resolver una *tontería*. Hoy hacemos videollamadas gracias a unos informáticos sin café.",
+   "visual": {
+    "type": "hero",
+    "icon": "phone",
+    "label": "De la cafetera a la videollamada"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Pereza útil",
+    "sub": "opinión de Pablo"
+   }
+  },
+  {
+   "say": "Así que la próxima vez que enciendas la cámara, acuérdate: la primera vigilaba una *cafetera*.",
+   "visual": {
+    "type": "stat",
+    "value": "1991",
+    "label": "todo empezó con un café"
+   }
+  },
+  {
+   "say": "¿Tú habrías mirado una cafetera por internet? Te leo en comentarios.",
+   "visual": {
+    "type": "hero",
+    "icon": "laptop",
+    "label": "Te leo en comentarios"
+   }
+  }
+ ]
+}
