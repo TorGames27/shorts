@@ -4,7 +4,10 @@
  "format": "story",
  "seed": 8,
  "accent": "violet",
- "counter": {"total": 3, "label": "claves"},
+ "counter": {
+  "total": 3,
+  "label": "claves"
+ },
  "cover": {
   "kicker": "FIBRA",
   "title": "La pelea por los *tubos* de tu *fibra*",
@@ -14,49 +17,123 @@
  "scenes": [
   {
    "say": "Unos *tubos* bajo tu calle pueden encarecer tu fibra.",
-   "visual": {"type": "stat", "value": "+116%", "label": "la subida que denuncian"}
+   "visual": {
+    "type": "stat",
+    "value": "+116%",
+    "label": "la subida que denuncian"
+   }
   },
   {
    "say": "Telefónica quiere cobrar más por alquilarlos. Y casi todas sus rivales se han unido en contra. Hay 3 *claves*.",
-   "visual": {"type": "hero", "icon": "cable", "label": "3 claves"}
+   "visual": {
+    "type": "hero",
+    "icon": "cable",
+    "label": "3 claves"
+   }
   },
   {
    "say": "Primera: esos tubos, arquetas y postes son de *Telefónica*.",
-   "visual": {"type": "window", "title": "Red de Telefónica", "rows": ["Conductos | bajo la calle", "Arquetas | registros en la acera", "Postes | cable por el aire"], "highlight": 0},
+   "visual": {
+    "type": "window",
+    "title": "Red de Telefónica",
+    "rows": [
+     "Conductos | bajo la calle",
+     "Arquetas | registros en la acera",
+     "Postes | cable por el aire"
+    ],
+    "highlight": 0
+   },
    "step": true
   },
   {
    "say": "Y por ahí pasa también la fibra de Orange, Vodafone, Digi y muchas más, que pagan un *alquiler*.",
-   "visual": {"type": "grid", "n": 9, "icon": "router", "label": "Las rivales pagan"}
+   "visual": {
+    "type": "grid",
+    "n": 9,
+    "icon": "router",
+    "label": "Las rivales pagan"
+   }
   },
   {
    "say": "Segunda, y aquí viene la pelea: la *cifra*. Telefónica habla de un 60% más en tres años, de 8 a 16 céntimos por línea.",
-   "visual": {"type": "window", "title": "Subida propuesta", "rows": ["Telefónica | +60% en 3 años", "Por línea | 8-16 céntimos al mes", "Rivales | +116% en 5 años"], "highlight": 0},
-   "card": {"tag": "SEGÚN TELEFÓNICA", "value": "+60%", "sub": "en 3 años"},
+   "visual": {
+    "type": "window",
+    "title": "Subida propuesta",
+    "rows": [
+     "Telefónica | +60% en 3 años",
+     "Por línea | 8-16 céntimos al mes",
+     "Rivales | +116% en 5 años"
+    ],
+    "highlight": 0
+   },
+   "card": {
+    "tag": "SEGÚN TELEFÓNICA",
+    "value": "+60%",
+    "sub": "en 3 años"
+   },
    "step": true
   },
   {
    "say": "Sus rivales echan otras cuentas: más del 116% en cinco años, y más de *3 euros* al mes por cliente.",
-   "visual": {"type": "progress", "title": "Coste por cliente", "from": 0, "to": 3, "unit": " €", "label": "al mes, según las rivales"},
-   "card": {"tag": "SEGÚN LAS RIVALES", "value": "+116%", "sub": "en 5 años"}
+   "visual": {
+    "type": "progress",
+    "title": "Coste por cliente",
+    "from": 0,
+    "to": 3,
+    "unit": " €",
+    "label": "al mes, según las rivales"
+   },
+   "card": {
+    "tag": "SEGÚN LAS RIVALES",
+    "value": "+116%",
+    "sub": "en 5 años"
+   }
   },
   {
    "say": "Tercera: quien decide es la *CNMC*. Y estudia fijar ella misma los precios, según lo que cuesta de verdad.",
-   "visual": {"type": "hero", "icon": "shield", "label": "Decide la CNMC"},
+   "visual": {
+    "type": "hero",
+    "icon": "shield",
+    "label": "Decide la CNMC"
+   },
    "step": true
   },
   {
    "say": "Su postura irá a Bruselas como muy tarde en *enero*.",
-   "visual": {"type": "terminal", "title": "expediente", "lines": ["> estado", "en estudio", "> siguiente paso", "Comisión Europea", "> fecha", "enero 2027"]}
+   "visual": {
+    "type": "terminal",
+    "title": "expediente",
+    "lines": [
+     "> estado",
+     "en estudio",
+     "> siguiente paso",
+     "Comisión Europea",
+     "> fecha",
+     "enero 2027"
+    ]
+   }
   },
   {
    "say": "Mi hipótesis: si esta subida sale adelante, acabará en tu *factura*. Porque esos tubos bajo tu calle, al final, los pagamos todos.",
-   "visual": {"type": "hero", "icon": "cable", "label": "Lo paga el cliente"},
-   "card": {"tag": "MI HIPÓTESIS", "value": "Lo pagas tú", "sub": "si la subida sale adelante"}
+   "visual": {
+    "type": "hero",
+    "icon": "cable",
+    "label": "Lo paga el cliente"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Lo pagas tú",
+    "sub": "si la subida sale adelante"
+   }
   },
   {
    "say": "¿Crees que la CNMC debería frenar esta subida? Te leo en comentarios.",
-   "visual": {"type": "hero", "icon": "mail", "label": "Te leo"}
+   "visual": {
+    "type": "hero",
+    "icon": "mail",
+    "label": "Te leo"
+   }
   }
- ]
+ ],
+ "voice": "es-ES-AlvaroNeural"
 }
