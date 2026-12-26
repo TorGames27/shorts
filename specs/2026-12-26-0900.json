@@ -1,0 +1,134 @@
+{
+ "style": "story",
+ "variant": "C",
+ "format": "captions",
+ "seed": 1,
+ "accent": "cyan",
+ "counter": {
+  "total": 3,
+  "label": "claves"
+ },
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "El primer *emoji* cabía en *144 píxeles*",
+  "big": "12x12",
+  "image": "pixel grid smiley"
+ },
+ "scenes": [
+  {
+   "say": "Los primeros *emojis* de la historia tenían solo 144 píxeles.",
+   "visual": {
+    "type": "stat",
+    "value": "144",
+    "label": "píxeles por emoji"
+   }
+  },
+  {
+   "say": "Y esconden 3 cosas que casi nadie sabe. La última es la más *rara*.",
+   "visual": {
+    "type": "hero",
+    "icon": "phone",
+    "label": "3 claves"
+   }
+  },
+  {
+   "say": "Primera: nacieron en *Japón* en 1999, para los móviles de NTT Docomo.",
+   "visual": {
+    "type": "hero",
+    "icon": "phone",
+    "label": "Japón, 1999"
+   },
+   "card": {
+    "tag": "1999",
+    "value": "176",
+    "sub": "emojis en el primer set"
+   },
+   "step": true
+  },
+  {
+   "say": "Los diseñó Shigetaka Kurita, inspirándose en el *manga* y en los símbolos del tiempo.",
+   "visual": {
+    "type": "window",
+    "title": "Inspiración",
+    "rows": [
+     "Manga | caras y emociones",
+     "El tiempo | sol, nubes, lluvia",
+     "Señales | corazón y flechas"
+    ],
+    "highlight": 0
+   }
+  },
+  {
+   "say": "Segunda: cada dibujo cabía en una cuadrícula de *12 por 12* puntos.",
+   "visual": {
+    "type": "terminal",
+    "title": "emoji.png",
+    "lines": [
+     "> tamaño",
+     "12 x 12 px",
+     "= 144 puntos",
+     "> total",
+     "176 dibujos"
+    ]
+   },
+   "card": {
+    "tag": "CUADRÍCULA",
+    "value": "12x12",
+    "sub": "144 píxeles"
+   },
+   "step": true
+  },
+  {
+   "say": "Tercera, y la más rara: emoji *no* viene de emoción.",
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "No es emoción"
+   },
+   "step": true
+  },
+  {
+   "say": "En japonés, e significa *dibujo* y moji significa carácter. Es un carácter con dibujo.",
+   "visual": {
+    "type": "window",
+    "title": "Diccionario japonés",
+    "rows": [
+     "e | dibujo",
+     "moji | carácter",
+     "emoji | carácter con dibujo"
+    ],
+    "highlight": 2
+   }
+  },
+  {
+   "say": "Y en 2016, el MoMA de Nueva York metió esos 176 dibujos en su *colección*.",
+   "visual": {
+    "type": "hero",
+    "icon": "globe",
+    "label": "MoMA, 2016"
+   }
+  },
+  {
+   "say": "Mi hipótesis: el límite creó un *idioma* que hoy entiende todo el mundo. Y todo empezó con solo 144 píxeles.",
+   "visual": {
+    "type": "grid",
+    "n": 16,
+    "icon": "phone",
+    "label": "Un idioma universal"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Menos es más",
+    "sub": "el límite creó un idioma"
+   }
+  },
+  {
+   "say": "¿Cuál es el emoji que más usas tú? Te leo en comentarios.",
+   "visual": {
+    "type": "hero",
+    "icon": "mail",
+    "label": "Te leo"
+   }
+  }
+ ]
+}
