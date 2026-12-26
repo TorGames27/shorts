@@ -28,7 +28,7 @@
    "visual": {
     "type": "hero",
     "icon": "laptop",
-    "label": "Laboratorio de Cambridge"
+    "label": "Cambridge"
    },
    "card": {
     "tag": "CAMBRIDGE",
@@ -77,7 +77,7 @@
    "visual": {
     "type": "hero",
     "icon": "globe",
-    "label": "Y entonces llegó la web"
+    "label": "Llega la web"
    }
   },
   {
@@ -86,9 +86,9 @@
     "type": "progress",
     "title": "Visitas a la cafetera",
     "from": 0,
-    "to": 2000000,
-    "unit": "",
-    "label": "Más de 2 millones hacia 1998"
+    "to": 2,
+    "unit": " M",
+    "label": "hacia 1998"
    },
    "step": true
   },
@@ -110,7 +110,7 @@
    "visual": {
     "type": "hero",
     "icon": "phone",
-    "label": "De la cafetera a la videollamada"
+    "label": "Videollamadas"
    },
    "card": {
     "tag": "MI HIPÓTESIS",
