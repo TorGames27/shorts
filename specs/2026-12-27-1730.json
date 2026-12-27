@@ -1,0 +1,84 @@
+{
+ "style": "story",
+ "variant": "A",
+ "format": "pip",
+ "seed": 12,
+ "accent": "cyan",
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "Una *actriz* inventó la base del *Bluetooth*",
+  "big": "1942",
+  "image": "vintage radio piano roll"
+ },
+ "scenes": [
+  {
+   "say": "Tu Bluetooth salió de la cabeza de una *actriz* de Hollywood.",
+   "visual": {
+    "type": "stat",
+    "value": "1942",
+    "label": "una actriz, una patente"
+   }
+  },
+  {
+   "say": "Se llamaba Hedy Lamarr. En plena guerra, ideó con un compositor una radio que *saltaba* de frecuencia sin parar.",
+   "visual": {
+    "type": "hero",
+    "icon": "antenna",
+    "label": "Salto de frecuencia"
+   },
+   "card": {
+    "tag": "PATENTE, 1942",
+    "value": "Hedy Lamarr",
+    "sub": "y el compositor George Antheil"
+   }
+  },
+  {
+   "say": "Servía para guiar torpedos sin que el enemigo pudiera bloquear la señal. Y el truco venía de una *pianola*: 88 frecuencias, como las 88 teclas de un piano.",
+   "visual": {
+    "type": "grid",
+    "n": 16,
+    "icon": "wifi",
+    "label": "88 frecuencias = 88 teclas"
+   },
+   "card": {
+    "tag": "EL TRUCO",
+    "value": "88",
+    "sub": "frecuencias, como un piano"
+   }
+  },
+  {
+   "say": "Pero la Marina la *guardó* en un cajón. Hoy, esa idea de saltar de frecuencia sigue viva en el Bluetooth de tus cascos.",
+   "visual": {
+    "type": "window",
+    "title": "Salto de frecuencia",
+    "rows": [
+     "1942 | Patente para torpedos",
+     "1957 | Sylvania la recupera",
+     "Hoy | Bluetooth y comunicaciones inalámbricas"
+    ],
+    "highlight": 2
+   }
+  },
+  {
+   "say": "Mi hipótesis: a Hedy Lamarr la miraban por su cara, y la *genialidad* estaba en su cabeza. Así que cuando conectes tus cascos, acuérdate: tu Bluetooth salió de una actriz.",
+   "visual": {
+    "type": "hero",
+    "icon": "phone",
+    "label": "Gracias, Hedy"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Talento invisible",
+    "sub": "la miraban, no la escuchaban"
+   }
+  },
+  {
+   "say": "¿Tú conocías a Hedy Lamarr antes de este *vídeo*? Te leo en comentarios.",
+   "visual": {
+    "type": "hero",
+    "icon": "antenna",
+    "label": "Hedy Lamarr"
+   }
+  }
+ ]
+}
