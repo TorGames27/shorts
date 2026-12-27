@@ -1,0 +1,84 @@
+{
+ "style": "story",
+ "variant": "A",
+ "format": "story",
+ "seed": 10,
+ "accent": "green",
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "Una *joven* eligió el primer *telegrama*",
+  "big": "1844",
+  "image": "vintage telegraph key"
+ },
+ "scenes": [
+  {
+   "say": "El primer mensaje del telégrafo no lo eligió su *inventor*.",
+   "visual": {
+    "type": "stat",
+    "value": "1844",
+    "label": "el primer telegrama"
+   }
+  },
+  {
+   "say": "Fue el 24 de mayo de 1844. Samuel Morse lo mandó desde el Capitolio de Washington hasta *Baltimore*.",
+   "visual": {
+    "type": "hero",
+    "icon": "cable",
+    "label": "Washington → Baltimore"
+   },
+   "card": {
+    "tag": "LÍNEA DE PRUEBA",
+    "value": "61 km",
+    "sub": "38 millas de cable"
+   }
+  },
+  {
+   "say": "Y no puso un simple hola. Annie Ellsworth, hija de un amigo, le propuso una frase de la *Biblia*.",
+   "visual": {
+    "type": "terminal",
+    "title": "telégrafo",
+    "lines": [
+     "> TX Washington",
+     "WHAT HATH GOD WROUGHT",
+     "> RX Baltimore",
+     "OK, recibido"
+    ]
+   }
+  },
+  {
+   "say": "Algo así como: qué ha hecho *Dios*. Y días antes, el telégrafo ya le había ganado una hora al tren con una noticia.",
+   "visual": {
+    "type": "stat",
+    "value": "1 h",
+    "label": "antes que el tren"
+   },
+   "card": {
+    "tag": "SENADO DE EE. UU.",
+    "value": "1 hora",
+    "sub": "de ventaja al tren"
+   }
+  },
+  {
+   "say": "Mi hipótesis: aquella frase era *asombro* puro. Hoy mandamos millones de mensajes sin pensarlo, y todo empezó con uno que no eligió su inventor.",
+   "visual": {
+    "type": "grid",
+    "n": 16,
+    "icon": "mail",
+    "label": "millones de mensajes"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Asombro",
+    "sub": "lo que hoy ya no sentimos"
+   }
+  },
+  {
+   "say": "¿Qué frase habrías mandado tú como primer mensaje? Te leo en comentarios.",
+   "visual": {
+    "type": "hero",
+    "icon": "antenna",
+    "label": "Tu primer mensaje"
+   }
+  }
+ ]
+}
