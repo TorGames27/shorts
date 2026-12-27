@@ -1,0 +1,88 @@
+{
+ "style": "story",
+ "variant": "A",
+ "format": "presenter",
+ "seed": 4,
+ "accent": "violet",
+ "cover": {
+  "kicker": "CIBERATAQUE",
+  "title": "Hackean la *DGT* en plena *Navidad*",
+  "big": "24 M",
+  "image": "highway night digital glitch"
+ },
+ "scenes": [
+  {
+   "say": "Un botón oficial de la *DGT* te mandaba a juegos en tailandés.",
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "DGT → juegos en tailandés"
+   }
+  },
+  {
+   "say": "Pasó tras un ciberataque el 21 de diciembre, y la DGT tuvo que apagar *miDGT* y su sede electrónica.",
+   "visual": {
+    "type": "window",
+    "title": "Servicios DGT",
+    "rows": [
+     "miDGT | Suspendida",
+     "Sede electrónica | Suspendida",
+     "Puntos del carné | Sin consulta",
+     "Pagar multas | No disponible"
+    ],
+    "highlight": 0
+   }
+  },
+  {
+   "say": "Y en el peor momento: la operación de Navidad, con *24 millones* de viajes previstos.",
+   "visual": {
+    "type": "stat",
+    "value": "24 M",
+    "label": "desplazamientos hasta el 6 de enero"
+   }
+  },
+  {
+   "say": "Lo útil: si tenías un trámite pendiente, la DGT ha *ampliado* los plazos mientras dure la caída.",
+   "visual": {
+    "type": "hero",
+    "icon": "shield",
+    "label": "Multas, carné, vehículos"
+   },
+   "card": {
+    "tag": "PLAZOS",
+    "value": "Ampliados",
+    "sub": "hasta que vuelva el servicio"
+   }
+  },
+  {
+   "say": "Mi hipótesis: no es un caso aislado. Renfe, Aena o Hacienda también han caído este mes, y eso huele a *campaña*, aunque nadie lo ha confirmado.",
+   "visual": {
+    "type": "grid",
+    "n": 9,
+    "icon": "server",
+    "label": "Un diciembre negro"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Campaña",
+    "sub": "opinión, sin confirmar"
+   }
+  },
+  {
+   "say": "Así que, si un botón oficial te manda a juegos en tailandés, cierra y *desconfía*.",
+   "visual": {
+    "type": "hero",
+    "icon": "lock",
+    "label": "Cierra y desconfía"
+   }
+  },
+  {
+   "say": "¿Tú harías un trámite online con la DGT esta semana? Te leo en *comentarios*.",
+   "visual": {
+    "type": "hero",
+    "icon": "phone",
+    "label": "Te leo"
+   }
+  }
+ ]
+}
