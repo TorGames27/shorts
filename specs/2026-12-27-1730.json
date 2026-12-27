@@ -37,8 +37,7 @@
    "visual": {
     "type": "grid",
     "n": 16,
-    "icon": "wifi",
-    "label": "88 teclas"
+    "icon": "wifi"
    },
    "card": {
     "tag": "EL TRUCO",
