@@ -16,11 +16,11 @@
    "visual": {
     "type": "hero",
     "icon": "warning",
-    "label": "DGT → juegos en tailandés"
+    "label": "Enlace trucado"
    }
   },
   {
-   "say": "Pasó tras un ciberataque el 21 de diciembre, y la DGT tuvo que apagar *miDGT* y su sede electrónica.",
+   "say": "Fue tras un ciberataque el 21 de diciembre: la DGT apagó *miDGT* y su sede electrónica.",
    "visual": {
     "type": "window",
     "title": "Servicios DGT",
@@ -42,11 +42,11 @@
    }
   },
   {
-   "say": "Lo útil: si tenías un trámite pendiente, la DGT ha *ampliado* los plazos mientras dure la caída.",
+   "say": "Lo útil: la DGT ha *ampliado* los plazos de sus trámites mientras dure la caída.",
    "visual": {
     "type": "hero",
     "icon": "shield",
-    "label": "Multas, carné, vehículos"
+    "label": "Más plazo"
    },
    "card": {
     "tag": "PLAZOS",
@@ -55,12 +55,12 @@
    }
   },
   {
-   "say": "Mi hipótesis: no es un caso aislado. Renfe, Aena o Hacienda también han caído este mes, y eso huele a *campaña*, aunque nadie lo ha confirmado.",
+   "say": "Mi hipótesis: Renfe, Aena o Hacienda también han caído este mes. Huele a *campaña*, aunque nadie lo ha confirmado.",
    "visual": {
     "type": "grid",
     "n": 9,
     "icon": "server",
-    "label": "Un diciembre negro"
+    "label": "Diciembre negro"
    },
    "card": {
     "tag": "MI HIPÓTESIS",
@@ -69,11 +69,11 @@
    }
   },
   {
-   "say": "Así que, si un botón oficial te manda a juegos en tailandés, cierra y *desconfía*.",
+   "say": "Así que, si un botón oficial te manda a juegos en tailandés, *desconfía*.",
    "visual": {
     "type": "hero",
     "icon": "lock",
-    "label": "Cierra y desconfía"
+    "label": "Desconfía"
    }
   },
   {
