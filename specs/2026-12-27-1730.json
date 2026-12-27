@@ -38,7 +38,7 @@
     "type": "grid",
     "n": 16,
     "icon": "wifi",
-    "label": "88 frecuencias = 88 teclas"
+    "label": "88 teclas"
    },
    "card": {
     "tag": "EL TRUCO",
