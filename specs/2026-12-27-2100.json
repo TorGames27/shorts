@@ -1,0 +1,107 @@
+{
+ "style": "story",
+ "variant": "A",
+ "format": "captions",
+ "seed": 2,
+ "accent": "orange",
+ "cover": {
+  "kicker": "LINUX",
+  "title": "Una *puerta trasera* escondida un *año*",
+  "big": "1 año",
+  "image": "hidden door code terminal"
+ },
+ "scenes": [
+  {
+   "say": "Durante un año, *Linux* llevó dentro una puerta trasera.",
+   "visual": {
+    "type": "stat",
+    "value": "365 días",
+    "label": "escondida a la vista de todos"
+   }
+  },
+  {
+   "say": "Estaba en *Anacron*, la herramienta que lanza tareas programadas cuando enciendes el ordenador.",
+   "visual": {
+    "type": "terminal",
+    "title": "bash",
+    "lines": [
+     "$ apt show anacron",
+     "Version: 2.3-46",
+     "Fecha: 18/12/2025",
+     "Estado: con puerta trasera"
+    ]
+   }
+  },
+  {
+   "say": "Entró camuflada como un arreglo de un fallo, y llegó a *Debian*, Ubuntu 26.10 y Kali.",
+   "visual": {
+    "type": "window",
+    "title": "Distribuciones afectadas",
+    "rows": [
+     "Debian | unstable y testing",
+     "Ubuntu | 26.10",
+     "Kali Linux | rama de pruebas",
+     "Debian 13 estable | a salvo"
+    ],
+    "highlight": 1
+   },
+   "card": {
+    "tag": "VERSIONES",
+    "value": "2.3-46 a 53",
+    "sub": "de Anacron"
+   }
+  },
+  {
+   "say": "Con ella, cualquiera con una cuenta normal podía convertirse en *root*, el jefe del sistema.",
+   "visual": {
+    "type": "hero",
+    "icon": "lock",
+    "label": "Usuario → root"
+   }
+  },
+  {
+   "say": "Lo cazó un investigador de *Google* en una auditoría, y Debian lo quitó en un día.",
+   "visual": {
+    "type": "progress",
+    "title": "Parche de Debian",
+    "from": 0,
+    "to": 100,
+    "unit": "%",
+    "label": "24 horas después del aviso"
+   }
+  },
+  {
+   "say": "Mi hipótesis: no es un despiste, es un *topo* paciente, como el de XZ en 2024.",
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "Sabotaje a largo plazo"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Un topo",
+    "sub": "opinión, sin confirmar"
+   }
+  },
+  {
+   "say": "Así que actualiza ya, porque esa puerta trasera estuvo abierta un *año*.",
+   "visual": {
+    "type": "terminal",
+    "title": "bash",
+    "lines": [
+     "$ sudo apt update",
+     "$ sudo apt upgrade anacron",
+     "anacron 2.3-53.1 instalado"
+    ]
+   }
+  },
+  {
+   "say": "¿Tú sigues confiando en el código abierto después de esto? Te leo en *comentarios*.",
+   "visual": {
+    "type": "hero",
+    "icon": "laptop",
+    "label": "Te leo"
+   }
+  }
+ ]
+}
