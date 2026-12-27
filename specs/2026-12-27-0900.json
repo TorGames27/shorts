@@ -80,5 +80,6 @@
     "label": "Tu primer mensaje"
    }
   }
- ]
+ ],
+ "voice": "es-ES-AlvaroNeural"
 }
