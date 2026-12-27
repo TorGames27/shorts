@@ -276,7 +276,7 @@ def draw_visual(fr, v, t, dur, acc, step_n=None):
             d.text((W / 2, gy0 + rows_ * cell + 90), v["label"], font=F("Black", ls), fill=WHITE, anchor="mm")
     elif typ == "stat":
         txt = v.get("value", ""); m = re.search(r"\d[\d.,]*", txt); kk = ease((t - .1) / 1.4)
-        if m and not re.fullmatch(r"(19|20)\d\d", m.group(0)):
+        if m and not re.fullmatch(r"(18|19|20)\d\d", m.group(0)):
             raw = m.group(0); dec = "," in raw
             num = float(raw.replace(".", "").replace(",", "."))
             cur = num * kk
