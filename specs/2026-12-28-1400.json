@@ -13,58 +13,141 @@
  "scenes": [
   {
    "say": "Amazon prometió más de 20 lanzamientos este año, y ha hecho *la mitad*.",
-   "visual": {"type": "stat", "value": "10 de 20", "label": "lanzamientos de Amazon Leo en 2026"}
+   "visual": {
+    "type": "stat",
+    "value": "10 de 20",
+    "label": "lanzamientos de Amazon Leo en 2026"
+   }
   },
   {
    "say": "Hablamos de *Amazon Leo*, el internet por satélite con el que Amazon quiere plantar cara a Starlink.",
-   "visual": {"type": "hero", "icon": "satellite", "label": "Amazon Leo vs Starlink"}
+   "visual": {
+    "type": "hero",
+    "icon": "satellite",
+    "label": "Amazon Leo vs Starlink"
+   }
   },
   {
    "say": "En febrero, la empresa dijo que este año haría más de 20 misiones para subir satélites.",
-   "visual": {"type": "window", "title": "Plan de Amazon para 2026", "rows": ["Febrero | más de 20 misiones", "19 de diciembre | 10 misiones hechas"], "highlight": 1}
+   "visual": {
+    "type": "window",
+    "title": "Plan de Amazon para 2026",
+    "rows": [
+     "Febrero | más de 20 misiones",
+     "19 de diciembre | 10 misiones hechas"
+    ],
+    "highlight": 1
+   }
   },
   {
    "say": "A 19 de diciembre, solo había volado *10*. Y el año se acaba.",
-   "visual": {"type": "progress", "title": "Misiones de 2026", "from": 0, "to": 50, "unit": "%", "label": "del plan anunciado"},
-   "card": {"tag": "MISIONES", "value": "10", "sub": "de más de 20 previstas"}
+   "visual": {
+    "type": "progress",
+    "title": "Misiones de 2026",
+    "from": 0,
+    "to": 50,
+    "unit": "%",
+    "label": "del plan anunciado"
+   },
+   "card": {
+    "tag": "MISIONES",
+    "value": "10",
+    "sub": "de más de 20 previstas"
+   }
   },
   {
    "say": "Según la propia Amazon, ya tiene más de *450* satélites en órbita.",
-   "visual": {"type": "grid", "n": 16, "icon": "satellite", "label": "más de 450 satélites"}
+   "visual": {
+    "type": "grid",
+    "n": 16,
+    "icon": "satellite",
+    "label": "más de 450 satélites"
+   }
   },
   {
    "say": "Parece mucho, pero aquí viene el problema.",
-   "visual": {"type": "hero", "icon": "warning", "label": "Falta casi todo"}
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "Falta casi todo"
+   }
   },
   {
    "say": "Su licencia en Estados Unidos es para una red de *3.232* satélites.",
-   "visual": {"type": "stat", "value": "3.232", "label": "satélites en el plan completo"},
-   "card": {"tag": "EN ÓRBITA", "value": "14%", "sub": "450 de 3.232"}
+   "visual": {
+    "type": "stat",
+    "value": "3.232",
+    "label": "satélites en el plan completo"
+   },
+   "card": {
+    "tag": "EN ÓRBITA",
+    "value": "14%",
+    "sub": "450 de 3.232"
+   }
   },
   {
    "say": "Mientras tanto, SpaceX lanzó otros *27* satélites Starlink solo el 26 de diciembre.",
-   "visual": {"type": "terminal", "title": "lanzamientos 26/12", "lines": ["> Falcon 9 · Vandenberg", "Carga: 27 Starlink", "Estado: desplegados", "> Amazon Leo", "Sin lanzamiento"]}
+   "visual": {
+    "type": "terminal",
+    "title": "lanzamientos 26/12",
+    "lines": [
+     "> Falcon 9 · Vandenberg",
+     "Carga: 27 Starlink",
+     "Estado: desplegados",
+     "> Amazon Leo",
+     "Sin lanzamiento"
+    ]
+   }
   },
   {
    "say": "¿Y por qué le cuesta tanto a una empresa con tanto dinero?",
-   "visual": {"type": "hero", "icon": "globe", "label": "El cuello de botella"}
+   "visual": {
+    "type": "hero",
+    "icon": "globe",
+    "label": "El cuello de botella"
+   }
   },
   {
    "say": "Porque Amazon no tiene cohetes propios: depende de los de otros, y SpaceX tiene los suyos.",
-   "visual": {"type": "window", "title": "Quién pone el cohete", "rows": ["SpaceX | cohetes propios", "Amazon | alquila a terceros"], "highlight": 1}
+   "visual": {
+    "type": "window",
+    "title": "Quién pone el cohete",
+    "rows": [
+     "SpaceX | cohetes propios",
+     "Amazon | alquila a terceros"
+    ],
+    "highlight": 1
+   }
   },
   {
    "say": "Mi hipótesis: en el espacio no gana quien tiene más dinero, sino quien controla los *cohetes*.",
-   "visual": {"type": "hero", "icon": "antenna", "label": "Opinión de Pablo"},
-   "card": {"tag": "MI HIPÓTESIS", "value": "Los cohetes", "sub": "opinión, no un dato"}
+   "visual": {
+    "type": "hero",
+    "icon": "antenna",
+    "label": "Opinión de Pablo"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Los cohetes",
+    "sub": "opinión, no un dato"
+   }
   },
   {
    "say": "Por eso Amazon prometió más de 20 lanzamientos, y se ha quedado en *la mitad*.",
-   "visual": {"type": "stat", "value": "10 de 20", "label": "y el año se acaba"}
+   "visual": {
+    "type": "stat",
+    "value": "10 de 20",
+    "label": "y el año se acaba"
+   }
   },
   {
    "say": "¿Tú contratarías internet por satélite de Amazon? Te leo en *comentarios*.",
-   "visual": {"type": "hero", "icon": "satellite", "label": "Te leo"}
+   "visual": {
+    "type": "hero",
+    "icon": "satellite",
+    "label": "Te leo"
+   }
   }
- ]
+ ],
+ "voice": "es-ES-AlvaroNeural"
 }
