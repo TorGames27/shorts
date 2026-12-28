@@ -1,0 +1,152 @@
+{
+ "style": "story",
+ "variant": "B",
+ "format": "presenter",
+ "seed": 14,
+ "accent": "red",
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "*Ethernet* se llama así por algo *inexistente*",
+  "big": "1973",
+  "image": "network cable glowing"
+ },
+ "scenes": [
+  {
+   "say": "El cable de tu router lleva el nombre de algo que *no existe*.",
+   "visual": {
+    "type": "hero",
+    "icon": "cable",
+    "label": "NO EXISTE"
+   }
+  },
+  {
+   "say": "Durante siglos, los físicos creyeron que el espacio estaba lleno de *éter*.",
+   "visual": {
+    "type": "hero",
+    "icon": "globe",
+    "label": "Éter luminífero"
+   }
+  },
+  {
+   "say": "Una sustancia invisible por la que viajaría la luz, igual que el sonido viaja por el *aire*.",
+   "visual": {
+    "type": "window",
+    "title": "La física del siglo XIX",
+    "rows": [
+     "Sonido | viaja por el aire",
+     "Olas | viajan por el agua",
+     "Luz | por el éter, decían"
+    ],
+    "highlight": 2
+   }
+  },
+  {
+   "say": "Pero en 1887, Michelson y Morley intentaron detectarlo con un experimento finísimo. No encontraron *nada*.",
+   "visual": {
+    "type": "stat",
+    "value": "1887",
+    "label": "el éter, desmentido"
+   },
+   "card": {
+    "tag": "EXPERIMENTO",
+    "value": "0",
+    "sub": "rastro del éter"
+   }
+  },
+  {
+   "say": "El éter no existía. Pero casi un siglo después, alguien lo *resucitó*.",
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "ÉTER = 0"
+   }
+  },
+  {
+   "say": "En 1973, en el laboratorio de Xerox en California, Bob Metcalfe diseñaba una red de *ordenadores*.",
+   "visual": {
+    "type": "hero",
+    "icon": "laptop",
+    "label": "Xerox PARC, 1973"
+   },
+   "card": {
+    "tag": "22 DE MAYO DE 1973",
+    "value": "El memo",
+    "sub": "de Bob Metcalfe"
+   }
+  },
+  {
+   "say": "Todos compartían un único cable, por el que viajaban los datos como la luz por aquel *éter*.",
+   "visual": {
+    "type": "grid",
+    "n": 12,
+    "icon": "laptop",
+    "label": "Un cable para todos"
+   }
+  },
+  {
+   "say": "Así que le puso ese nombre: éter más red. *Ethernet*.",
+   "visual": {
+    "type": "terminal",
+    "title": "bautizo",
+    "lines": [
+     "> nombre_de_la_red",
+     "éter + net",
+     "= ETHERNET"
+    ]
+   }
+  },
+  {
+   "say": "Pero eso no fue lo más sorprendente. Aquella primera red iba a 2,94 megabits por *segundo*.",
+   "visual": {
+    "type": "stat",
+    "value": "2,94 Mb/s",
+    "label": "la primera Ethernet"
+   }
+  },
+  {
+   "say": "Y este mes, el IEEE ha aprobado Ethernet a 1,6 terabits por segundo. Más de 500.000 veces más *rápido*.",
+   "visual": {
+    "type": "progress",
+    "title": "Ethernet",
+    "from": 3,
+    "to": 1600,
+    "unit": "Gb/s",
+    "label": "De 1973 a diciembre de 2026"
+   },
+   "card": {
+    "tag": "VELOCIDAD",
+    "value": "x500.000",
+    "sub": "en 53 años"
+   }
+  },
+  {
+   "say": "Mi hipótesis: un buen nombre sobrevive a la idea que lo inspiró. La física enterró el éter, y la informática lo hizo *eterno*.",
+   "visual": {
+    "type": "hero",
+    "icon": "router",
+    "label": "Sigue en tu casa"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "El nombre gana",
+    "sub": "aunque la idea muera"
+   }
+  },
+  {
+   "say": "Así que cuando enchufes el cable, acuérdate: lleva el nombre de algo que *no existe*.",
+   "visual": {
+    "type": "hero",
+    "icon": "cable",
+    "label": "ETHERNET"
+   }
+  },
+  {
+   "say": "¿Sabías de dónde venía la palabra Ethernet? Te leo en *comentarios*.",
+   "visual": {
+    "type": "hero",
+    "icon": "mail",
+    "label": "Te leo"
+   }
+  }
+ ]
+}
