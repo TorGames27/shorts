@@ -1,0 +1,152 @@
+{
+ "style": "story",
+ "variant": "B",
+ "format": "story",
+ "seed": 7,
+ "accent": "cyan",
+ "cover": {
+  "kicker": "CIBERATAQUE",
+  "title": "*Vodafone* expone datos de *25.000* clientes",
+  "big": "25.000",
+  "image": "hacked server room red"
+ },
+ "scenes": [
+  {
+   "say": "*25.000* clientes de Vodafone, con su cuenta bancaria expuesta.",
+   "visual": {
+    "type": "stat",
+    "value": "25.000",
+    "label": "clientes de Vodafone afectados"
+   }
+  },
+  {
+   "say": "Ha pasado en Reino Unido, y justo antes de *Navidad*.",
+   "visual": {
+    "type": "hero",
+    "icon": "globe",
+    "label": "Reino Unido · 22 DIC"
+   }
+  },
+  {
+   "say": "El 22 de diciembre, Vodafone detectó a alguien dentro de sus *sistemas* y lo desconectó todo.",
+   "visual": {
+    "type": "terminal",
+    "title": "vodafone-uk",
+    "lines": [
+     "> acceso no autorizado",
+     "> origen: desconocido",
+     "> aislando sistemas...",
+     "> OK: servicio móvil normal"
+    ]
+   }
+  },
+  {
+   "say": "Pero lo gordo está en el *aviso* que recibieron los clientes: correos, teléfonos, números de cuenta y parte de la tarjeta.",
+   "visual": {
+    "type": "window",
+    "title": "Datos expuestos",
+    "rows": [
+     "Correo | sí",
+     "Teléfono y contacto | sí",
+     "Número de cuenta | sí",
+     "Tarjeta | solo una parte"
+    ],
+    "highlight": 2
+   },
+   "card": {
+    "tag": "EXPUESTO",
+    "value": "Cuenta",
+    "sub": "y parte de la tarjeta"
+   }
+  },
+  {
+   "say": "Y hay un detalle muy raro. También tus *compras* recientes de móviles.",
+   "visual": {
+    "type": "hero",
+    "icon": "phone",
+    "label": "Tu última compra"
+   }
+  },
+  {
+   "say": "Lo que no salió, según ese aviso: contraseñas, PIN ni claves de la banca *online*.",
+   "visual": {
+    "type": "hero",
+    "icon": "lock",
+    "label": "Contraseñas a salvo"
+   },
+   "card": {
+    "tag": "NO SALIÓ",
+    "value": "PIN",
+    "sub": "ni contraseñas ni claves"
+   }
+  },
+  {
+   "say": "Y aquí viene el problema. Con esos datos, una llamada falsa suena totalmente *real*.",
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "Llamada entrante"
+   }
+  },
+  {
+   "say": "Te llaman de Vodafone. Saben tu correo, tu banco y qué *móvil* te compraste.",
+   "visual": {
+    "type": "window",
+    "title": "Llamada entrante",
+    "rows": [
+     "Vodafone | (falso)",
+     "Sabe tu correo | sí",
+     "Sabe tu banco | sí",
+     "Sabe tu móvil | sí"
+    ],
+    "highlight": 0
+   }
+  },
+  {
+   "say": "Y Vodafone todavía no ha explicado cómo entraron, ni si se *llevaron* los datos.",
+   "visual": {
+    "type": "grid",
+    "n": 9,
+    "icon": "file",
+    "label": "¿copiados? sin confirmar"
+   }
+  },
+  {
+   "say": "Pero ojo, que en Reino Unido la multa puede llegar al *4%* de lo que factura en todo el mundo.",
+   "visual": {
+    "type": "stat",
+    "value": "4%",
+    "label": "de la facturación global, multa máxima"
+   }
+  },
+  {
+   "say": "Mi hipótesis: esto no iba a por tu dinero directamente, iba a por el *contexto*. Con él, una estafa a medida es casi imposible de detectar.",
+   "visual": {
+    "type": "hero",
+    "icon": "shield",
+    "label": "Estafas a medida"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Contexto",
+    "sub": "para estafas creíbles"
+   }
+  },
+  {
+   "say": "Así que si te llama tu operadora, cuelga y llama tú. No seas el cliente número *25.001*.",
+   "visual": {
+    "type": "stat",
+    "value": "25.001",
+    "label": "que no seas tú"
+   }
+  },
+  {
+   "say": "¿Tú colgarías aunque supieran qué móvil compraste? Te leo en comentarios.",
+   "visual": {
+    "type": "hero",
+    "icon": "phone",
+    "label": "Te leo"
+   }
+  }
+ ]
+}
