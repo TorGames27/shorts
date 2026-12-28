@@ -1,0 +1,70 @@
+{
+ "style": "story",
+ "variant": "B",
+ "format": "captions",
+ "seed": 5,
+ "accent": "violet",
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "Los *CAPTCHA* te ponían a *trabajar*",
+  "big": "4M",
+  "image": "old book distorted letters"
+ },
+ "scenes": [
+  {
+   "say": "Cada vez que escribías un CAPTCHA, estabas trabajando *gratis*.",
+   "visual": {"type": "hero", "icon": "lock", "label": "Trabajo sin cobrar"}
+  },
+  {
+   "say": "Hablo de esas letras torcidas que te pedían para demostrar que no eras un *robot*.",
+   "visual": {"type": "window", "title": "Verificación", "rows": ["Escribe las palabras | morning  oveflow", "Soy humano | Enviar"], "highlight": 0}
+  },
+  {
+   "say": "Su objetivo oficial era frenar a los bots. Pero escondían una *segunda* misión.",
+   "visual": {"type": "hero", "icon": "warning", "label": "Misión secreta"}
+  },
+  {
+   "say": "En 2007, Luis von Ahn y su equipo de la Universidad Carnegie Mellon crearon el *reCAPTCHA*.",
+   "visual": {"type": "hero", "icon": "laptop", "label": "Carnegie Mellon, 2007"},
+   "card": {"tag": "INVENTOR", "value": "Luis von Ahn", "sub": "Universidad Carnegie Mellon"}
+  },
+  {
+   "say": "Te enseñaba *dos* palabras. Una ya la conocía el sistema y servía para comprobar que eras humano.",
+   "visual": {"type": "terminal", "title": "recaptcha", "lines": ["palabra 1: conocida", "> comprueba si eres humano", "palabra 2: desconocida", "> ???"]}
+  },
+  {
+   "say": "La otra salía de libros y periódicos antiguos escaneados, que los ordenadores no conseguían *leer*.",
+   "visual": {"type": "hero", "icon": "file", "label": "Texto borroso"}
+  },
+  {
+   "say": "Y ahí entrabas tú. Al escribirla, la estabas digitalizando *a mano*.",
+   "visual": {"type": "progress", "title": "Digitalizando archivo", "from": 8, "to": 99, "unit": "%", "label": "Gracias a millones de personas"}
+  },
+  {
+   "say": "Lo más loco es la escala. Según la universidad, en 2008 se transcribían más de 4 millones de *palabras* al día.",
+   "visual": {"type": "stat", "value": "4.000.000", "label": "palabras transcritas al día"},
+   "card": {"tag": "DATO, 2008", "value": "160 libros", "sub": "al día, según Carnegie Mellon"}
+  },
+  {
+   "say": "Y con una precisión de más del 99%. Así se digitalizaron, por ejemplo, viejos archivos del *New York Times*.",
+   "visual": {"type": "grid", "n": 16, "icon": "file", "label": "Archivos antiguos"}
+  },
+  {
+   "say": "La idea gustó tanto que en 2009 la compró *Google*. Y tiempo después las palabras dieron paso a fotos de semáforos y pasos de cebra.",
+   "visual": {"type": "window", "title": "Evolución", "rows": ["2007 | Palabras de libros viejos", "2009 | Lo compra Google", "Después | Fotos de calles"], "highlight": 1}
+  },
+  {
+   "say": "Mi hipótesis: cuando algo en internet es gratis, casi siempre estás *aportando* algo a cambio, aunque no lo veas.",
+   "visual": {"type": "hero", "icon": "globe", "label": "Nada es gratis"},
+   "card": {"tag": "MI HIPÓTESIS", "value": "Tú eres el trabajo", "sub": "aunque no lo notes"}
+  },
+  {
+   "say": "Así que ya lo sabes: cada CAPTCHA que escribiste fue un ratito trabajando *gratis*.",
+   "visual": {"type": "hero", "icon": "lock", "label": "Gracias por tu ayuda"}
+  },
+  {
+   "say": "¿Tú sabías que estabas ayudando a digitalizar libros? Te leo en comentarios.",
+   "visual": {"type": "stat", "value": "?", "label": "Te leo en comentarios"}
+  }
+ ]
+}
