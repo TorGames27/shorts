@@ -1,0 +1,63 @@
+{
+ "style": "story",
+ "variant": "C",
+ "format": "presenter",
+ "seed": 13,
+ "accent": "violet",
+ "counter": {"total": 3, "label": "claves"},
+ "cover": {
+  "kicker": "SUBIDAS",
+  "title": "Tu *factura* sube en enero, salvo en *Digi*",
+  "big": "+10 €",
+  "image": "invoice calculator coins"
+ },
+ "scenes": [
+  {
+   "say": "Tres operadoras te suben la *factura* en enero. Y una no.",
+   "visual": {"type": "stat", "value": "+10 €", "label": "al mes, en el peor caso"}
+  },
+  {
+   "say": "Movistar, Vodafone y Orange tienen casi el 80% de la banda ancha. Van las 3 *claves*.",
+   "visual": {"type": "window", "title": "Subidas de enero", "rows": ["Movistar | desde el 13 de enero", "Vodafone | desde el 1 de enero", "Orange | sin fecha confirmada"], "highlight": 0}
+  },
+  {
+   "say": "Primera clave: Movistar sube un *3,2%* el 13 de enero, unos 3,9 euros en la cuota.",
+   "visual": {"type": "hero", "icon": "router", "label": "13 DE ENERO"},
+   "card": {"tag": "MOVISTAR", "value": "+3,2%", "sub": "unos 3,9 € en la cuota"},
+   "step": true
+  },
+  {
+   "say": "Y si le sumas móvil, fútbol y Movistar Plus, la subida puede rozar los *10* euros al mes.",
+   "visual": {"type": "progress", "title": "Subida mensual con todo", "from": 0, "to": 10, "unit": " €", "label": "cuota + móvil + TV"}
+  },
+  {
+   "say": "Segunda clave: Vodafone sube desde el 1 de enero, unos *1,77* euros de media. Pero no afecta a Lowi ni a Finetwork.",
+   "visual": {"type": "window", "title": "Vodafone 2027", "rows": ["Solo móvil | +1,1 €", "Solo fibra | +1,15 €", "Fibra y móvil | +2,03 €", "Familias y negocios | +3,48 €"], "highlight": 2},
+   "step": true
+  },
+  {
+   "say": "Tercera clave: Orange subirá en torno a un *3%*, aunque aún no ha confirmado la fecha.",
+   "visual": {"type": "terminal", "title": "orange_2027", "lines": ["> tarifa --2027", "subida: ~3%", "fecha: sin confirmar", "previsto: 1-15 enero"]},
+   "card": {"tag": "ORANGE", "value": "~3%", "sub": "primera quincena de enero"},
+   "step": true
+  },
+  {
+   "say": "Y aquí viene lo curioso. Digi dice que en 2027 mantiene sus *precios*.",
+   "visual": {"type": "hero", "icon": "shield", "label": "DIGI: +0 €"},
+   "card": {"tag": "DIGI", "value": "0 €", "sub": "de subida en 2027"}
+  },
+  {
+   "say": "Mi hipótesis: con las tres grandes subiendo a la vez, Digi va a seguir quitándoles *clientes* todo el año.",
+   "visual": {"type": "grid", "n": 16, "icon": "phone", "label": "portabilidades"},
+   "card": {"tag": "MI HIPÓTESIS", "value": "Digi gana", "sub": "otro año de fugas"}
+  },
+  {
+   "say": "Así que mira bien tu próxima *factura*: en enero, tres operadoras te la suben.",
+   "visual": {"type": "hero", "icon": "file", "label": "REVISA TU FACTURA"}
+  },
+  {
+   "say": "¿Tú cambiarías de operadora por esta subida? Te leo en *comentarios*.",
+   "visual": {"type": "hero", "icon": "phone", "label": "TE LEO"}
+  }
+ ]
+}
