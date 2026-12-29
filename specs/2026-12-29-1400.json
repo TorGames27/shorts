@@ -1,0 +1,146 @@
+{
+ "style": "story",
+ "variant": "C",
+ "format": "captions",
+ "seed": 11,
+ "accent": "red",
+ "counter": {
+  "total": 3,
+  "label": "claves"
+ },
+ "cover": {
+  "kicker": "ALERTA",
+  "title": "Agujero abierto en routers de *Movistar* y *O2*",
+  "big": "9,4",
+  "image": "home wifi router night"
+ },
+ "scenes": [
+  {
+   "say": "Si tu router es de Movistar u O2, puede tener un *agujero* abierto.",
+   "visual": {
+    "type": "stat",
+    "value": "9,4",
+    "label": "de gravedad sobre 10"
+   }
+  },
+  {
+   "say": "Son dos fallos distintos, y el más grave no es el más famoso. Van las 3 *claves*.",
+   "visual": {
+    "type": "window",
+    "title": "Routers HGU",
+    "rows": [
+     "Movistar | fibra en casa",
+     "O2 | mismo router",
+     "Fallos | 2 distintos"
+    ],
+    "highlight": 2
+   }
+  },
+  {
+   "say": "Primera clave: los HGU de primera generación, con WiFi 5, tienen un fallo llamado *WPSplinter*.",
+   "visual": {
+    "type": "window",
+    "title": "Afectados por WPSplinter",
+    "rows": [
+     "MitraStar GPT-2541GNAC | 1ª generación",
+     "Askey RTF3505VW | 1ª generación"
+    ],
+    "highlight": 0
+   },
+   "step": true
+  },
+  {
+   "say": "Está en un componente de Broadcom, y basta con estar al alcance de tu WiFi, sin saber la *contraseña*.",
+   "visual": {
+    "type": "hero",
+    "icon": "wifi",
+    "label": "SIN CONTRASEÑA"
+   }
+  },
+  {
+   "say": "Segunda clave: el modelo más nuevo de MitraStar tiene otro fallo, con una nota de *9,4* sobre 10.",
+   "visual": {
+    "type": "terminal",
+    "title": "GPT-2741GNAC",
+    "lines": [
+     "> CVE-2026-155970",
+     "> mhs_diagnose.cgi",
+     "inyección de comandos",
+     "-> privilegios de admin",
+     "-> cambiar DNS, abrir SSH"
+    ]
+   },
+   "card": {
+    "tag": "GRAVEDAD",
+    "value": "9,4/10",
+    "sub": "CVE-2026-155970"
+   },
+   "step": true
+  },
+  {
+   "say": "Eso sí, para usarlo el atacante necesita estar ya dentro de tu red, o tener la clave del *panel*.",
+   "visual": {
+    "type": "hero",
+    "icon": "lock",
+    "label": "ACCESO LOCAL"
+   }
+  },
+  {
+   "say": "Tercera clave: Telefónica ya está probando un *parche* para los de primera generación, y se instala solo.",
+   "visual": {
+    "type": "hero",
+    "icon": "router",
+    "label": "SE ACTUALIZA SOLO"
+   },
+   "card": {
+    "tag": "PARCHE",
+    "value": "En prueba",
+    "sub": "sin reset ni descargas"
+   },
+   "step": true
+  },
+  {
+   "say": "Mientras llega, quita el acceso remoto al panel y pon una contraseña fuerte. Y nunca subas fotos de la *pegatina*.",
+   "visual": {
+    "type": "window",
+    "title": "Panel del router",
+    "rows": [
+     "Acceso remoto | Desactivado",
+     "Contraseña admin | Larga y única",
+     "Foto de la etiqueta | No la compartas"
+    ],
+    "highlight": 2
+   }
+  },
+  {
+   "say": "Mi hipótesis: el router de la operadora es el aparato más *olvidado* de casa, y casi nadie sabe qué modelo tiene.",
+   "visual": {
+    "type": "grid",
+    "n": 12,
+    "icon": "router",
+    "label": "uno en cada salón"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "El gran olvidado",
+    "sub": "de la casa conectada"
+   }
+  },
+  {
+   "say": "Así que mira la pegatina de tu router, porque el *agujero* puede estar ahí abierto.",
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "MIRA LA ETIQUETA"
+   }
+  },
+  {
+   "say": "¿Tú sabes qué modelo de router tienes en casa? Te leo en *comentarios*.",
+   "visual": {
+    "type": "hero",
+    "icon": "router",
+    "label": "¿CUÁL TIENES?"
+   }
+  }
+ ]
+}
