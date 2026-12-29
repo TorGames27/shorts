@@ -1,0 +1,152 @@
+{
+ "style": "story",
+ "variant": "C",
+ "format": "pip",
+ "seed": 3,
+ "accent": "orange",
+ "counter": {
+  "total": 3,
+  "label": "cosas"
+ },
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "Robaron la *primera* contraseña al *instante*",
+  "big": "1962",
+  "image": "padlock glowing keyboard"
+ },
+ "scenes": [
+  {
+   "say": "La primera contraseña informática fue robada casi nada más *nacer*.",
+   "visual": {
+    "type": "stat",
+    "value": "1962",
+    "label": "primer robo de contraseñas"
+   }
+  },
+  {
+   "say": "Nació en el *MIT*, a principios de los años 60. Y tiene 3 historias que casi nadie conoce.",
+   "visual": {
+    "type": "hero",
+    "icon": "lock",
+    "label": "MIT · CTSS"
+   }
+  },
+  {
+   "say": "La primera: no se inventó para proteger secretos. Varios investigadores compartían el mismo ordenador, y la clave separaba los *archivos* de cada uno.",
+   "visual": {
+    "type": "window",
+    "title": "CTSS · usuarios",
+    "rows": [
+     "Usuario 1 | sus archivos",
+     "Usuario 2 | sus archivos",
+     "Usuario 3 | sus archivos"
+    ],
+    "highlight": 1
+   },
+   "step": true
+  },
+  {
+   "say": "También repartía el tiempo de máquina. Y ahí empezó el *problema*.",
+   "visual": {
+    "type": "progress",
+    "title": "Tiempo de ordenador",
+    "from": 0,
+    "to": 100,
+    "unit": "%",
+    "label": "Cuota agotada"
+   }
+  },
+  {
+   "say": "La segunda: en 1962, el doctorando Allan Scherr solo tenía 4 horas de ordenador a la *semana*.",
+   "visual": {
+    "type": "hero",
+    "icon": "laptop",
+    "label": "4 h / semana"
+   },
+   "card": {
+    "tag": "SU CUOTA",
+    "value": "4 h",
+    "sub": "a la semana"
+   },
+   "step": true
+  },
+  {
+   "say": "Así que pidió imprimir el archivo con *todas* las contraseñas. Lo encargó un viernes por la noche y lo recogió el sábado de madrugada.",
+   "visual": {
+    "type": "terminal",
+    "title": "CTSS",
+    "lines": [
+     "> PRINT PASSWORD FILE",
+     "Viernes, de noche...",
+     "Imprimiendo...",
+     "Recogido el sábado"
+    ]
+   }
+  },
+  {
+   "say": "Para despistar, repartió la lista entre otros usuarios. Lo confesó unos 25 años *después*.",
+   "visual": {
+    "type": "hero",
+    "icon": "file",
+    "label": "Lista repartida"
+   },
+   "card": {
+    "tag": "CONFESIÓN",
+    "value": "25 años",
+    "sub": "después"
+   }
+  },
+  {
+   "say": "La tercera: en 1966, un fallo mezcló el mensaje de bienvenida con el archivo de *claves*.",
+   "visual": {
+    "type": "window",
+    "title": "Mensaje de bienvenida",
+    "rows": [
+     "usuario1 | ********",
+     "usuario2 | ********",
+     "usuario3 | ********"
+    ],
+    "highlight": 0
+   },
+   "step": true
+  },
+  {
+   "say": "Cualquiera que entraba veía las contraseñas de *todos*.",
+   "visual": {
+    "type": "grid",
+    "n": 16,
+    "icon": "lock",
+    "label": "Todas a la vista"
+   }
+  },
+  {
+   "say": "Mi hipótesis: la contraseña casi nunca falla por la técnica, sino por las *personas*. Por eso hoy conviene activar la verificación en dos pasos.",
+   "visual": {
+    "type": "hero",
+    "icon": "shield",
+    "label": "Doble verificación"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Fallo humano",
+    "sub": "no técnico"
+   }
+  },
+  {
+   "say": "Así que si tu clave es débil, acuérdate: la primera fue robada casi nada más *nacer*.",
+   "visual": {
+    "type": "stat",
+    "value": "1962",
+    "label": "y seguimos igual"
+   }
+  },
+  {
+   "say": "¿Tú usas la misma contraseña en varios sitios? Te leo en comentarios.",
+   "visual": {
+    "type": "hero",
+    "icon": "lock",
+    "label": "Te leo"
+   }
+  }
+ ]
+}
