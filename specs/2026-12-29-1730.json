@@ -4,7 +4,10 @@
  "format": "story",
  "seed": 8,
  "accent": "green",
- "counter": {"total": 3, "label": "cosas"},
+ "counter": {
+  "total": 3,
+  "label": "cosas"
+ },
  "cover": {
   "kicker": "¿SABÍAS QUE...?",
   "title": "El primer *ratón* era de *madera*",
@@ -12,17 +15,134 @@
   "image": "vintage wooden box wires"
  },
  "scenes": [
-  {"say": "Tu ratón tiene un abuelo hecho de *madera*.", "visual": {"type": "stat", "value": "1964", "label": "un ratón de madera"}},
-  {"say": "Nació en California, en el instituto SRI. Y esconde 3 historias que casi nadie *conoce*.", "visual": {"type": "hero", "icon": "laptop", "label": "SRI · California"}},
-  {"say": "La primera: era una simple caja de madera con dos ruedas *metálicas* debajo.", "visual": {"type": "window", "title": "Prototipo · 1964", "rows": ["Carcasa | Madera", "Ruedas | 2 metálicas", "Cable | Por detrás"], "highlight": 0}, "step": true},
-  {"say": "Una rueda medía el movimiento horizontal y la otra, el *vertical*. Lo ideó Douglas Engelbart y lo construyó su ingeniero Bill English.", "visual": {"type": "terminal", "title": "prototipo", "lines": ["> rueda 1: eje horizontal", "> rueda 2: eje vertical", "cursor en movimiento"]}, "card": {"tag": "INVENTOR", "value": "Engelbart", "sub": "y Bill English, en el SRI"}},
-  {"say": "Pero su nombre oficial era mucho más *raro*.", "visual": {"type": "hero", "icon": "file", "label": "Nombre oficial"}},
-  {"say": "La segunda: en la patente se llamaba indicador de posición X e Y para un sistema de *pantalla*.", "visual": {"type": "window", "title": "Patente US 3.541.541", "rows": ["Nombre | Indicador de posición X-Y", "Solicitada | 1967", "Concedida | 1970"], "highlight": 0}, "step": true},
-  {"say": "Lo de ratón salió solo: el cable por detrás parecía una *cola*.", "visual": {"type": "hero", "icon": "cable", "label": "La cola del ratón"}},
-  {"say": "La tercera es la que más duele: Engelbart no cobró regalías por su *invento*.", "visual": {"type": "hero", "icon": "lock", "label": "Sin regalías"}, "step": true},
-  {"say": "La patente caducó antes de que el ratón llegara a los ordenadores de casa. Y, según contó él mismo, el SRI se la licenció a Apple por unos 40.000 *dólares*.", "visual": {"type": "stat", "value": "40.000 $", "label": "licencia a Apple, según Engelbart"}, "card": {"tag": "LICENCIA", "value": "40.000 $", "sub": "según Engelbart"}},
-  {"say": "Mi hipótesis: los inventos que cambian el mundo casi nunca hacen rico a quien los imagina, sino a quien los *vende*.", "visual": {"type": "hero", "icon": "globe", "label": "Inventar no es vender"}, "card": {"tag": "MI HIPÓTESIS", "value": "Gana quien vende", "sub": "no quien inventa"}},
-  {"say": "Así que la próxima vez que hagas clic, acuérdate de su abuelo de *madera*.", "visual": {"type": "stat", "value": "1964", "label": "el abuelo de tu ratón"}},
-  {"say": "¿Tú habrías vendido tu invento por 40.000 dólares? Te leo en comentarios.", "visual": {"type": "hero", "icon": "laptop", "label": "Te leo"}}
- ]
+  {
+   "say": "Tu ratón tiene un abuelo hecho de *madera*.",
+   "visual": {
+    "type": "stat",
+    "value": "1964",
+    "label": "un ratón de madera"
+   }
+  },
+  {
+   "say": "Nació en California, en el instituto SRI. Y esconde 3 historias que casi nadie *conoce*.",
+   "visual": {
+    "type": "hero",
+    "icon": "laptop",
+    "label": "SRI · California"
+   }
+  },
+  {
+   "say": "La primera: era una simple caja de madera con dos ruedas *metálicas* debajo.",
+   "visual": {
+    "type": "window",
+    "title": "Prototipo · 1964",
+    "rows": [
+     "Carcasa | Madera",
+     "Ruedas | 2 metálicas",
+     "Cable | Por detrás"
+    ],
+    "highlight": 0
+   },
+   "step": true
+  },
+  {
+   "say": "Una rueda medía el movimiento horizontal y la otra, el *vertical*. Lo ideó Douglas Engelbart y lo construyó su ingeniero Bill English.",
+   "visual": {
+    "type": "terminal",
+    "title": "prototipo",
+    "lines": [
+     "> rueda 1: eje horizontal",
+     "> rueda 2: eje vertical",
+     "cursor en movimiento"
+    ]
+   },
+   "card": {
+    "tag": "INVENTOR",
+    "value": "Engelbart",
+    "sub": "y Bill English, en el SRI"
+   }
+  },
+  {
+   "say": "Pero su nombre oficial era mucho más *raro*.",
+   "visual": {
+    "type": "hero",
+    "icon": "file",
+    "label": "Nombre oficial"
+   }
+  },
+  {
+   "say": "La segunda: en la patente se llamaba indicador de posición X e Y para un sistema de *pantalla*.",
+   "visual": {
+    "type": "window",
+    "title": "Patente US 3.541.541",
+    "rows": [
+     "Nombre | Indicador de posición X-Y",
+     "Solicitada | 1967",
+     "Concedida | 1970"
+    ],
+    "highlight": 0
+   },
+   "step": true
+  },
+  {
+   "say": "Lo de ratón salió solo: el cable por detrás parecía una *cola*.",
+   "visual": {
+    "type": "hero",
+    "icon": "cable",
+    "label": "La cola del ratón"
+   }
+  },
+  {
+   "say": "La tercera es la que más duele: Engelbart no cobró regalías por su *invento*.",
+   "visual": {
+    "type": "hero",
+    "icon": "lock",
+    "label": "Sin regalías"
+   },
+   "step": true
+  },
+  {
+   "say": "La patente caducó antes de que el ratón llegara a los ordenadores de casa. Y, según contó él mismo, el SRI se la licenció a Apple por unos 40.000 *dólares*.",
+   "visual": {
+    "type": "stat",
+    "value": "40.000 $",
+    "label": "licencia a Apple, según Engelbart"
+   },
+   "card": {
+    "tag": "LICENCIA",
+    "value": "40.000 $",
+    "sub": "según Engelbart"
+   }
+  },
+  {
+   "say": "Mi hipótesis: los inventos que cambian el mundo casi nunca hacen rico a quien los imagina, sino a quien los *vende*.",
+   "visual": {
+    "type": "hero",
+    "icon": "globe",
+    "label": "Inventar no es vender"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Gana quien vende",
+    "sub": "no quien inventa"
+   }
+  },
+  {
+   "say": "Así que la próxima vez que hagas clic, acuérdate de su abuelo de *madera*.",
+   "visual": {
+    "type": "stat",
+    "value": "1964",
+    "label": "el abuelo de tu ratón"
+   }
+  },
+  {
+   "say": "¿Tú habrías vendido tu invento por 40.000 dólares? Te leo en comentarios.",
+   "visual": {
+    "type": "hero",
+    "icon": "laptop",
+    "label": "Te leo"
+   }
+  }
+ ],
+ "voice": "es-ES-AlvaroNeural"
 }
