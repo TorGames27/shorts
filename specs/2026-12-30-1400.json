@@ -1,0 +1,83 @@
+{
+ "style": "story",
+ "variant": "A",
+ "format": "story",
+ "seed": 2,
+ "accent": "orange",
+ "cover": {
+  "kicker": "CIBERSEGURIDAD",
+  "title": "Hacienda, *hackeada* otra vez en *15 días*",
+  "big": "2",
+  "image": "tax letter envelope"
+ },
+ "scenes": [
+  {
+   "say": "A *Hacienda* le han robado datos dos veces en dos semanas.",
+   "visual": {
+    "type": "stat",
+    "value": "2",
+    "label": "ataques en dos semanas"
+   }
+  },
+  {
+   "say": "Primero, entre el 4 y el 9 de diciembre, sacaron nombres ligados a cada NIF. Y el 26 de diciembre *volvieron* a entrar.",
+   "visual": {
+    "type": "window",
+    "title": "Sede electrónica AEAT",
+    "rows": [
+     "4-9 dic | Nombres y apellidos por NIF",
+     "26 dic | Domicilio y fecha de nacimiento"
+    ],
+    "highlight": 1
+   }
+  },
+  {
+   "say": "Esta vez se llevaron también domicilios fiscales y fechas de nacimiento. Y entraron con *certificados* digitales válidos, como un contribuyente más.",
+   "visual": {
+    "type": "hero",
+    "icon": "lock",
+    "label": "Certificado válido"
+   },
+   "card": {
+    "tag": "EXPUESTO",
+    "value": "4 datos",
+    "sub": "nombre, apellidos, domicilio y nacimiento"
+   }
+  },
+  {
+   "say": "Y aquí viene el peligro. Con eso pueden mandarte una *carta* falsa de Hacienda que parece real. Antes de pagar, mete su código CSV en la sede electrónica.",
+   "visual": {
+    "type": "hero",
+    "icon": "mail",
+    "label": "Carta falsa"
+   },
+   "card": {
+    "tag": "CONSEJO DE LA AEAT",
+    "value": "Código CSV",
+    "sub": "compruébalo antes de pagar"
+   }
+  },
+  {
+   "say": "Mi hipótesis: no han reventado la puerta, han usado *llaves* robadas. Y eso es mucho más difícil de cerrar. Por eso, dos veces en dos semanas no me parece casualidad.",
+   "visual": {
+    "type": "grid",
+    "n": 16,
+    "icon": "lock",
+    "label": "llaves de otros"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Llaves robadas",
+    "sub": "no una cerradura rota"
+   }
+  },
+  {
+   "say": "¿Tú te fiarías de una carta de Hacienda? Te leo en comentarios.",
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "Comprueba antes"
+   }
+  }
+ ]
+}
