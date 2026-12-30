@@ -1,0 +1,90 @@
+{
+ "style": "story",
+ "variant": "A",
+ "format": "captions",
+ "seed": 6,
+ "accent": "cyan",
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "El primer *virus* traía su *dirección*",
+  "big": "1986",
+  "image": "old floppy disk"
+ },
+ "scenes": [
+  {
+   "say": "El primer virus de PC venía *firmado* con la dirección de sus creadores.",
+   "visual": {
+    "type": "stat",
+    "value": "1986",
+    "label": "un virus con remite"
+   }
+  },
+  {
+   "say": "Se llamaba *Brain*. Lo escribieron dos hermanos en Lahore, Pakistán, para proteger un programa médico que les copiaban.",
+   "visual": {
+    "type": "hero",
+    "icon": "file",
+    "label": "Disquete infectado"
+   },
+   "card": {
+    "tag": "ENERO DE 1986",
+    "value": "Brain",
+    "sub": "Amjad y Basit Farooq Alvi"
+   }
+  },
+  {
+   "say": "Se escondía en el arranque del *disquete*. Y dentro dejaba un mensaje con su dirección y tres teléfonos para llamarles.",
+   "visual": {
+    "type": "terminal",
+    "title": "sector de arranque",
+    "lines": [
+     "Welcome to the Dungeon",
+     "BRAIN COMPUTER SERVICES",
+     "730 Nizam Block",
+     "Allama Iqbal Town",
+     "Lahore - Pakistan",
+     "3 telefonos de contacto"
+    ]
+   }
+  },
+  {
+   "say": "Pero lo más loco vino después. En 2011, la empresa F-Secure fue a esa dirección y los hermanos *seguían* allí, ahora con un proveedor de internet.",
+   "visual": {
+    "type": "window",
+    "title": "Del virus al internet",
+    "rows": [
+     "1986 | Brain infecta disquetes",
+     "2011 | F-Secure los visita",
+     "Hoy | Brain Net, proveedor de internet"
+    ],
+    "highlight": 1
+   },
+   "card": {
+    "tag": "25 AÑOS DESPUÉS",
+    "value": "Misma dirección",
+    "sub": "según F-Secure y la prensa"
+   }
+  },
+  {
+   "say": "Mi hipótesis: Brain nació como un *candado* antipiratería, no como un arma. Así que la próxima vez que salte tu antivirus, acuérdate: el primero venía firmado.",
+   "visual": {
+    "type": "hero",
+    "icon": "shield",
+    "label": "Del candado al antivirus"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Un candado",
+    "sub": "que se les fue de las manos"
+   }
+  },
+  {
+   "say": "¿Tú llamarías al teléfono de un *virus*? Te leo en comentarios.",
+   "visual": {
+    "type": "hero",
+    "icon": "phone",
+    "label": "Llama para vacunar"
+   }
+  }
+ ]
+}
