@@ -1,0 +1,42 @@
+{
+ "style": "story",
+ "variant": "A",
+ "format": "pip",
+ "seed": 10,
+ "accent": "green",
+ "cover": {
+  "kicker": "TELECOS",
+  "title": "Tu *fibra* acaba en manos de un *fondo*",
+  "big": "711M€",
+  "image": "fiber optic cables glowing"
+ },
+ "scenes": [
+  {
+   "say": "Las operadoras están vendiendo sus redes. Y las compran *fondos*.",
+   "visual": {"type": "stat", "value": "711 M€", "label": "por una red de fibra"}
+  },
+  {
+   "say": "Liberty Global vende el 56,8% de Wyre, su red de fibra en Flandes, al fondo francés *Ardian*. Por 711 millones, según la propia empresa.",
+   "visual": {"type": "window", "title": "Wyre · Flandes", "rows": ["Comprador | Fondo Ardian", "Paquete | 56,8% de la red", "Precio | 711 millones de euros"], "highlight": 0},
+   "card": {"tag": "VENTA", "value": "56,8%", "sub": "de la red de fibra"}
+  },
+  {
+   "say": "Pero lo llamativo es otra cosa. Liberty se quedará solo con un *10%* de esa red.",
+   "visual": {"type": "hero", "icon": "cable", "label": "Solo el 10%"},
+   "card": {"tag": "LE QUEDA", "value": "10%", "sub": "de su propia red"}
+  },
+  {
+   "say": "El motivo es reducir *deuda* antes de salir a bolsa en 2027. Y no es un caso aislado: en España, Digi también ha vendido su fibra a Onivia.",
+   "visual": {"type": "terminal", "title": "redes vendidas", "lines": ["> Wyre (Bélgica) -> Ardian", "> Digi (España) -> Onivia", "> motivo: menos deuda", "> siguiente: ?"]}
+  },
+  {
+   "say": "Mi hipótesis: las operadoras acabarán *alquilando* las redes que construyeron, y competirán solo en precio. Las redes ya se venden, y las compran fondos.",
+   "visual": {"type": "grid", "n": 16, "icon": "server", "label": "redes de alquiler"},
+   "card": {"tag": "MI HIPÓTESIS", "value": "Red alquilada", "sub": "competir solo en precio"}
+  },
+  {
+   "say": "¿Tú pagarías más por una operadora con red propia? Te leo en comentarios.",
+   "visual": {"type": "hero", "icon": "router", "label": "Red propia"}
+  }
+ ]
+}
