@@ -79,5 +79,6 @@
     "label": "Comprueba antes"
    }
   }
- ]
+ ],
+ "voice": "es-ES-AlvaroNeural"
 }
