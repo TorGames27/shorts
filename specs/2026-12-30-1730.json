@@ -1,0 +1,41 @@
+{
+ "style": "story",
+ "variant": "A",
+ "format": "presenter",
+ "seed": 2,
+ "accent": "red",
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "Internet *no* teme a los *tiburones*",
+  "big": "0,5%",
+  "image": "undersea cable ocean floor"
+ },
+ "scenes": [
+  {
+   "say": "Google protegió sus cables de los *tiburones*. Y casi no hacía falta.",
+   "visual": {"type": "hero", "icon": "cable", "label": "¿Anti-tiburones?"}
+  },
+  {
+   "say": "Desde finales de los años 80 hay tiburones fotografiados *mordiendo* cables bajo el mar. Por eso Google forró los suyos con una funda tipo kevlar. Pero los datos cuentan otra historia.",
+   "visual": {"type": "window", "title": "Cables y tiburones", "rows": ["Años 80 | Primeros mordiscos", "Google | Funda tipo kevlar", "Datos | Otra historia"], "highlight": 1}
+  },
+  {
+   "say": "Según la asociación internacional de cables submarinos, los peces causaron solo el 0,5% de las averías hasta 2006. Y entre 2007 y 2014, *ninguna*.",
+   "visual": {"type": "stat", "value": "0,5%", "label": "averías por mordiscos"},
+   "card": {"tag": "2007-2014", "value": "0", "sub": "averías por tiburones"}
+  },
+  {
+   "say": "El enemigo real es otro: barcos de pesca y *anclas* causan cerca de dos tercios de las más de 100 averías al año.",
+   "visual": {"type": "progress", "title": "Averías de cables", "from": 0, "to": 66, "unit": "%", "label": "Pesca y anclas"}
+  },
+  {
+   "say": "Mi hipótesis: nos asustan las amenazas de película, pero internet se rompe por *descuidos*. Así que el peligro de tus cables bajo el mar no son los tiburones.",
+   "visual": {"type": "hero", "icon": "warning", "label": "Descuidos"},
+   "card": {"tag": "MI HIPÓTESIS", "value": "Descuidos", "sub": "más que tiburones"}
+  },
+  {
+   "say": "¿Tú también creías lo de los tiburones? Te leo en *comentarios*.",
+   "visual": {"type": "hero", "icon": "globe", "label": "Te leo"}
+  }
+ ]
+}
