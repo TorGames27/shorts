@@ -16,3 +16,4 @@ for i, t in enumerate(L):
     d = C.tts(t, f"/tmp/z{i}.wav"); assert d, i
     os.system(f"ffmpeg -y -loglevel error -i /tmp/z{i}.wav barvoz/z{i}.flac"); info.append([t, d, C.LAST_WORDS])
 json.dump(info, open("barvoz/info3.json", "w"), ensure_ascii=False)
+# intento 2
