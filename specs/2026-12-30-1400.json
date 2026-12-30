@@ -36,7 +36,7 @@
    "visual": {
     "type": "hero",
     "icon": "lock",
-    "label": "Certificado válido"
+    "label": "Llave válida"
    },
    "card": {
     "tag": "EXPUESTO",
@@ -76,7 +76,7 @@
    "visual": {
     "type": "hero",
     "icon": "warning",
-    "label": "Comprueba antes"
+    "label": "Comprueba"
    }
   }
  ],
