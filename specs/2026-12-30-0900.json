@@ -86,5 +86,6 @@
     "label": "Llama para vacunar"
    }
   }
- ]
+ ],
+ "voice": "es-ES-AlvaroNeural"
 }
