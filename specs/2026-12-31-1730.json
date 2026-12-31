@@ -1,0 +1,71 @@
+{
+ "style": "story",
+ "variant": "B",
+ "format": "pip",
+ "seed": 0,
+ "accent": "orange",
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "Hubo años con un minuto de *61 segundos*",
+  "big": "61 s",
+  "image": "atomic clock midnight"
+ },
+ "scenes": [
+  {
+   "say": "Hay Nocheviejas en las que el último minuto dura *61* segundos.",
+   "visual": {"type": "stat", "value": "23:59:60", "label": "una hora que no debería existir"}
+  },
+  {
+   "say": "El reloj marca las 23:59:59. Y en vez de saltar a medianoche, aparece una hora *imposible*.",
+   "visual": {"type": "terminal", "title": "reloj UTC", "lines": ["23:59:58", "23:59:59", "23:59:60", "00:00:00"]}
+  },
+  {
+   "say": "Se llama *segundo intercalar*. Y la culpa es de la Tierra, que no gira siempre igual.",
+   "visual": {"type": "hero", "icon": "globe", "label": "Gira a destiempo"}
+  },
+  {
+   "say": "Los relojes atómicos son exactos. Cuando la Tierra se desfasa casi un segundo, se añade uno extra para *cuadrar*.",
+   "visual": {"type": "window", "title": "Hora mundial", "rows": ["Reloj atómico | exacto", "Rotación de la Tierra | irregular", "Desfase máximo | 0,9 segundos"], "highlight": 2},
+   "card": {"tag": "LÍMITE", "value": "0,9 s", "sub": "de desfase"}
+  },
+  {
+   "say": "Desde 1972 se ha hecho *27* veces. La última, en la Nochevieja de 2016.",
+   "visual": {"type": "stat", "value": "27", "label": "segundos extra desde 1972"}
+  },
+  {
+   "say": "Pero para un ordenador, un segundo que no existe es un *problema*.",
+   "visual": {"type": "hero", "icon": "warning", "label": "Fecha imposible"}
+  },
+  {
+   "say": "El 30 de junio de 2012 se añadió otro. Y varias webs famosas se *tropezaron*.",
+   "visual": {"type": "window", "title": "Estado de servicios", "rows": ["Reddit | caídas", "LinkedIn | problemas", "Qantas | reservas sin servicio"], "highlight": 2},
+   "card": {"tag": "30 JUN 2012", "value": "1 s", "sub": "bastó para tumbarlas"}
+  },
+  {
+   "say": "La causa fue un fallo en Linux y en programas Java que dejaba los servidores *bloqueados*.",
+   "visual": {"type": "terminal", "title": "servidor", "lines": ["> date", "23:59:60", "kernel: bloqueo", "> reiniciando..."]}
+  },
+  {
+   "say": "Y aquí viene lo curioso. Google no lo mete de golpe: lo *estira* poco a poco durante 24 horas.",
+   "visual": {"type": "progress", "title": "Segundo estirado", "from": 0, "to": 100, "unit": "%", "label": "repartido en 24 horas"}
+  },
+  {
+   "say": "Tanto lío dio que, en 2022, los guardianes del tiempo votaron *jubilarlo* a partir de 2035.",
+   "visual": {"type": "hero", "icon": "server", "label": "Adiós al segundo extra"},
+   "card": {"tag": "FIN", "value": "2035", "sub": "sin segundos extra"}
+  },
+  {
+   "say": "Mi hipótesis: ya no ajustamos los ordenadores al planeta. Ajustamos el planeta a los *ordenadores*.",
+   "visual": {"type": "hero", "icon": "chip", "label": "Manda la máquina"},
+   "card": {"tag": "MI HIPÓTESIS", "value": "Manda el reloj", "sub": "no la Tierra"}
+  },
+  {
+   "say": "Así que esta noche, en las campanadas, acuérdate: hubo años con un minuto de *61* segundos.",
+   "visual": {"type": "stat", "value": "61 s", "label": "el minuto más largo"}
+  },
+  {
+   "say": "¿Tú te habrías dado cuenta de ese segundo extra? Te leo en *comentarios*.",
+   "visual": {"type": "hero", "icon": "laptop", "label": "Te leo"}
+  }
+ ]
+}
