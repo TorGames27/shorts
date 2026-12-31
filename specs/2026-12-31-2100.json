@@ -1,0 +1,157 @@
+{
+ "style": "story",
+ "variant": "B",
+ "format": "captions",
+ "seed": 9,
+ "accent": "red",
+ "counter": {
+  "total": 3,
+  "label": "claves"
+ },
+ "cover": {
+  "kicker": "CIBERATAQUE",
+  "title": "Le roban a *Google* su *IA* en Navidad",
+  "big": "24-25",
+  "image": "server room red alarm"
+ },
+ "scenes": [
+  {
+   "say": "Mientras abrías regalos, alguien le robaba a *Google* su IA.",
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "Gemini 4 robado"
+   }
+  },
+  {
+   "say": "Pasó entre el 24 y el 25 de diciembre, en plena *Navidad*.",
+   "visual": {
+    "type": "stat",
+    "value": "24-25 DIC",
+    "label": "días del ataque"
+   }
+  },
+  {
+   "say": "El intruso se llevó código de dos modelos: Gemini 4 Hydrogen y Gemini 4 *Carbon*.",
+   "visual": {
+    "type": "window",
+    "title": "Código copiado",
+    "rows": [
+     "Gemini 4 Hydrogen | copiado",
+     "Gemini 4 Carbon | copiado"
+    ],
+    "highlight": 1
+   },
+   "card": {
+    "tag": "MODELOS AFECTADOS",
+    "value": "2",
+    "sub": "Hydrogen y Carbon"
+   }
+  },
+  {
+   "say": "Pero lo más llamativo no es qué se llevó. Es por dónde *entró*.",
+   "visual": {
+    "type": "hero",
+    "icon": "lock",
+    "label": "¿por dónde?"
+   }
+  },
+  {
+   "say": "Primera clave: usó un fallo ligado a la *credencial* de un empleado.",
+   "visual": {
+    "type": "terminal",
+    "title": "acceso",
+    "lines": [
+     "> login empleado",
+     "credencial: válida",
+     "> acceso concedido"
+    ]
+   },
+   "step": true
+  },
+  {
+   "say": "Con ella llegó a un entorno de *pruebas* en la nube, separado del resto.",
+   "visual": {
+    "type": "hero",
+    "icon": "cloud",
+    "label": "entorno de pruebas"
+   }
+  },
+  {
+   "say": "Segunda clave: según Google, no hay datos de *clientes* afectados.",
+   "visual": {
+    "type": "window",
+    "title": "Informe de Google",
+    "rows": [
+     "Datos de clientes | sin acceso",
+     "Datos de entrenamiento | sin acceso",
+     "Modelos sin lanzar | sin acceso"
+    ],
+    "highlight": 0
+   },
+   "step": true
+  },
+  {
+   "say": "Y Gemini sigue funcionando con normalidad. No tienes que hacer *nada*.",
+   "visual": {
+    "type": "progress",
+    "title": "Servicios de Google",
+    "from": 40,
+    "to": 100,
+    "unit": "%",
+    "label": "Funcionando"
+   }
+  },
+  {
+   "say": "Tercera clave: Alphabet lo ha comunicado al regulador de la bolsa de *Estados Unidos*.",
+   "visual": {
+    "type": "hero",
+    "icon": "file",
+    "label": "informe a la SEC"
+   },
+   "card": {
+    "tag": "AVISO OFICIAL",
+    "value": "29 DIC",
+    "sub": "comunicado al regulador"
+   },
+   "step": true
+  },
+  {
+   "say": "Y colabora con la policía para encontrar al *atacante*.",
+   "visual": {
+    "type": "hero",
+    "icon": "shield",
+    "label": "investigación abierta"
+   }
+  },
+  {
+   "say": "Mi hipótesis: el código de una IA ya vale tanto como una *fábrica* de chips.",
+   "visual": {
+    "type": "hero",
+    "icon": "chip",
+    "label": "botín de 2027"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "IA = botín",
+    "sub": "el objetivo número uno de 2027"
+   }
+  },
+  {
+   "say": "Y una sola contraseña de un empleado bastó para que alguien le robara a Google su IA en *Navidad*.",
+   "visual": {
+    "type": "stat",
+    "value": "1",
+    "label": "credencial bastó"
+   }
+  },
+  {
+   "say": "¿Crees que tu empresa aguantaría un ataque así? Te leo en *comentarios*.",
+   "visual": {
+    "type": "hero",
+    "icon": "globe",
+    "label": "Te leo"
+   }
+  }
+ ]
+}
