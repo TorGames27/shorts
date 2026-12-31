@@ -20,15 +20,15 @@
    }
   },
   {
-   "say": "Sobre tu cabeza giran decenas de satélites GPS, a unos 20.000 kilómetros de *altura*.",
+   "say": "Sobre tu cabeza giran satélites GPS a 20.000 kilómetros de *altura*.",
    "visual": {
     "type": "hero",
     "icon": "satellite",
-    "label": "20.000 km de altura"
+    "label": "A 20.000 km"
    }
   },
   {
-   "say": "Cada uno lleva un reloj atómico y emite sin parar la hora exacta. Tu móvil compara esas horas y calcula dónde *estás*.",
+   "say": "Cada uno lleva un reloj atómico. Tu móvil compara sus horas y calcula dónde *estás*.",
    "visual": {
     "type": "window",
     "title": "Señales recibidas",
@@ -42,15 +42,15 @@
    }
   },
   {
-   "say": "El problema es que allí arriba el tiempo no pasa igual que aquí *abajo*.",
+   "say": "Pero allí arriba, el tiempo no pasa *igual*.",
    "visual": {
     "type": "hero",
     "icon": "warning",
-    "label": "El tiempo no es igual"
+    "label": "Otro tiempo"
    }
   },
   {
-   "say": "Primero, los satélites van muy rápido, a unos 14.000 kilómetros por hora. Y según la relatividad especial, eso hace que sus relojes vayan más *lentos*.",
+   "say": "Van tan rápido que, por la relatividad especial, sus relojes se *atrasan*.",
    "visual": {
     "type": "terminal",
     "title": "relatividad especial",
@@ -67,7 +67,7 @@
    }
   },
   {
-   "say": "Pero aquí viene lo raro. Allí arriba la gravedad es más débil, y la relatividad general dice que eso los acelera. Y mucho *más*.",
+   "say": "Y como allí la gravedad es más débil, la relatividad general los *adelanta* aún más.",
    "visual": {
     "type": "terminal",
     "title": "relatividad general",
@@ -84,7 +84,7 @@
    }
   },
   {
-   "say": "Resultado: los relojes de los satélites se adelantan 38 *microsegundos* cada día.",
+   "say": "Resultado: se adelantan 38 *microsegundos* al día.",
    "visual": {
     "type": "stat",
     "value": "38 µs",
@@ -92,7 +92,7 @@
    }
   },
   {
-   "say": "Parece nada. Pero la señal viaja a la velocidad de la luz, unos 300 metros por microsegundo. Y 38 microsegundos se convierten en más de 11 *kilómetros*.",
+   "say": "La señal viaja a la velocidad de la luz. Así que eso son más de 11 *kilómetros* de error.",
    "visual": {
     "type": "progress",
     "title": "Error acumulado",
@@ -103,15 +103,15 @@
    }
   },
   {
-   "say": "La solución es elegante. Antes del lanzamiento, los relojes se ajustan para que vayan un pelín más *lentos*.",
+   "say": "La solución: antes de despegar, los relojes se ajustan un pelín más *lentos*.",
    "visual": {
     "type": "hero",
     "icon": "chip",
-    "label": "Ajuste antes del despegue"
+    "label": "Ajuste previo"
    }
   },
   {
-   "say": "En vez de 10,23 megahercios, se ponen a 10,22999999543. Y al llegar a la órbita, marcan justo la hora *correcta*.",
+   "say": "Y en órbita marcan la hora *exacta*.",
    "visual": {
     "type": "window",
     "title": "Reloj del satélite",
@@ -129,11 +129,11 @@
    }
   },
   {
-   "say": "Mi hipótesis: la física que parecía pura teoría acaba en tu bolsillo. La ciencia más abstracta de hoy es la tecnología cotidiana de *mañana*.",
+   "say": "Mi hipótesis: la física más abstracta de hoy es la tecnología de tu bolsillo *mañana*.",
    "visual": {
     "type": "hero",
     "icon": "phone",
-    "label": "Einstein en tu móvil"
+    "label": "En tu móvil"
    },
    "card": {
     "tag": "MI HIPÓTESIS",
@@ -142,7 +142,7 @@
    }
   },
   {
-   "say": "Así que la próxima vez que abras el mapa, acuérdate: sin Einstein, te equivocarías 11 *kilómetros*.",
+   "say": "Así que cuando abras el mapa, recuerda: sin Einstein, fallarías 11 *kilómetros*.",
    "visual": {
     "type": "stat",
     "value": "11 km",
@@ -150,11 +150,11 @@
    }
   },
   {
-   "say": "¿Sabías que el GPS dependía de la *relatividad*? Te leo en comentarios.",
+   "say": "¿Sabías que el GPS dependía de *Einstein*? Te leo en comentarios.",
    "visual": {
     "type": "hero",
     "icon": "globe",
-    "label": "Te leo en comentarios"
+    "label": "Comentarios"
    }
   }
  ],
