@@ -1,0 +1,148 @@
+{
+ "style": "story",
+ "variant": "B",
+ "format": "presenter",
+ "seed": 5,
+ "accent": "cyan",
+ "cover": {
+  "kicker": "NOCHEVIEJA",
+  "title": "El *minuto* que más sufre tu *red*",
+  "big": "x13",
+  "image": "fireworks city night sky"
+ },
+ "scenes": [
+  {
+   "say": "A las 12 de esta noche, la red móvil vive su *peor* minuto del año.",
+   "visual": {
+    "type": "stat",
+    "value": "00:00",
+    "label": "el pico del año para la red"
+   }
+  },
+  {
+   "say": "En Corea del Sur, las tres grandes operadoras se han preparado con *IA*.",
+   "visual": {
+    "type": "hero",
+    "icon": "antenna",
+    "label": "SK Telecom · KT · LG Uplus"
+   }
+  },
+  {
+   "say": "Cada una tiene su propio sistema, que vigila la red y reacciona solo.",
+   "visual": {
+    "type": "window",
+    "title": "Redes con IA en Corea",
+    "rows": [
+     "SK Telecom | A-One",
+     "KT | AIONet",
+     "LG Uplus | AION"
+    ],
+    "highlight": 0
+   }
+  },
+  {
+   "say": "¿Y por qué tanto miedo a unas simples *campanadas*?",
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "Medianoche"
+   }
+  },
+  {
+   "say": "Porque todo el mundo escribe a la vez. SK Telecom calcula que los mensajes con foto se multiplicarán por *13* en el minuto pico.",
+   "visual": {
+    "type": "stat",
+    "value": "x13",
+    "label": "MMS por minuto tras las 12 (previsión de SK Telecom)"
+   }
+  },
+  {
+   "say": "Y los intentos de *llamada*, por 4. Todo en los primeros minutos del año.",
+   "visual": {
+    "type": "progress",
+    "title": "Intentos de llamada",
+    "from": 25,
+    "to": 100,
+    "unit": "%",
+    "label": "Medianoche..."
+   },
+   "card": {
+    "tag": "LLAMADAS",
+    "value": "x4",
+    "sub": "previsión de SK Telecom"
+   }
+  },
+  {
+   "say": "Pero eso no es lo más curioso. El tráfico llega en dos *olas*.",
+   "visual": {
+    "type": "terminal",
+    "title": "red-movil.log",
+    "lines": [
+     "> monitor --nochevieja",
+     "00:00  llamadas y SMS  ▲▲▲",
+     "00:10  datos móviles   ▲▲",
+     "01:00  vuelve la calma"
+    ]
+   }
+  },
+  {
+   "say": "Primero, llamadas y mensajes durante unos diez minutos. Después, los *datos* se disparan hasta la una de la madrugada.",
+   "visual": {
+    "type": "hero",
+    "icon": "phone",
+    "label": "Fotos, vídeos y directos"
+   }
+  },
+  {
+   "say": "Y aquí viene lo sorprendente: no lo dejan todo a la máquina. SK Telecom moviliza a unas *2.900* personas.",
+   "visual": {
+    "type": "grid",
+    "n": 16,
+    "icon": "laptop",
+    "label": "equipos de guardia"
+   },
+   "card": {
+    "tag": "SK TELECOM",
+    "value": "2.900",
+    "sub": "personas de guardia"
+   }
+  },
+  {
+   "say": "Revisa unos 1.280 puntos y planta *antenas* móviles extra donde la gente celebra el Año Nuevo.",
+   "visual": {
+    "type": "hero",
+    "icon": "satellite",
+    "label": "1.280 puntos revisados"
+   }
+  },
+  {
+   "say": "Mi hipótesis: esta noche es la prueba de fuego de las redes con IA. Si aguantan el *pico* del año, aguantarán casi todo.",
+   "visual": {
+    "type": "hero",
+    "icon": "chip",
+    "label": "Red autónoma"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Prueba de fuego",
+    "sub": "para las redes con IA"
+   }
+  },
+  {
+   "say": "Así que cuando suenen las campanadas, acuérdate: es el *peor* minuto del año para la red.",
+   "visual": {
+    "type": "hero",
+    "icon": "wifi",
+    "label": "00:00"
+   }
+  },
+  {
+   "say": "¿Te ha fallado alguna vez el móvil a las 12? Te leo en comentarios.",
+   "visual": {
+    "type": "hero",
+    "icon": "mail",
+    "label": "Te leo"
+   }
+  }
+ ]
+}
