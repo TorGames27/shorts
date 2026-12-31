@@ -1,0 +1,71 @@
+{
+ "style": "story",
+ "variant": "B",
+ "format": "story",
+ "seed": 7,
+ "accent": "violet",
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "El *GPS* necesita a *Einstein* para funcionar",
+  "big": "38 µs",
+  "image": "satellite orbit earth night"
+ },
+ "scenes": [
+  {
+   "say": "Sin *Einstein*, tu GPS se equivocaría 11 kilómetros cada día.",
+   "visual": {"type": "stat", "value": "11 km", "label": "de error al día"}
+  },
+  {
+   "say": "Sobre tu cabeza giran decenas de satélites GPS, a unos 20.000 kilómetros de *altura*.",
+   "visual": {"type": "hero", "icon": "satellite", "label": "20.000 km de altura"}
+  },
+  {
+   "say": "Cada uno lleva un reloj atómico y emite sin parar la hora exacta. Tu móvil compara esas horas y calcula dónde *estás*.",
+   "visual": {"type": "window", "title": "Señales recibidas", "rows": ["Satélite 1 | hora exacta", "Satélite 2 | hora exacta", "Satélite 3 | hora exacta", "Tu posición | calculando..."], "highlight": 3}
+  },
+  {
+   "say": "El problema es que allí arriba el tiempo no pasa igual que aquí *abajo*.",
+   "visual": {"type": "hero", "icon": "warning", "label": "El tiempo no es igual"}
+  },
+  {
+   "say": "Primero, los satélites van muy rápido, a unos 14.000 kilómetros por hora. Y según la relatividad especial, eso hace que sus relojes vayan más *lentos*.",
+   "visual": {"type": "terminal", "title": "relatividad especial", "lines": ["> velocidad: 14.000 km/h", "> efecto: reloj más lento", "-7 microsegundos al día"]},
+   "card": {"tag": "VELOCIDAD", "value": "-7 µs", "sub": "al día"}
+  },
+  {
+   "say": "Pero aquí viene lo raro. Allí arriba la gravedad es más débil, y la relatividad general dice que eso los acelera. Y mucho *más*.",
+   "visual": {"type": "terminal", "title": "relatividad general", "lines": ["> gravedad: más débil", "> efecto: reloj más rápido", "+45 microsegundos al día"]},
+   "card": {"tag": "GRAVEDAD", "value": "+45 µs", "sub": "al día"}
+  },
+  {
+   "say": "Resultado: los relojes de los satélites se adelantan 38 *microsegundos* cada día.",
+   "visual": {"type": "stat", "value": "38 µs", "label": "de adelanto al día"}
+  },
+  {
+   "say": "Parece nada. Pero la señal viaja a la velocidad de la luz, unos 300 metros por microsegundo. Y 38 microsegundos se convierten en más de 11 *kilómetros*.",
+   "visual": {"type": "progress", "title": "Error acumulado", "from": 0, "to": 11, "unit": " km", "label": "en solo 24 horas"}
+  },
+  {
+   "say": "La solución es elegante. Antes del lanzamiento, los relojes se ajustan para que vayan un pelín más *lentos*.",
+   "visual": {"type": "hero", "icon": "chip", "label": "Ajuste antes del despegue"}
+  },
+  {
+   "say": "En vez de 10,23 megahercios, se ponen a 10,22999999543. Y al llegar a la órbita, marcan justo la hora *correcta*.",
+   "visual": {"type": "window", "title": "Reloj del satélite", "rows": ["En tierra | 10,22999999543 MHz", "En órbita | 10,23 MHz", "Error | 0"], "highlight": 1},
+   "card": {"tag": "AJUSTE", "value": "10,23 MHz", "sub": "solo en órbita"}
+  },
+  {
+   "say": "Mi hipótesis: la física que parecía pura teoría acaba en tu bolsillo. La ciencia más abstracta de hoy es la tecnología cotidiana de *mañana*.",
+   "visual": {"type": "hero", "icon": "phone", "label": "Einstein en tu móvil"},
+   "card": {"tag": "MI HIPÓTESIS", "value": "Teoría = futuro", "sub": "lo abstracto acaba siendo útil"}
+  },
+  {
+   "say": "Así que la próxima vez que abras el mapa, acuérdate: sin Einstein, te equivocarías 11 *kilómetros*.",
+   "visual": {"type": "stat", "value": "11 km", "label": "gracias, Einstein"}
+  },
+  {
+   "say": "¿Sabías que el GPS dependía de la *relatividad*? Te leo en comentarios.",
+   "visual": {"type": "hero", "icon": "globe", "label": "Te leo en comentarios"}
+  }
+ ]
+}
