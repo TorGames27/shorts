@@ -93,7 +93,7 @@
    "visual": {
     "type": "hero",
     "icon": "file",
-    "label": "¿Y qué significa?"
+    "label": "Sin sentido"
    }
   },
   {
@@ -114,7 +114,7 @@
    "visual": {
     "type": "hero",
     "icon": "router",
-    "label": "Lema retirado"
+    "label": "Retirado"
    },
    "card": {
     "tag": "SEGÚN SU FUNDADOR",
@@ -127,7 +127,7 @@
    "visual": {
     "type": "hero",
     "icon": "chip",
-    "label": "Opinión de Pablo"
+    "label": "Opinión"
    },
    "card": {
     "tag": "MI HIPÓTESIS",
