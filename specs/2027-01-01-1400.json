@@ -1,0 +1,71 @@
+{
+ "style": "story",
+ "variant": "B",
+ "format": "captions",
+ "seed": 13,
+ "accent": "violet",
+ "cover": {
+  "kicker": "DESDE HOY",
+  "title": "Tu internet mínimo se *multiplica por 10*",
+  "big": "x10",
+  "image": "rural village fiber cable"
+ },
+ "scenes": [
+  {
+   "say": "Desde hoy, vivas donde vivas en España, tienes derecho a *100 megas*.",
+   "visual": {"type": "stat", "value": "100 Mbps", "label": "tu derecho desde hoy"}
+  },
+  {
+   "say": "Hasta ayer, el mínimo que garantizaba la ley eran solo *10*.",
+   "visual": {"type": "progress", "title": "Velocidad mínima garantizada", "from": 10, "to": 100, "unit": " Mbps", "label": "Subiendo..."},
+   "card": {"tag": "ANTES Y AHORA", "value": "x10", "sub": "de 10 a 100 megas"}
+  },
+  {
+   "say": "Se llama servicio universal, y lo fija un real decreto que entra en vigor este *1 de enero*.",
+   "visual": {"type": "window", "title": "BOE", "rows": ["Real Decreto 1026/2026 | Servicio universal", "Publicado | 19 de noviembre", "En vigor | 1 de enero de 2027"], "highlight": 2}
+  },
+  {
+   "say": "Y por primera vez también hay mínimo de subida: *5 megas*.",
+   "visual": {"type": "terminal", "title": "test de velocidad", "lines": ["> speedtest", "bajada: 100 Mbps", "subida: 5 Mbps", "latencia: < 690 ms", "resultado: cumple"]},
+   "card": {"tag": "SUBIDA MÍNIMA", "value": "5 Mbps", "sub": "antes no había"}
+  },
+  {
+   "say": "Pero el gran cambio no es la velocidad. Es *quién* te conecta.",
+   "visual": {"type": "hero", "icon": "router", "label": "¿quién te conecta?"}
+  },
+  {
+   "say": "Durante casi 30 años, esa obligación fue solo de *Telefónica*.",
+   "visual": {"type": "stat", "value": "30 años", "label": "Telefónica en solitario"}
+  },
+  {
+   "say": "Ahora, si cualquier operadora llega a tu casa, tiene que atender tu *petición*.",
+   "visual": {"type": "grid", "n": 12, "icon": "router", "label": "todas las operadoras"}
+  },
+  {
+   "say": "Y tiene 30 días para conectarte. Si se retrasa, te descuenta una *cuota* por cada mes.",
+   "visual": {"type": "progress", "title": "Plazo para conectarte", "from": 0, "to": 30, "unit": " días", "label": "Cuenta atrás"}
+  },
+  {
+   "say": "Y aquí viene lo que casi nadie sabe. Hay una *tarifa social* un 25% más barata.",
+   "visual": {"type": "hero", "icon": "file", "label": "tarifa social"},
+   "card": {"tag": "TARIFA SOCIAL", "value": "-25%", "sub": "para quien cobra el IMV"}
+  },
+  {
+   "say": "Pero ojo, no llega hoy. Con los plazos de la CNMC, podría tardar hasta finales de *2027*.",
+   "visual": {"type": "window", "title": "Calendario del descuento", "rows": ["CNMC | 6 meses: precio medio", "Operadoras | 1 mes: tarifas", "CNMC | 4 meses: revisión", "Descuento | finales de 2027"], "highlight": 3}
+  },
+  {
+   "say": "Mi hipótesis: como vale cualquier tecnología, en muchos pueblos llegará antes el *satélite* que la fibra.",
+   "visual": {"type": "hero", "icon": "satellite", "label": "¿fibra o satélite?"},
+   "card": {"tag": "MI HIPÓTESIS", "value": "Satélite", "sub": "ganará en los pueblos"}
+  },
+  {
+   "say": "Así que, vivas donde vivas, apúntatelo: desde hoy tienes derecho a *100 megas*.",
+   "visual": {"type": "stat", "value": "100", "label": "megas por ley"}
+  },
+  {
+   "say": "¿A ti te han dicho alguna vez que la fibra no llegaba a tu casa? Te leo en *comentarios*.",
+   "visual": {"type": "hero", "icon": "globe", "label": "Te leo"}
+  }
+ ]
+}
