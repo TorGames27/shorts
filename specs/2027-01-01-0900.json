@@ -1,0 +1,147 @@
+{
+ "style": "story",
+ "variant": "B",
+ "format": "pip",
+ "seed": 1,
+ "accent": "green",
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "Internet moderno nació un *1 de enero*",
+  "big": "1983",
+  "image": "vintage computer network"
+ },
+ "scenes": [
+  {
+   "say": "El internet que usas hoy nació un día de *Año Nuevo*.",
+   "visual": {
+    "type": "stat",
+    "value": "1/1/1983",
+    "label": "el cumpleaños de internet"
+   }
+  },
+  {
+   "say": "Pasó el 1 de enero de 1983, justo hoy hace 44 años. Y fue a la fuerza.",
+   "visual": {
+    "type": "hero",
+    "icon": "globe",
+    "label": "Hoy cumple 44 años"
+   },
+   "card": {
+    "tag": "ANIVERSARIO",
+    "value": "44 años",
+    "sub": "1983 - 2027"
+   }
+  },
+  {
+   "say": "Hasta entonces, la red ARPANET hablaba un idioma llamado *NCP*.",
+   "visual": {
+    "type": "terminal",
+    "title": "ARPANET 1982",
+    "lines": [
+     "protocolo: NCP",
+     "direcciones: 8 bits",
+     "máximo: 256 equipos"
+    ]
+   }
+  },
+  {
+   "say": "Ese idioma se quedaba pequeño. Con sus direcciones solo cabían *256* máquinas.",
+   "visual": {
+    "type": "grid",
+    "n": 16,
+    "icon": "server",
+    "label": "256 como mucho"
+   }
+  },
+  {
+   "say": "La solución era TCP/IP, diseñado por Vint Cerf y Bob Kahn. Pero había que cambiar a *todos* a la vez.",
+   "visual": {
+    "type": "window",
+    "title": "Plan de migración",
+    "rows": [
+     "Antes | NCP",
+     "Después | TCP/IP",
+     "Fecha límite | 1 de enero de 1983"
+    ],
+    "highlight": 2
+   }
+  },
+  {
+   "say": "Unos 400 ordenadores tenían fecha límite. Y aquí viene lo duro: el que no cambiara, se quedaba *fuera*.",
+   "visual": {
+    "type": "stat",
+    "value": "400",
+    "label": "ordenadores contra el reloj"
+   },
+   "card": {
+    "tag": "ULTIMÁTUM",
+    "value": "Desconexión",
+    "sub": "para quien no cambiara"
+   }
+  },
+  {
+   "say": "Para meter prisa, a finales de 1982 apagaron NCP algunos días. Los rezagados se quedaban *incomunicados*.",
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "NCP apagado de prueba"
+   }
+  },
+  {
+   "say": "Los administradores pasaron las fiestas trabajando. La migración avanzó a *contrarreloj*.",
+   "visual": {
+    "type": "progress",
+    "title": "Migración a TCP/IP",
+    "from": 20,
+    "to": 100,
+    "unit": "%",
+    "label": "antes del 1 de enero"
+   }
+  },
+  {
+   "say": "¿Y cómo se celebró? Sin fiestas. Solo unas chapas que decían: yo *sobreviví* al cambio a TCP/IP.",
+   "visual": {
+    "type": "hero",
+    "icon": "shield",
+    "label": "Yo sobreviví"
+   }
+  },
+  {
+   "say": "Pero lo mejor vino después. Las nuevas direcciones de 32 bits daban para unos *4.000 millones* de equipos.",
+   "visual": {
+    "type": "stat",
+    "value": "4.300 M",
+    "label": "direcciones IPv4"
+   }
+  },
+  {
+   "say": "Mi hipótesis: internet no triunfó por ser perfecto, sino porque alguien se atrevió a poner una *fecha*.",
+   "visual": {
+    "type": "hero",
+    "icon": "cable",
+    "label": "Cambiar todo de golpe"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Una fecha",
+    "sub": "vale más que mil planes"
+   }
+  },
+  {
+   "say": "Así que cuando brindes por el año nuevo, acuérdate: el internet que usas nació un día de *Año Nuevo*.",
+   "visual": {
+    "type": "stat",
+    "value": "1983",
+    "label": "feliz cumpleaños, internet"
+   }
+  },
+  {
+   "say": "¿Tú habrías llegado a tiempo al cambio? Te leo en *comentarios*.",
+   "visual": {
+    "type": "hero",
+    "icon": "laptop",
+    "label": "Te leo"
+   }
+  }
+ ]
+}
