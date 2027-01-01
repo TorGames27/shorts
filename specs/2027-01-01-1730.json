@@ -1,0 +1,155 @@
+{
+ "style": "story",
+ "variant": "B",
+ "format": "story",
+ "seed": 11,
+ "accent": "cyan",
+ "cover": {
+  "kicker": "¿SABÍAS QUE...?",
+  "title": "*WiFi* no significa *nada*",
+  "big": "0",
+  "image": "wireless router signal waves"
+ },
+ "scenes": [
+  {
+   "say": "La palabra *WiFi* no significa absolutamente nada.",
+   "visual": {
+    "type": "stat",
+    "value": "WiFi = ?",
+    "label": "no es ninguna sigla"
+   }
+  },
+  {
+   "say": "Casi todo el mundo cree que viene de wireless fidelity, *fidelidad* inalámbrica.",
+   "visual": {
+    "type": "window",
+    "title": "Lo que cree casi todo el mundo",
+    "rows": [
+     "Wi | wireless (inalámbrico)",
+     "Fi | fidelity (fidelidad)",
+     "Resultado | ¿fidelidad inalámbrica?"
+    ],
+    "highlight": 2
+   }
+  },
+  {
+   "say": "Pero es un *mito*. Y lo confirmó uno de los que eligió el nombre.",
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "MITO"
+   }
+  },
+  {
+   "say": "Año 1999. Un grupo de empresas quería vender una tecnología con un nombre *horrible*.",
+   "visual": {
+    "type": "stat",
+    "value": "1999",
+    "label": "nace la marca WiFi"
+   }
+  },
+  {
+   "say": "Su nombre técnico era IEEE 802.11b, con apellido y todo. Imagina pedir esa *clave* en un bar.",
+   "visual": {
+    "type": "terminal",
+    "title": "nombre técnico",
+    "lines": [
+     "> estándar: IEEE 802.11b",
+     "> Direct Sequence",
+     "> ¿se puede vender así?",
+     "ERROR: nadie lo recuerda"
+    ]
+   }
+  },
+  {
+   "say": "Así que contrataron a una agencia de marcas, *Interbrand*.",
+   "visual": {
+    "type": "hero",
+    "icon": "globe",
+    "label": "Interbrand"
+   },
+   "card": {
+    "tag": "EL ENCARGO",
+    "value": "1 nombre",
+    "sub": "fácil de recordar"
+   }
+  },
+  {
+   "say": "Les propusieron unos 10 nombres. Ganó un juego de palabras con *Hi-Fi*, como los equipos de música.",
+   "visual": {
+    "type": "grid",
+    "n": 10,
+    "icon": "wifi",
+    "label": "unos 10 nombres propuestos"
+   },
+   "card": {
+    "tag": "PROPUESTAS",
+    "value": "~10",
+    "sub": "ganó WiFi"
+   }
+  },
+  {
+   "say": "Lo más raro vino después. Algunos socios querían que el nombre significara *algo*.",
+   "visual": {
+    "type": "hero",
+    "icon": "file",
+    "label": "¿Y qué significa?"
+   }
+  },
+  {
+   "say": "Y le añadieron un lema en inglés: el estándar de la *fidelidad* inalámbrica.",
+   "visual": {
+    "type": "window",
+    "title": "Lema añadido a posteriori",
+    "rows": [
+     "Nombre | WiFi (elegido antes)",
+     "Lema | The Standard for Wireless Fidelity",
+     "Efecto | todos creyeron que era una sigla"
+    ],
+    "highlight": 2
+   }
+  },
+  {
+   "say": "Phil Belanger, uno de los fundadores, lo llamó un *error*. Al final, el lema se retiró.",
+   "visual": {
+    "type": "hero",
+    "icon": "router",
+    "label": "Lema retirado"
+   },
+   "card": {
+    "tag": "SEGÚN SU FUNDADOR",
+    "value": "Un error",
+    "sub": "el lema creó el mito"
+   }
+  },
+  {
+   "say": "Mi hipótesis: preferimos una explicación con *sentido*, aunque sea falsa, a una palabra vacía.",
+   "visual": {
+    "type": "hero",
+    "icon": "chip",
+    "label": "Opinión de Pablo"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Sentido > verdad",
+    "sub": "un buen nombre no necesita significar"
+   }
+  },
+  {
+   "say": "Así que la próxima vez que pidas la clave del WiFi, acuérdate: no significa *nada*.",
+   "visual": {
+    "type": "stat",
+    "value": "WiFi = 0",
+    "label": "significados oficiales"
+   }
+  },
+  {
+   "say": "¿Tú también creías que era *fidelidad* inalámbrica? Te leo en comentarios.",
+   "visual": {
+    "type": "hero",
+    "icon": "wifi",
+    "label": "Te leo"
+   }
+  }
+ ]
+}
