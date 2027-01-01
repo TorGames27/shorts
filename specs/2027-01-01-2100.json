@@ -1,0 +1,19 @@
+{
+ "style": "story", "variant": "B", "format": "presenter", "seed": 5, "accent": "cyan",
+ "cover": {"kicker": "DESDE HOY", "title": "*30.000 webs*, sin parches desde hoy", "big": "30.000", "image": "abandoned server room"},
+ "scenes": [
+  {"say": "Desde hoy, más de *30.000* webs viven sin defensas.", "visual": {"type": "stat", "value": "30.000", "label": "webs sin parches desde hoy"}},
+  {"say": "Todas usan PHP 8.2, el lenguaje que mueve muchísimas páginas. Y su soporte terminó anoche, a las *12*.", "visual": {"type": "terminal", "title": "servidor", "lines": ["> php -v", "PHP 8.2", "soporte: TERMINADO", "fecha: 31/12/2026"]}},
+  {"say": "Eso significa que, si aparece un fallo nuevo, ya no habrá *parche* oficial.", "visual": {"type": "hero", "icon": "shield", "label": "sin parches"}},
+  {"say": "Y esto no es teoría. Hace poco, un fallo de PHP dejaba tomar el control de un servidor sin *contraseña*.", "visual": {"type": "hero", "icon": "lock", "label": "sin contraseña"}},
+  {"say": "En solo una semana, una empresa de seguridad contó casi *3 millones* de intentos de ataque.", "visual": {"type": "progress", "title": "Intentos de ataque", "from": 0, "to": 3, "unit": " M", "label": "en 7 días"}, "card": {"tag": "EN 7 DÍAS", "value": "3 M", "sub": "ataques, según CloudLinux"}},
+  {"say": "Esa empresa es CloudLinux, y ha revisado el millón de webs más visitadas del *mundo*.", "visual": {"type": "grid", "n": 16, "icon": "globe", "label": "1 millón de webs"}},
+  {"say": "Pero eso no es lo peor. De las que enseñan su versión, el 37% ya va *caducada*.", "visual": {"type": "stat", "value": "37%", "label": "webs con PHP sin soporte"}},
+  {"say": "Hay 8.522 webs con PHP 7.4, que lleva más de cuatro años sin parches. Y casi 5.000 con PHP 5 o *anteriores*.", "visual": {"type": "window", "title": "Versiones caducadas", "rows": ["PHP 8.2 | 8.394 webs · caducó ayer", "PHP 7.4 | 8.522 webs · 4 años sin parches", "PHP 5 o anterior | 4.731 webs"], "highlight": 1}, "card": {"tag": "OLVIDADAS", "value": "4.731", "sub": "webs con PHP 5 o anterior"}},
+  {"say": "Y no son webs raras. En Estados Unidos, una de cada cuatro webs del *Gobierno* va con versiones sin soporte.", "visual": {"type": "hero", "icon": "laptop", "label": "webs oficiales"}},
+  {"say": "¿Y por qué no actualizan sin más? Porque al cambiar de versión se pueden romper los plugins, los pagos o el inicio de *sesión*.", "visual": {"type": "terminal", "title": "actualizando", "lines": ["> actualizar PHP", "plugin de pagos: ERROR", "inicio de sesión: ERROR", "tienda: fuera de servicio"]}},
+  {"say": "Mi hipótesis: este año veremos ataques a pequeñas tiendas online, no por importantes, sino por *abandonadas*.", "visual": {"type": "hero", "icon": "warning", "label": "blanco fácil"}, "card": {"tag": "MI HIPÓTESIS", "value": "Tiendas pequeñas", "sub": "el blanco fácil de 2027"}},
+  {"say": "Si tienes web, pregúntale hoy a tu hosting qué versión usa. Porque desde hoy, más de 30.000 webs viven sin *defensas*.", "visual": {"type": "window", "title": "Tu hosting", "rows": ["Versión de PHP | ¿8.2? Caducada", "Qué hacer | pasar a una con soporte"], "highlight": 0}},
+  {"say": "¿Tú sabes qué versión de PHP usa tu web? Te leo en *comentarios*.", "visual": {"type": "hero", "icon": "server", "label": "¿qué versión usas?"}}
+ ]
+}
