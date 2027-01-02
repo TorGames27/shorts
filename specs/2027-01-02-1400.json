@@ -4,7 +4,10 @@
  "format": "story",
  "seed": 4,
  "accent": "green",
- "counter": {"total": 3, "label": "claves"},
+ "counter": {
+  "total": 3,
+  "label": "claves"
+ },
  "cover": {
   "kicker": "TARIFAS",
   "title": "Tu *móvil* sube de precio en *enero*",
@@ -14,45 +17,106 @@
  "scenes": [
   {
    "say": "Enero llega con regalo: tu tarifa puede subir hasta *7 euros* al mes.",
-   "visual": {"type": "stat", "value": "+7 €", "label": "al mes, en el peor caso"}
+   "visual": {
+    "type": "stat",
+    "value": "+7 €",
+    "label": "al mes, en el peor caso"
+   }
   },
   {
    "say": "Movistar, Vodafone y Orange suben precios. Te cuento las *3 claves*, y la última es la que más escuece.",
-   "visual": {"type": "hero", "icon": "phone", "label": "3 operadoras suben"}
+   "visual": {
+    "type": "hero",
+    "icon": "phone",
+    "label": "3 operadoras suben"
+   }
   },
   {
    "say": "Primera clave: las *fechas*. Vodafone subió el día 1, Orange lo hace el 11 y Movistar el 13.",
-   "visual": {"type": "window", "title": "Calendario de subidas", "rows": ["Vodafone | 1 de enero", "Orange | 11 de enero", "Movistar | 13 de enero"], "highlight": 0},
+   "visual": {
+    "type": "window",
+    "title": "Calendario de subidas",
+    "rows": [
+     "Vodafone | 1 de enero",
+     "Orange | 11 de enero",
+     "Movistar | 13 de enero"
+    ],
+    "highlight": 0
+   },
    "step": true
   },
   {
    "say": "Segunda clave: *cuánto*. De media, alrededor de un 3%. En Movistar, fibra y móvil sube unos 3,90 euros al mes.",
-   "visual": {"type": "stat", "value": "3%", "label": "subida media"},
-   "card": {"tag": "MOVISTAR", "value": "+46,80 €", "sub": "al año en fibra y móvil, de media"},
+   "visual": {
+    "type": "stat",
+    "value": "3%",
+    "label": "subida media"
+   },
+   "card": {
+    "tag": "MOVISTAR",
+    "value": "+46,80 €",
+    "sub": "al año en fibra y móvil, de media"
+   },
    "step": true
   },
   {
    "say": "Y lo que más sube es el *deporte*. En Orange, con fútbol, son 7 euros más al mes. 84 al año.",
-   "visual": {"type": "terminal", "title": "factura", "lines": ["> orange --futbol", "+7 €/mes", "+84 €/año", "> orange --sin-tv", "+1 €/mes"]}
+   "visual": {
+    "type": "terminal",
+    "title": "factura",
+    "lines": [
+     "> orange --futbol",
+     "+7 €/mes",
+     "+84 €/año",
+     "> orange --sin-tv",
+     "+1 €/mes"
+    ]
+   }
   },
   {
    "say": "Tercera clave: *Digi* no sube. Y dice que no ha tocado sus tarifas principales en 18 años.",
-   "visual": {"type": "hero", "icon": "antenna", "label": "0 € de subida"},
-   "card": {"tag": "DIGI", "value": "0 €", "sub": "congela precios en 2027, según Digi"},
+   "visual": {
+    "type": "hero",
+    "icon": "antenna",
+    "label": "0 € de subida"
+   },
+   "card": {
+    "tag": "DIGI",
+    "value": "0 €",
+    "sub": "congela precios en 2027, según Digi"
+   },
    "step": true
   },
   {
    "say": "Mi hipótesis: las grandes ya no compiten en precio, sino en *paquetes*. Y eso va a empujar a más gente hacia las marcas baratas.",
-   "visual": {"type": "grid", "n": 16, "icon": "phone", "label": "portabilidades"},
-   "card": {"tag": "MI HIPÓTESIS", "value": "Fuga low cost", "sub": "menos paquetes, más precio"}
+   "visual": {
+    "type": "grid",
+    "n": 16,
+    "icon": "phone",
+    "label": "portabilidades"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Fuga low cost",
+    "sub": "menos paquetes, más precio"
+   }
   },
   {
    "say": "Así que revisa tu factura, porque este enero el *regalo* lo pagas tú.",
-   "visual": {"type": "stat", "value": "+7 €", "label": "revisa tu factura"}
+   "visual": {
+    "type": "stat",
+    "value": "+7 €",
+    "label": "revisa tu factura"
+   }
   },
   {
    "say": "¿Tú cambiarías de operadora por ahorrarte *4 euros* al mes? Te leo en comentarios.",
-   "visual": {"type": "hero", "icon": "phone", "label": "te leo"}
+   "visual": {
+    "type": "hero",
+    "icon": "phone",
+    "label": "te leo"
+   }
   }
- ]
+ ],
+ "voice": "es-ES-AlvaroNeural"
 }
