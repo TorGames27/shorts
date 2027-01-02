@@ -4,7 +4,10 @@
  "format": "presenter",
  "seed": 6,
  "accent": "red",
- "counter": {"total": 3, "label": "cosas"},
+ "counter": {
+  "total": 3,
+  "label": "cosas"
+ },
  "cover": {
   "kicker": "¿SABÍAS QUE...?",
   "title": "El primer *disco duro* pesaba una *tonelada*",
@@ -14,54 +17,125 @@
  "scenes": [
   {
    "say": "El primer disco duro de la historia pesaba más de una *tonelada*.",
-   "visual": {"type": "stat", "value": "+1.000 kg", "label": "el primer disco duro"}
+   "visual": {
+    "type": "stat",
+    "value": "+1.000 kg",
+    "label": "el primer disco duro"
+   }
   },
   {
    "say": "Lo lanzó IBM en 1956, y guardaba unos 3,75 megas. Y tiene 3 cosas que hoy parecen de *broma*.",
-   "visual": {"type": "hero", "icon": "server", "label": "IBM 350 · 1956"},
-   "card": {"tag": "CAPACIDAD", "value": "3,75 MB", "sub": "5 millones de caracteres"}
+   "visual": {
+    "type": "hero",
+    "icon": "server",
+    "label": "IBM 350 · 1956"
+   },
+   "card": {
+    "tag": "CAPACIDAD",
+    "value": "3,75 MB",
+    "sub": "5 millones de caracteres"
+   }
   },
   {
    "say": "La primera: medía como un armario enorme, un metro y medio de alto y casi dos de *ancho*.",
-   "visual": {"type": "window", "title": "IBM 350 RAMAC", "rows": ["Alto | 1,5 metros", "Ancho | 1,8 metros", "Peso | más de una tonelada", "Extra | su propio compresor de aire"], "highlight": 2},
+   "visual": {
+    "type": "window",
+    "title": "IBM 350 RAMAC",
+    "rows": [
+     "Alto | 1,5 metros",
+     "Ancho | 1,8 metros",
+     "Peso | más de una tonelada",
+     "Extra | su propio compresor de aire"
+    ],
+    "highlight": 2
+   },
    "step": true
   },
   {
    "say": "Y ni siquiera iba solo. Necesitaba aparte un compresor de aire para *funcionar*.",
-   "visual": {"type": "hero", "icon": "warning", "label": "Con compresor aparte"}
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "Con compresor aparte"
+   }
   },
   {
    "say": "La segunda: por dentro tenía 50 discos de 61 centímetros, girando a 1.200 vueltas por *minuto*.",
-   "visual": {"type": "grid", "n": 16, "icon": "chip", "label": "50 discos de 61 cm"},
-   "card": {"tag": "DISCOS", "value": "50", "sub": "de 61 cm cada uno"},
+   "visual": {
+    "type": "grid",
+    "n": 16,
+    "icon": "chip",
+    "label": "50 discos de 61 cm"
+   },
+   "card": {
+    "tag": "DISCOS",
+    "value": "50",
+    "sub": "de 61 cm cada uno"
+   },
    "step": true
   },
   {
    "say": "Pero lo más raro no era el tamaño.",
-   "visual": {"type": "hero", "icon": "lock", "label": "Lo más raro"}
+   "visual": {
+    "type": "hero",
+    "icon": "lock",
+    "label": "Lo más raro"
+   }
   },
   {
    "say": "La tercera: no se podía comprar. Se alquilaba, por unos 750 dólares al *mes*.",
-   "visual": {"type": "stat", "value": "750 $", "label": "de alquiler al mes"},
-   "card": {"tag": "ALQUILER", "value": "750 $/mes", "sub": "según el Computer History Museum"},
+   "visual": {
+    "type": "stat",
+    "value": "750 $",
+    "label": "de alquiler al mes"
+   },
+   "card": {
+    "tag": "ALQUILER",
+    "value": "750 $/mes",
+    "sub": "según el Computer History Museum"
+   },
    "step": true
   },
   {
    "say": "Para que te hagas una idea, hoy una sola foto de tu móvil no cabría *dentro*.",
-   "visual": {"type": "progress", "title": "Foto del móvil en IBM 350", "from": 0, "to": 100, "unit": "%", "label": "Disco lleno"}
+   "visual": {
+    "type": "progress",
+    "title": "Foto del móvil en IBM 350",
+    "from": 0,
+    "to": 100,
+    "unit": "%",
+    "label": "Disco lleno"
+   }
   },
   {
    "say": "Mi hipótesis: lo que hoy nos parece infinito, dentro de 70 años también será una *broma*.",
-   "visual": {"type": "hero", "icon": "cloud", "label": "Todo se queda pequeño"},
-   "card": {"tag": "MI HIPÓTESIS", "value": "Nada es grande", "sub": "solo es pronto"}
+   "visual": {
+    "type": "hero",
+    "icon": "cloud",
+    "label": "Todo se queda pequeño"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Nada es grande",
+    "sub": "solo es pronto"
+   }
   },
   {
    "say": "Así que cuando tu móvil diga que no tiene espacio, acuérdate: el primer disco duro pesaba una *tonelada*.",
-   "visual": {"type": "stat", "value": "1956", "label": "el primer disco duro"}
+   "visual": {
+    "type": "stat",
+    "value": "1956",
+    "label": "el primer disco duro"
+   }
   },
   {
    "say": "¿Cuántos gigas tenía tu primer ordenador? Te leo en comentarios.",
-   "visual": {"type": "hero", "icon": "laptop", "label": "Te leo"}
+   "visual": {
+    "type": "hero",
+    "icon": "laptop",
+    "label": "Te leo"
+   }
   }
- ]
+ ],
+ "voice": "es-ES-AlvaroNeural"
 }
