@@ -4,7 +4,10 @@
  "format": "captions",
  "seed": 15,
  "accent": "orange",
- "counter": {"total": 3, "label": "cosas"},
+ "counter": {
+  "total": 3,
+  "label": "cosas"
+ },
  "cover": {
   "kicker": "¿SABÍAS QUE...?",
   "title": "*SOS* no son las siglas de *nada*",
@@ -14,57 +17,131 @@
  "scenes": [
   {
    "say": "SOS no significa salvad nuestras almas. No significa *nada*.",
-   "visual": {"type": "stat", "value": "··· −−− ···", "label": "no son siglas de nada"}
+   "visual": {
+    "type": "stat",
+    "value": "··· −−− ···",
+    "label": "no son siglas de nada"
+   }
   },
   {
    "say": "Es la llamada de socorro más famosa del mundo. Y esconde 3 cosas que casi nadie *sabe*.",
-   "visual": {"type": "hero", "icon": "antenna", "label": "Socorro en Morse"}
+   "visual": {
+    "type": "hero",
+    "icon": "antenna",
+    "label": "Socorro en Morse"
+   }
   },
   {
    "say": "La primera: se eligió por cómo suena. Tres puntos, tres rayas y tres puntos, todo *seguido*.",
-   "visual": {"type": "terminal", "title": "morse", "lines": ["> S = ···", "> O = −−−", "> S = ···", "sin pausas: ···−−−···"]},
+   "visual": {
+    "type": "terminal",
+    "title": "morse",
+    "lines": [
+     "> S = ···",
+     "> O = −−−",
+     "> S = ···",
+     "sin pausas: ···−−−···"
+    ]
+   },
    "step": true
   },
   {
    "say": "Así es imposible confundirlo, incluso con ruido. Lo de salvad nuestras almas se lo inventaron *después*.",
-   "visual": {"type": "hero", "icon": "warning", "label": "Siglas inventadas después"}
+   "visual": {
+    "type": "hero",
+    "icon": "warning",
+    "label": "Siglas inventadas después"
+   }
   },
   {
    "say": "Pero antes de SOS, los barcos pedían ayuda con otro código.",
-   "visual": {"type": "hero", "icon": "satellite", "label": "El código anterior"}
+   "visual": {
+    "type": "hero",
+    "icon": "satellite",
+    "label": "El código anterior"
+   }
   },
   {
    "say": "La segunda: era CQD, el código que impuso la compañía de *Marconi* en 1904.",
-   "visual": {"type": "window", "title": "Códigos de socorro", "rows": ["CQD | Marconi, 1904", "SOS | Alemania, 1905", "SOS mundial | Berlín, 1906"], "highlight": 0},
-   "card": {"tag": "ANTES", "value": "CQD", "sub": "el socorro de Marconi"},
+   "visual": {
+    "type": "window",
+    "title": "Códigos de socorro",
+    "rows": [
+     "CQD | Marconi, 1904",
+     "SOS | Alemania, 1905",
+     "SOS mundial | Berlín, 1906"
+    ],
+    "highlight": 0
+   },
+   "card": {
+    "tag": "ANTES",
+    "value": "CQD",
+    "sub": "el socorro de Marconi"
+   },
    "step": true
   },
   {
    "say": "Alemania ya usaba SOS en 1905. En 1906 se aprobó en Berlín para todo el mundo, y entró en vigor en *1908*.",
-   "visual": {"type": "stat", "value": "1908", "label": "SOS obligatorio en todo el mundo"}
+   "visual": {
+    "type": "stat",
+    "value": "1908",
+    "label": "SOS obligatorio en todo el mundo"
+   }
   },
   {
    "say": "Y aquí viene lo más curioso.",
-   "visual": {"type": "hero", "icon": "globe", "label": "Lo más curioso"}
+   "visual": {
+    "type": "hero",
+    "icon": "globe",
+    "label": "Lo más curioso"
+   }
   },
   {
    "say": "La tercera: en 1912, los radiotelegrafistas del *Titanic* mezclaron CQD y SOS mientras se hundía.",
-   "visual": {"type": "progress", "title": "Titanic · abril de 1912", "from": 0, "to": 100, "unit": "%", "label": "CQD... SOS... CQD..."},
-   "card": {"tag": "TITANIC", "value": "CQD + SOS", "sub": "los dos códigos a la vez"},
+   "visual": {
+    "type": "progress",
+    "title": "Titanic · abril de 1912",
+    "from": 0,
+    "to": 100,
+    "unit": "%",
+    "label": "CQD... SOS... CQD..."
+   },
+   "card": {
+    "tag": "TITANIC",
+    "value": "CQD + SOS",
+    "sub": "los dos códigos a la vez"
+   },
    "step": true
   },
   {
    "say": "Mi hipótesis: los mejores estándares no triunfan por su nombre, sino porque nadie puede *confundirlos*.",
-   "visual": {"type": "hero", "icon": "shield", "label": "Simple gana"},
-   "card": {"tag": "MI HIPÓTESIS", "value": "Claro > bonito", "sub": "lo simple se impone"}
+   "visual": {
+    "type": "hero",
+    "icon": "shield",
+    "label": "Simple gana"
+   },
+   "card": {
+    "tag": "MI HIPÓTESIS",
+    "value": "Claro > bonito",
+    "sub": "lo simple se impone"
+   }
   },
   {
    "say": "Así que la próxima vez que pidas auxilio, acuérdate: SOS no significa *nada*.",
-   "visual": {"type": "stat", "value": "SOS", "label": "no significa nada"}
+   "visual": {
+    "type": "stat",
+    "value": "SOS",
+    "label": "no significa nada"
+   }
   },
   {
    "say": "¿Tú sabías que SOS no eran unas siglas? Te leo en comentarios.",
-   "visual": {"type": "hero", "icon": "antenna", "label": "Te leo"}
+   "visual": {
+    "type": "hero",
+    "icon": "antenna",
+    "label": "Te leo"
+   }
   }
- ]
+ ],
+ "voice": "es-ES-AlvaroNeural"
 }
